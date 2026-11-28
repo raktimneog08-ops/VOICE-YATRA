@@ -312,6 +312,105 @@ export class BookingStateStore implements DetailedBookingState {
       bookingStatus: this.bookingStatus
     };
   }
+
+  toFullState(): Record<string, unknown> {
+    return {
+      sessionId: this.sessionId,
+      bookingType: this.bookingType,
+      language: this.language,
+      fields: {
+        origin: { ...this._origin },
+        destination: { ...this._destination },
+        travelDate: { ...this._travelDate },
+        passengerCount: { ...this._passengerCount },
+        travelClass: { ...this._travelClass }
+      },
+      preferences: this.preferences,
+      passengers: this.passengers,
+      currentPassengerIndex: this.currentPassengerIndex,
+      selectedOption: this.selectedOption,
+      availableOptions: this.availableOptions,
+      fare: this.fare,
+      paymentStatus: this.paymentStatus,
+      missingFields: this.missingFields,
+      currentQuestionId: this.currentQuestionId,
+      currentStep: this.currentStep,
+      searchStatus: this.searchStatus,
+      bookingStatus: this.bookingStatus,
+      questionHistory: this.questionHistory,
+      lastAnsweredQuestion: this.lastAnsweredQuestion,
+      fieldHistory: this.fieldHistory,
+      searchResultVersion: this.searchResultVersion
+    };
+  }
+
+  static fromFullState(raw: any, fallbackSessionId = '', fallbackLanguage: Language = 'en'): BookingStateStore {
+    const store = new BookingStateStore(
+      typeof raw?.sessionId === 'string' && raw.sessionId ? raw.sessionId : fallbackSessionId,
+      (raw?.language as Language) || fallbackLanguage
+    );
+    if (!raw || typeof raw !== 'object') return store;
+
+    store.bookingType = raw.bookingType === 'train' || raw.bookingType === 'flight' ? raw.bookingType : null;
+
+    if (raw.fields && typeof raw.fields === 'object') {
+      if (raw.fields.origin && typeof raw.fields.origin === 'object') {
+        store.origin = { ...createFieldState<string>(null, 'missing'), ...raw.fields.origin };
+      }
+      if (raw.fields.destination && typeof raw.fields.destination === 'object') {
+        store.destination = { ...createFieldState<string>(null, 'missing'), ...raw.fields.destination };
+      }
+      if (raw.fields.travelDate && typeof raw.fields.travelDate === 'object') {
+        store.travelDate = { ...createFieldState<string>(null, 'missing'), ...raw.fields.travelDate };
+      }
+      if (raw.fields.passengerCount && typeof raw.fields.passengerCount === 'object') {
+        store.passengerCount = { ...createFieldState<number>(null, 'missing'), ...raw.fields.passengerCount };
+      }
+      if (raw.fields.travelClass && typeof raw.fields.travelClass === 'object') {
+        store.travelClass = { ...createFieldState<string>(null, 'not_applicable'), ...raw.fields.travelClass };
+      }
+    } else {
+      if (raw.origin !== undefined) store.origin = raw.origin;
+      if (raw.destination !== undefined) store.destination = raw.destination;
+      if (raw.travelDate !== undefined) store.travelDate = raw.travelDate;
+      if (raw.passengerCount !== undefined) store.passengerCount = raw.passengerCount;
+      if (raw.travelClass !== undefined) store.travelClass = raw.travelClass;
+    }
+
+    if (raw.preferences && typeof raw.preferences === 'object') store.preferences = raw.preferences;
+    if (Array.isArray(raw.passengers)) store.passengers = raw.passengers;
+    if (typeof raw.currentPassengerIndex === 'number') store.currentPassengerIndex = raw.currentPassengerIndex;
+    if ('selectedOption' in raw) store.selectedOption = raw.selectedOption ?? null;
+    if (Array.isArray(raw.availableOptions)) store.availableOptions = raw.availableOptions;
+    if (typeof raw.fare === 'number' || raw.fare === null) store.fare = raw.fare ?? null;
+    if (typeof raw.paymentStatus === 'string') store.paymentStatus = raw.paymentStatus;
+    if (Array.isArray(raw.missingFields)) store.missingFields = raw.missingFields;
+    if ('currentQuestionId' in raw) store.currentQuestionId = raw.currentQuestionId ?? null;
+    if (typeof raw.currentStep === 'string') store.currentStep = raw.currentStep;
+    if (typeof raw.searchStatus === 'string') store.searchStatus = raw.searchStatus;
+    if (typeof raw.bookingStatus === 'string') store.bookingStatus = raw.bookingStatus;
+    if (Array.isArray(raw.questionHistory)) store.questionHistory = raw.questionHistory;
+    if ('lastAnsweredQuestion' in raw) store.lastAnsweredQuestion = raw.lastAnsweredQuestion ?? null;
+    if (Array.isArray(raw.fieldHistory)) store.fieldHistory = raw.fieldHistory;
+    if (typeof raw.searchResultVersion === 'number') store.searchResultVersion = raw.searchResultVersion;
+
+    return store;
+  }
+}
+
+export function serializeBookingState(state: DetailedBookingState): Record<string, unknown> {
+  if (state instanceof BookingStateStore) {
+    return state.toFullState();
+  }
+  return BookingStateStore.fromFullState(state, state.sessionId, state.language).toFullState();
+}
+
+export function deserializeBookingState(
+  raw: unknown,
+  fallbackSessionId = '',
+  fallbackLanguage: Language = 'en'
+): DetailedBookingState {
+  return BookingStateStore.fromFullState(raw, fallbackSessionId, fallbackLanguage);
 }
 
 export type QuestionAction =

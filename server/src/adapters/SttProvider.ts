@@ -1,5 +1,5 @@
-import { vocabulary } from '../mockData.js';
 import type { Language } from '../prompts.js';
+import { safeLog } from '../utils/redact.js';
 
 export interface SttProvider {
   transcribe(
@@ -94,16 +94,13 @@ export class SarvamSttProvider implements SttProvider {
 
       if (!response.ok) {
         const errorText = await response.text();
-        console.error(
-          JSON.stringify({
-            tag: 'STT_ERROR',
-            provider: 'sarvam',
-            status: response.status,
-            latencyMs,
-            error: errorText
-          })
-        );
-        throw new Error(`Sarvam STT failed with status ${response.status}: ${errorText}`);
+        safeLog.error('STT_ERROR', {
+          provider: 'sarvam',
+          status: response.status,
+          latencyMs,
+          error: errorText
+        });
+        throw new Error(`Sarvam STT failed with status ${response.status}`);
       }
 
       const data = (await response.json()) as {
@@ -114,16 +111,13 @@ export class SarvamSttProvider implements SttProvider {
       const rawLang = data.language_code || bcpCode;
       const detectedLang: Language = langMap[rawLang] || 'en';
 
-      console.log(
-        JSON.stringify({
-          tag: 'STT_SUCCESS',
-          provider: 'sarvam',
-          status: 200,
-          latencyMs,
-          language: detectedLang,
-          transcriptLength: data.transcript?.length || 0
-        })
-      );
+      safeLog.info('STT_SUCCESS', {
+        provider: 'sarvam',
+        status: 200,
+        latencyMs,
+        language: detectedLang,
+        transcriptLength: data.transcript?.length || 0
+      });
 
       return {
         text: data.transcript || '',
@@ -134,49 +128,5 @@ export class SarvamSttProvider implements SttProvider {
     } finally {
       clearTimeout(timeout);
     }
-  }
-}
-
-export class WhisperSttProvider implements SttProvider {
-  async transcribe(file: Express.Multer.File) {
-    const start = Date.now();
-    if (!process.env.GROQ_API_KEY) {
-      throw new Error('GROQ_API_KEY is not configured');
-    }
-    const { default: OpenAI } = await import('openai');
-    const client = new OpenAI({ apiKey: process.env.GROQ_API_KEY, baseURL: 'https://api.groq.com/openai/v1' });
-    const result = (await client.audio.transcriptions.create({
-      file: new File([new Uint8Array(file.buffer)], file.originalname || 'voice.webm', { type: file.mimetype }),
-      model: process.env.GROQ_STT_MODEL || 'whisper-large-v3',
-      prompt: vocabulary,
-      response_format: 'verbose_json'
-    })) as any;
-
-    const latencyMs = Date.now() - start;
-    const rawLang = result.language || 'en';
-    const detected: Language = rawLang.startsWith('hi')
-      ? 'hi'
-      : rawLang.startsWith('bn')
-      ? 'bn'
-      : rawLang.startsWith('ta')
-      ? 'ta'
-      : 'en';
-
-    console.log(
-      JSON.stringify({
-        tag: 'STT_SUCCESS',
-        provider: 'groq-whisper',
-        status: 200,
-        latencyMs,
-        language: detected
-      })
-    );
-
-    return {
-      text: result.text,
-      language: detected,
-      provider: 'groq-whisper',
-      latencyMs
-    };
   }
 }

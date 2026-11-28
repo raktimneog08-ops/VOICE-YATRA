@@ -1,21 +1,90 @@
 import 'dotenv/config';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
+import path from 'node:path';
 import { Readable } from 'node:stream';
-import express from 'express';
+import { fileURLToPath } from 'node:url';
+import express, { type NextFunction, type Request, type Response } from 'express';
 import cors from 'cors';
 import multer from 'multer';
 import { understand, localUnderstand } from './understanding.js';
 import { newSession, transition, type Session, type Turn } from './stateMachine.js';
-import { SarvamSttProvider, WhisperSttProvider, type SttProvider } from './adapters/SttProvider.js';
+import { SarvamSttProvider, type SttProvider } from './adapters/SttProvider.js';
 import { SarvamTtsProvider, BrowserTtsProvider, SARVAM_VOICES, type TtsProvider } from './adapters/TtsProvider.js';
 import { MockTrainAdapter } from './adapters/TrainAdapter.js';
 import { MockFlightAdapter } from './adapters/FlightAdapter.js';
 import { LocalNotifyAdapter } from './adapters/NotifyAdapter.js';
 import { vocabulary, trains, flights, stations } from './mockData.js';
 import { saySpoken, formatForSpeech, spokenPrompts, type Language } from './prompts.js';
+import {
+  initDatabase,
+  getBookingSessionById,
+  upsertBookingSession,
+  deleteBookingSession,
+  getVoiceSettings,
+  upsertVoiceSettings,
+  createAlert
+} from './db/index.js';
+import { getAuthSecret, optionalAuth, requireAuth } from './auth/index.js';
+import { authRouter } from './routes/auth.js';
+import { redactValue, safeLog } from './utils/redact.js';
+import {
+  ValidationError,
+  VALID_LANGUAGES,
+  requireNonEmptyString,
+  requireLanguage,
+  parseBoundedNumber,
+  requireSafeId
+} from './utils/validate.js';
 
 export const app = express();
-app.use(cors());
+app.disable('x-powered-by');
+
+// Security headers
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('X-DNS-Prefetch-Control', 'off');
+  res.setHeader('Permissions-Policy', 'camera=(), geolocation=(), payment=(), microphone=(self)');
+  res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
+  res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
+  if (req.path.startsWith('/api/auth') || req.path.startsWith('/api/payments')) {
+    res.setHeader('Cache-Control', 'no-store');
+  }
+  next();
+});
+
+// Restricted CORS allowlist with credentials support for HTTP-only cookies
+const DEFAULT_DEV_ORIGINS = [
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+  'http://localhost:3001',
+  'http://127.0.0.1:3001'
+];
+
+function getAllowedOrigins(): Set<string> {
+  const configured = (process.env.ALLOWED_ORIGINS || '')
+    .split(',')
+    .map(s => s.trim())
+    .filter(Boolean);
+  return new Set(configured.length > 0 ? configured : DEFAULT_DEV_ORIGINS);
+}
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin || getAllowedOrigins().has(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error('CORS_NOT_ALLOWED'));
+    },
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization']
+  })
+);
+
 app.use(express.json({ limit: '2mb' }));
 
 // 25MB in-memory upload limit; discarded immediately after transcription
@@ -24,43 +93,44 @@ const upload = multer({
   limits: { fileSize: 25 * 1024 * 1024 }
 });
 
-const sessions = new Map<string, Session>();
 const trainAdapter = new MockTrainAdapter();
 const flightAdapter = new MockFlightAdapter();
 const notifyAdapter = new LocalNotifyAdapter();
 
-// Initialize Speech Providers based on environment
+// Initialize Speech Providers based on environment (Sarvam AI only)
 const sttProvider: SttProvider = process.env.SARVAM_API_KEY
   ? new SarvamSttProvider()
-  : process.env.GROQ_API_KEY
-  ? new WhisperSttProvider()
   : new SarvamSttProvider('dummy-keyless');
 
 const ttsProvider: TtsProvider = process.env.SARVAM_API_KEY
   ? new SarvamTtsProvider()
   : new BrowserTtsProvider();
 
-const masked = (text: string, knownName?: string) => {
-  const safeName = knownName ? text.split(knownName).join('[name]') : text;
-  return safeName.replace(/\b\d{10}\b/g, '[PNR]');
-};
+function validateOptionalSpeaker(val: unknown): string | undefined {
+  if (val === undefined || val === null || val === '') return undefined;
+  if (typeof val !== 'string') {
+    throw new ValidationError('speaker must be a string');
+  }
+  const normalized = val.trim().toLowerCase();
+  if (!SARVAM_VOICES.some(v => v.id === normalized)) {
+    throw new ValidationError(`Unsupported speaker: ${normalized}`);
+  }
+  return normalized;
+}
 
-// Persistent voice configuration
-let persistentVoiceSettings = {
-  ttsProvider: 'sarvam',
-  model: 'bulbul:v3',
-  selectedSpeaker: process.env.SARVAM_TTS_SPEAKER || 'priya',
-  pace: 1.0
-};
+// Auth routes
+app.use('/api/auth', authRouter);
 
-app.get('/api/config', (_req, res) => {
+app.get('/api/health', (_req, res) => res.json({ ok: true }));
+
+app.get('/api/config', optionalAuth, (req, res) => {
   const hasSarvam = Boolean(process.env.SARVAM_API_KEY);
-  const hasGroq = Boolean(process.env.GROQ_API_KEY);
-  const offlineDemoMode = !hasSarvam && !hasGroq;
+  const offlineDemoMode = !hasSarvam;
 
-  const stt = process.env.STT_PROVIDER || (hasSarvam ? 'sarvam' : hasGroq ? 'whisper' : 'web-speech');
+  const stt = process.env.STT_PROVIDER || (hasSarvam ? 'sarvam' : 'web-speech');
   const tts = process.env.TTS_PROVIDER || (hasSarvam ? 'sarvam' : 'browser');
-  const llm = process.env.LLM_PROVIDER || (hasSarvam ? 'sarvam' : hasGroq ? 'groq' : 'local');
+  const llm = process.env.LLM_PROVIDER || (hasSarvam ? 'sarvam' : 'local');
+  const voiceSettings = getVoiceSettings(req.user?.id);
 
   res.json({
     offlineDemoMode,
@@ -68,8 +138,8 @@ app.get('/api/config', (_req, res) => {
     ttsProvider: tts,
     llmProvider: llm,
     ttsModel: ttsProvider instanceof SarvamTtsProvider ? ttsProvider.getModel() : 'bulbul:v3',
-    defaultSpeaker: persistentVoiceSettings.selectedSpeaker,
-    defaultPace: persistentVoiceSettings.pace,
+    defaultSpeaker: voiceSettings.selectedSpeaker,
+    defaultPace: voiceSettings.pace,
     vocabulary,
     stations,
     trains,
@@ -77,43 +147,65 @@ app.get('/api/config', (_req, res) => {
   });
 });
 
-// Voices catalogue endpoint (Section 4.A)
-app.get('/api/voices', (_req, res) => {
+// Voices catalogue endpoint
+app.get('/api/voices', optionalAuth, (req, res) => {
   const model = ttsProvider instanceof SarvamTtsProvider ? ttsProvider.getModel() : 'bulbul:v3';
-  const defaultSpeaker = persistentVoiceSettings.selectedSpeaker;
-  const defaultPace = persistentVoiceSettings.pace;
+  const voiceSettings = getVoiceSettings(req.user?.id);
 
   res.json({
     provider: 'sarvam',
     model,
-    defaultSpeaker,
-    defaultPace,
+    defaultSpeaker: voiceSettings.selectedSpeaker,
+    defaultPace: voiceSettings.pace,
     languages: ['en-IN', 'hi-IN', 'bn-IN', 'ta-IN', 'te-IN'],
     voices: SARVAM_VOICES
   });
 });
 
-// Voice Settings persistence endpoint (Section 4.D & 5)
-app.get('/api/settings/voice', (_req, res) => {
-  res.json(persistentVoiceSettings);
+// Per-user persisted Voice Settings endpoints
+app.get('/api/settings/voice', requireAuth, (req, res) => {
+  const settings = getVoiceSettings(req.user!.id);
+  res.json(settings);
 });
 
-app.post('/api/settings/voice', (req, res) => {
-  const { speaker, pace, model } = req.body || {};
-  if (speaker && typeof speaker === 'string') {
-    const valid = SARVAM_VOICES.some(v => v.id === speaker.toLowerCase().trim());
-    if (valid) persistentVoiceSettings.selectedSpeaker = speaker.toLowerCase().trim();
+app.post('/api/settings/voice', requireAuth, (req, res, next) => {
+  try {
+    const body = req.body || {};
+    const current = getVoiceSettings(req.user!.id);
+
+    const rawSpeaker =
+      body.selectedSpeaker !== undefined &&
+      body.selectedSpeaker !== null &&
+      (typeof body.selectedSpeaker !== 'string' || body.selectedSpeaker.trim().length > 0)
+        ? body.selectedSpeaker
+        : body.speaker;
+    const selectedSpeaker = validateOptionalSpeaker(rawSpeaker);
+    const pace =
+      body.pace !== undefined
+        ? parseBoundedNumber(body.pace, 'pace', 0.5, 2.0, current.pace)
+        : undefined;
+
+    if (body.model !== undefined && typeof body.model !== 'string') {
+      throw new ValidationError('model must be a string');
+    }
+
+    const saved = upsertVoiceSettings(req.user!.id, {
+      selectedSpeaker,
+      pace,
+      model: 'bulbul:v3'
+    });
+
+    res.json({
+      ok: true,
+      ...saved,
+      settings: saved
+    });
+  } catch (err) {
+    next(err);
   }
-  if (pace !== undefined && !isNaN(Number(pace))) {
-    persistentVoiceSettings.pace = Math.max(0.5, Math.min(2.0, Number(pace)));
-  }
-  if (model && typeof model === 'string') {
-    persistentVoiceSettings.model = model;
-  }
-  res.json({ ok: true, settings: persistentVoiceSettings });
 });
 
-// Short sample preview endpoint (Section 4.B)
+// Short sample preview endpoint (public)
 const PREVIEW_TEXTS: Record<Language, string> = {
   en: 'Hello! I am your VoiceYatra travel assistant.',
   hi: 'नमस्ते! मैं आपका वॉइसयात्रा सहायक हूँ।',
@@ -122,62 +214,113 @@ const PREVIEW_TEXTS: Record<Language, string> = {
   te: 'నమస్కారం! నేను మీ వాయిస్ యాత్ర సహాయకుడిని.'
 };
 
-app.get('/api/tts/preview', (req, res) => {
-  const language = ((req.query.language as string) || 'en') as Language;
-  const speaker = (req.query.speaker as string) || persistentVoiceSettings.selectedSpeaker;
-  const pace = req.query.pace ? Number(req.query.pace) : persistentVoiceSettings.pace;
-  const sampleText = PREVIEW_TEXTS[language] || PREVIEW_TEXTS.en;
-  handleTtsStream(sampleText, language, speaker, pace, res);
-});
-
-app.get('/api/health', (_req, res) => res.json({ ok: true }));
-
-app.delete('/api/session/:id', (req, res) => {
-  sessions.delete(req.params.id);
-  res.json({ ok: true });
-});
-
-// STT Endpoint
-app.post('/api/stt', upload.single('audio'), async (req, res) => {
-  if (!req.file) {
-    return res.status(400).json({ error: 'audio required' });
-  }
-
-  const sessionLanguage = req.body?.language || 'unknown';
-
-  if (!process.env.SARVAM_API_KEY && !process.env.GROQ_API_KEY) {
-    return res.status(503).json({
-      error: 'No server-side STT key configured. Use Web Speech fallback.',
-      fallback: true
-    });
-  }
-
+app.get('/api/tts/preview', optionalAuth, async (req, res, next) => {
   try {
-    const result = await sttProvider.transcribe(req.file, sessionLanguage);
-    res.json(result);
-  } catch (error: any) {
-    // If it's a short audio format error (400) or corrupt small audio chunk, return empty transcript rather than 502
-    if (error?.message && (error.message.includes('status 400') || error.message.includes('audio format'))) {
-      return res.json({
-        text: '',
-        language: sessionLanguage && sessionLanguage !== 'unknown' ? sessionLanguage : 'en',
-        provider: 'sarvam',
-        latencyMs: 0
+    const defaults = getVoiceSettings(req.user?.id);
+    const language = requireLanguage(req.query.language, 'en');
+    const speaker = validateOptionalSpeaker(req.query.speaker) || defaults.selectedSpeaker;
+    const pace = parseBoundedNumber(req.query.pace, 'pace', 0.5, 2.0, defaults.pace);
+    const sampleText = PREVIEW_TEXTS[language] || PREVIEW_TEXTS.en;
+    await handleTtsStream(sampleText, language, speaker, pace, res);
+  } catch (err) {
+    next(err);
+  }
+});
+
+// Session inspection & deletion with strict user_id ownership
+app.get('/api/sessions/:id', requireAuth, (req, res, next) => {
+  try {
+    const id = requireSafeId(req.params.id, 'sessionId');
+    const stored = getBookingSessionById(id);
+    if (!stored) {
+      return res.status(404).json({ error: 'NOT_FOUND', message: 'Session not found' });
+    }
+    if (stored.userId !== req.user!.id) {
+      return res.status(403).json({ error: 'FORBIDDEN', message: 'Access denied' });
+    }
+    return res.json({
+      id: stored.id,
+      stateVersion: stored.stateVersion,
+      session: stored.session
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+function handleDeleteSession(req: Request, res: Response, next: NextFunction) {
+  try {
+    const id = requireSafeId(req.params.id, 'sessionId');
+    const stored = getBookingSessionById(id);
+    if (!stored) {
+      return res.status(404).json({ error: 'NOT_FOUND', message: 'Session not found' });
+    }
+    if (stored.userId !== req.user!.id) {
+      return res.status(403).json({ error: 'FORBIDDEN', message: 'Access denied' });
+    }
+    deleteBookingSession(id, req.user!.id);
+    return res.json({ ok: true });
+  } catch (err) {
+    next(err);
+  }
+}
+
+app.delete('/api/sessions/:id', requireAuth, handleDeleteSession);
+app.delete('/api/session/:id', requireAuth, handleDeleteSession);
+
+// STT Endpoint (authenticated)
+app.post('/api/stt', requireAuth, upload.single('audio'), async (req, res, next) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({ error: 'VALIDATION_ERROR', message: 'audio required' });
+    }
+
+    const mime = (req.file.mimetype || '').toLowerCase();
+    const isAllowedAudioMime =
+      mime.startsWith('audio/') || mime === 'application/octet-stream' || mime === 'video/webm';
+    if (!isAllowedAudioMime) {
+      return res.status(400).json({ error: 'VALIDATION_ERROR', message: 'Invalid audio MIME type' });
+    }
+
+    const rawLang = typeof req.body?.language === 'string' ? req.body.language.trim() : '';
+    let sessionLanguage = 'unknown';
+    if (rawLang && rawLang !== 'unknown') {
+      sessionLanguage = VALID_LANGUAGES.has(rawLang as Language)
+        ? rawLang
+        : (() => {
+            throw new ValidationError('language must be one of: en, hi, bn, ta, te, unknown');
+          })();
+    }
+
+    if (!process.env.SARVAM_API_KEY) {
+      return res.status(503).json({
+        error: 'No server-side STT key configured. Use Web Speech fallback.',
+        fallback: true
       });
     }
 
-    console.error(
-      JSON.stringify({
-        tag: 'STT_ROUTE_ERROR',
-        message: error instanceof Error ? error.message : 'unknown',
-        status: 502
-      })
-    );
-    res.status(502).json({
-      error: 'Transcription failed. Fall back to Web Speech.',
-      fallback: true,
-      message: error instanceof Error ? error.message : 'unknown'
-    });
+    try {
+      const result = await sttProvider.transcribe(req.file, sessionLanguage);
+      return res.json(result);
+    } catch (error: unknown) {
+      const msg = error instanceof Error ? error.message : 'unknown';
+      if (msg.includes('status 400') || msg.includes('audio format')) {
+        return res.json({
+          text: '',
+          language: sessionLanguage !== 'unknown' ? sessionLanguage : 'en',
+          provider: 'sarvam',
+          latencyMs: 0
+        });
+      }
+
+      safeLog.error('STT_ROUTE_ERROR', { status: 502, err: error });
+      return res.status(502).json({
+        error: 'Transcription failed. Fall back to Web Speech.',
+        fallback: true
+      });
+    }
+  } catch (err) {
+    return next(err);
   } finally {
     // Ensure memory buffer is wiped immediately (no audio retained)
     if (req.file) {
@@ -186,41 +329,35 @@ app.post('/api/stt', upload.single('audio'), async (req, res) => {
   }
 });
 
-// TTS Endpoint
-app.post('/api/tts', async (req, res) => {
-  const { text, language = 'en', speaker, pace } = req.body as {
-    text?: string;
-    language?: Language;
-    speaker?: string;
-    pace?: number;
-  };
-
-  if (!text?.trim()) {
-    return res.status(400).json({ error: 'text required' });
-  }
-
-  if (!process.env.SARVAM_API_KEY) {
-    return res.status(503).json({
-      fallback: true,
-      error: 'Sarvam TTS key not configured. Using browser voice fallback.'
-    });
-  }
-
+// TTS Endpoint (authenticated)
+app.post('/api/tts', requireAuth, async (req, res, next) => {
   try {
-    const result = await ttsProvider.synthesize(text, language, { speaker, pace });
-    res.json(result);
-  } catch (err: any) {
-    console.error(
-      JSON.stringify({
-        tag: 'TTS_ROUTE_ERROR',
-        message: err instanceof Error ? err.message : 'unknown'
-      })
-    );
-    res.status(502).json({
-      fallback: true,
-      error: 'Sarvam TTS error',
-      message: err instanceof Error ? err.message : 'unknown'
-    });
+    const body = req.body || {};
+    const userVoice = getVoiceSettings(req.user!.id);
+    const text = requireNonEmptyString(body.text, 'text', 3500);
+    const language = requireLanguage(body.language, 'en');
+    const speaker = validateOptionalSpeaker(body.speaker) || userVoice.selectedSpeaker;
+    const pace = parseBoundedNumber(body.pace, 'pace', 0.5, 2.0, userVoice.pace);
+
+    if (!process.env.SARVAM_API_KEY) {
+      return res.status(503).json({
+        fallback: true,
+        error: 'Sarvam TTS key not configured. Using browser voice fallback.'
+      });
+    }
+
+    try {
+      const result = await ttsProvider.synthesize(text, language, { speaker, pace });
+      return res.json(result);
+    } catch (err: unknown) {
+      safeLog.error('TTS_ROUTE_ERROR', { status: 502, err });
+      return res.status(502).json({
+        fallback: true,
+        error: 'Sarvam TTS error'
+      });
+    }
+  } catch (err) {
+    return next(err);
   }
 });
 
@@ -233,7 +370,7 @@ async function handleTtsStream(
   res: express.Response
 ) {
   if (!text?.trim()) {
-    return res.status(400).send('text required');
+    return res.status(400).json({ error: 'VALIDATION_ERROR', message: 'text required' });
   }
 
   if (ttsProvider instanceof SarvamTtsProvider) {
@@ -255,8 +392,12 @@ async function handleTtsStream(
       const chosenSpeaker = ttsProvider.getSpeaker(language, speaker);
       const sarvamRes = await ttsProvider.fetchStream(text, language, { speaker: chosenSpeaker, pace });
       if (!sarvamRes.ok) {
-        const err = await sarvamRes.text();
-        return res.status(sarvamRes.status).send(err);
+        const errText = await sarvamRes.text();
+        safeLog.error('TTS_STREAM_UPSTREAM_ERROR', {
+          status: sarvamRes.status,
+          error: errText
+        });
+        return res.status(sarvamRes.status).json({ error: 'TTS_STREAM_ERROR', message: 'TTS stream failed' });
       }
       res.setHeader('Content-Type', 'audio/mpeg');
       res.setHeader('Transfer-Encoding', 'chunked');
@@ -276,8 +417,8 @@ async function handleTtsStream(
       } else {
         res.end();
       }
-    } catch (err: any) {
-      console.error('TTS stream pipe error:', err.message);
+    } catch (err: unknown) {
+      safeLog.error('TTS_STREAM_PIPE_ERROR', { err });
       if (!res.headersSent) res.status(502).send('Streaming error');
       else res.end();
     }
@@ -286,58 +427,73 @@ async function handleTtsStream(
   }
 }
 
-app.get('/api/tts/stream', (req, res) => {
-  const text = (req.query.text as string) || '';
-  const language = ((req.query.language as string) || 'en') as Language;
-  const speaker = req.query.speaker as string | undefined;
-  const pace = req.query.pace ? Number(req.query.pace) : 0.95;
-  handleTtsStream(text, language, speaker, pace, res);
-});
-
-app.post('/api/tts/stream', (req, res) => {
-  const { text, language = 'en', speaker, pace = 0.95 } = req.body || {};
-  handleTtsStream(text, language, speaker, pace, res);
-});
-
-// Turn Endpoint with Spoken Text Synthesis
-app.post('/api/turn', async (req, res) => {
+app.get('/api/tts/stream', requireAuth, async (req, res, next) => {
   try {
-    const {
-      sessionId,
-      text,
-      language = 'en',
-      session: incoming,
-      speaker: clientSpeaker,
-      pace: clientPace
-    } = req.body as {
-      sessionId?: string;
-      text?: string;
-      language?: Language;
-      session?: Session;
-      speaker?: string;
-      pace?: number;
-    };
+    const userVoice = getVoiceSettings(req.user!.id);
+    const text = requireNonEmptyString(req.query.text, 'text', 3500);
+    const language = requireLanguage(req.query.language, 'en');
+    const speaker = validateOptionalSpeaker(req.query.speaker) || userVoice.selectedSpeaker;
+    const pace = parseBoundedNumber(req.query.pace, 'pace', 0.5, 2.0, userVoice.pace);
+    await handleTtsStream(text, language, speaker, pace, res);
+  } catch (err) {
+    next(err);
+  }
+});
 
-    if (typeof text !== 'string') {
-      return res.status(400).json({ error: 'text required' });
-    }
+app.post('/api/tts/stream', requireAuth, async (req, res, next) => {
+  try {
+    const body = req.body || {};
+    const userVoice = getVoiceSettings(req.user!.id);
+    const text = requireNonEmptyString(body.text, 'text', 3500);
+    const language = requireLanguage(body.language, 'en');
+    const speaker = validateOptionalSpeaker(body.speaker) || userVoice.selectedSpeaker;
+    const pace = parseBoundedNumber(body.pace, 'pace', 0.5, 2.0, userVoice.pace);
+    await handleTtsStream(text, language, speaker, pace, res);
+  } catch (err) {
+    next(err);
+  }
+});
 
-    const existing = (sessionId && sessions.get(sessionId)) || incoming;
-    const active = existing ?? newSession(language);
-    if (incoming?.language && active.language !== incoming.language) {
-      active.language = incoming.language;
+// Turn Endpoint with DB-authoritative Session & Spoken Text Synthesis
+app.post('/api/turn', requireAuth, async (req, res, next) => {
+  try {
+    const body = req.body || {};
+    const userId = req.user!.id;
+    const userVoice = getVoiceSettings(userId);
+
+    const text = requireNonEmptyString(body.text, 'text', 2000);
+    const language = requireLanguage(body.language, req.user!.preferredLanguage);
+    const requestedSpeaker = validateOptionalSpeaker(body.speaker);
+    const requestedPace =
+      body.pace !== undefined
+        ? parseBoundedNumber(body.pace, 'pace', 0.5, 2.0, userVoice.pace)
+        : undefined;
+
+    // Never trust req.body.session; load authoritative session from SQLite
+    let active: Session;
+    if (body.sessionId !== undefined && body.sessionId !== null && body.sessionId !== '') {
+      const sessionId = requireSafeId(body.sessionId, 'sessionId');
+      const stored = getBookingSessionById(sessionId);
+      if (!stored) {
+        return res.status(404).json({ error: 'NOT_FOUND', message: 'Session not found' });
+      }
+      if (stored.userId !== userId) {
+        return res.status(403).json({ error: 'FORBIDDEN', message: 'Access denied' });
+      }
+      active = stored.session;
+    } else {
+      active = newSession(language);
     }
 
     let parsed: Turn;
     try {
       parsed = await understand(text, active.language);
     } catch (error) {
-      console.error('understanding_error', error instanceof Error ? error.message : 'unknown');
+      safeLog.error('UNDERSTANDING_ERROR', { err: error });
       parsed = localUnderstand(text, active.language);
     }
 
     const result = transition(active, text, parsed);
-    sessions.set(result.session.id, result.session);
 
     let extra: Record<string, unknown> = {};
     if (result.action === 'availability') {
@@ -358,14 +514,31 @@ app.post('/api/turn', async (req, res) => {
       );
     }
     if (result.action === 'alert' && result.alert) {
-      extra.alert = await notifyAdapter.schedule(result.alert);
+      const savedAlert = createAlert({
+        id: crypto.randomUUID(),
+        userId,
+        sessionId: result.session.id,
+        bookingType: result.session.trip.kind,
+        origin: result.alert.source || result.session.trip.source || '',
+        destination: result.alert.destination || result.session.trip.destination || '',
+        travelDate: result.alert.date || result.session.trip.date || '',
+        opensAt: result.alert.opensAt
+      });
+      await notifyAdapter.schedule(result.alert);
+      extra.alert = savedAlert;
     }
+
+    // Persist updated session to SQLite
+    const { stateVersion } = upsertBookingSession({
+      id: result.session.id,
+      userId,
+      session: result.session
+    });
 
     // Generate natural spoken text (<20 words, no symbols, spelled PNR)
     const lang = result.session.language;
     const t = result.session.trip;
 
-    // Determine prompt key corresponding to action/state
     const actionToKey: Record<string, string> = {
       alert: 'alertDone',
       delay: 'delay',
@@ -409,7 +582,10 @@ app.post('/api/turn', async (req, res) => {
       CANCEL_CONFIRM: 'cancelAsk'
     };
 
-    const promptKey = (result as any).promptKey || actionToKey[result.action] || (result.action !== 'none' ? stateToKey[result.session.state] : undefined);
+    const promptKey =
+      (result as any).promptKey ||
+      actionToKey[result.action] ||
+      (result.action !== 'none' ? stateToKey[result.session.state] : undefined);
     let spokenReply = '';
     if (promptKey && spokenPrompts[lang]?.[promptKey]) {
       spokenReply = saySpoken(lang, promptKey, {
@@ -435,14 +611,12 @@ app.post('/api/turn', async (req, res) => {
       });
     }
 
-    // Fallback to formatting result.reply directly for natural speech
     if (!spokenReply || spokenReply === promptKey || spokenReply.startsWith('S') || spokenReply.length < 5) {
       spokenReply = formatForSpeech(result.reply, lang);
     }
 
-    // Synthesize speech with Sarvam TTS using persistent voice configuration
-    const chosenSpeaker = clientSpeaker || persistentVoiceSettings.selectedSpeaker || 'priya';
-    const chosenPace = clientPace !== undefined && !isNaN(Number(clientPace)) ? Number(clientPace) : persistentVoiceSettings.pace;
+    const chosenSpeaker = requestedSpeaker || userVoice.selectedSpeaker || 'priya';
+    const chosenPace = requestedPace ?? userVoice.pace;
 
     const textToSpeak = spokenReply || formatForSpeech(result.reply, lang);
     const streamUrl = `/api/tts/stream?text=${encodeURIComponent(textToSpeak)}&language=${lang}&speaker=${encodeURIComponent(chosenSpeaker)}&pace=${chosenPace}`;
@@ -456,51 +630,133 @@ app.post('/api/turn', async (req, res) => {
       }
     }
 
-    const debug = {
-      at: new Date().toISOString(),
-      transcript: masked(text, result.session.trip.passengerName),
-      intent: parsed.intent,
-      slots: {
-        ...parsed.slots,
-        passenger_name: parsed.slots.passenger_name ? '[name]' : undefined
-      },
-      language: result.session.language,
-      state: result.session.state,
-      confidence: parsed.confidence,
-      speaker: chosenSpeaker,
-      pace: chosenPace
-    };
-    console.log(JSON.stringify(debug));
+    const knownNames: string[] = [];
+    if (result.session.trip.passengerName) knownNames.push(result.session.trip.passengerName);
+    if (Array.isArray(result.session.bookingState?.passengers)) {
+      for (const p of result.session.bookingState.passengers) {
+        if (p?.name) knownNames.push(p.name);
+      }
+    }
 
-    res.json({
+    const safeDebug = redactValue(
+      {
+        at: new Date().toISOString(),
+        intent: parsed.intent,
+        slots: parsed.slots,
+        language: result.session.language,
+        state: result.session.state,
+        confidence: parsed.confidence,
+        speaker: chosenSpeaker,
+        pace: chosenPace
+      },
+      knownNames
+    );
+
+    safeLog.info(
+      'TURN_PROCESSED',
+      {
+        sessionId: result.session.id,
+        stateVersion,
+        intent: parsed.intent,
+        language: result.session.language,
+        state: result.session.state,
+        confidence: parsed.confidence,
+        speaker: chosenSpeaker,
+        pace: chosenPace
+      },
+      knownNames
+    );
+
+    return res.json({
       session: result.session,
+      sessionId: result.session.id,
+      stateVersion,
       reply: result.reply,
       spokenReply,
       streamUrl,
       audioBase64,
       speaker: chosenSpeaker,
       pace: chosenPace,
-      model: persistentVoiceSettings.model,
+      model: userVoice.model,
       action: result.action,
       fallback: result.fallback,
-      debug,
+      debug: safeDebug,
       ...extra
     });
-  } catch (err: any) {
-    console.error('CRITICAL /api/turn ERROR:', err);
-    res.status(500).json({
-      error: 'Turn processing error',
-      message: err instanceof Error ? err.message : 'unknown'
-    });
+  } catch (err) {
+    return next(err);
   }
 });
 
-const port = Number(process.env.PORT || 3001);
-app.listen(port, '0.0.0.0', () => {
-  const providerNotice = process.env.SARVAM_API_KEY
-    ? 'Sarvam AI enabled (Saaras v4 STT, Bulbul TTS)'
-    : process.env.GROQ_API_KEY
-    ? 'Groq enabled'
-    : 'keyless offline demo mode';
-  console.log(`VoiceYatra API listening on ${port}; ${providerNotice}`);
+// Global error-handling middleware
+app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
+  if (err instanceof ValidationError) {
+    return res.status(400).json({
+      error: err.code,
+      message: err.message
+    });
+  }
+
+  if (err instanceof SyntaxError && 'body' in err) {
+    return res.status(400).json({
+      error: 'INVALID_JSON',
+      message: 'Malformed JSON request body'
+    });
+  }
+
+  if (err instanceof multer.MulterError) {
+    if (err.code === 'LIMIT_FILE_SIZE') {
+      return res.status(413).json({
+        error: 'FILE_TOO_LARGE',
+        message: 'Uploaded audio exceeds 25MB limit'
+      });
+    }
+    return res.status(400).json({
+      error: 'UPLOAD_ERROR',
+      message: 'Invalid audio upload'
+    });
+  }
+
+  if (
+    err &&
+    typeof err === 'object' &&
+    ((err as { type?: unknown }).type === 'entity.too.large' ||
+      (err as { status?: unknown }).status === 413 ||
+      (err as { statusCode?: unknown }).statusCode === 413)
+  ) {
+    return res.status(413).json({
+      error: 'PAYLOAD_TOO_LARGE',
+      message: 'Request payload exceeds size limit'
+    });
+  }
+
+  if (err instanceof Error && err.message === 'CORS_NOT_ALLOWED') {
+    return res.status(403).json({
+      error: 'CORS_NOT_ALLOWED',
+      message: 'Origin not allowed'
+    });
+  }
+
+  safeLog.error('UNHANDLED_SERVER_ERROR', { err });
+  return res.status(500).json({
+    error: 'INTERNAL_ERROR',
+    message: 'An internal server error occurred'
+  });
 });
+
+const entryPath = process.argv[1] ? path.resolve(process.argv[1]) : '';
+const isMainModule =
+  entryPath === path.resolve(fileURLToPath(import.meta.url)) &&
+  process.env.NODE_ENV !== 'test';
+
+if (isMainModule) {
+  getAuthSecret();
+  initDatabase();
+  const port = Number(process.env.PORT || 3001);
+  app.listen(port, '0.0.0.0', () => {
+    const providerNotice = process.env.SARVAM_API_KEY
+      ? 'Sarvam AI enabled (Saaras v4 STT, Bulbul TTS)'
+      : 'keyless offline demo mode';
+    safeLog.info('SERVER_STARTED', { port, providerNotice });
+  });
+}

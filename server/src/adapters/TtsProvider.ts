@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import type { Language } from '../prompts.js';
+import { safeLog } from '../utils/redact.js';
 
 export interface TtsResult {
   audioBase64: string;
@@ -268,23 +269,20 @@ export class SarvamTtsProvider implements TtsProvider {
         const latencyMs = Date.now() - start;
 
         if (streamRes.status === 429 && attempt === 1) {
-          console.warn('[TTS_RATE_LIMIT] 429 received, backing off 1s...');
+          safeLog.warn('TTS_RATE_LIMIT', { provider: 'sarvam', status: 429 });
           await new Promise(r => setTimeout(r, 1000));
           continue;
         }
 
         if (!streamRes.ok) {
           const errText = await streamRes.text();
-          console.error(
-            JSON.stringify({
-              tag: 'TTS_STREAM_ERROR',
-              provider: 'sarvam',
-              status: streamRes.status,
-              latencyMs,
-              error: errText
-            })
-          );
-          throw new Error(`Sarvam TTS stream failed with status ${streamRes.status}: ${errText}`);
+          safeLog.error('TTS_STREAM_ERROR', {
+            provider: 'sarvam',
+            status: streamRes.status,
+            latencyMs,
+            error: errText
+          });
+          throw new Error(`Sarvam TTS stream failed with status ${streamRes.status}`);
         }
 
         const arrayBuffer = await streamRes.arrayBuffer();
@@ -301,16 +299,13 @@ export class SarvamTtsProvider implements TtsProvider {
           fs.writeFileSync(diskPath, buf);
         } catch {}
 
-        console.log(
-          JSON.stringify({
-            tag: 'TTS_STREAM_SUCCESS',
-            provider: 'sarvam',
-            status: 200,
-            latencyMs,
-            cached: false,
-            bytes: buf.length
-          })
-        );
+        safeLog.info('TTS_STREAM_SUCCESS', {
+          provider: 'sarvam',
+          status: 200,
+          latencyMs,
+          cached: false,
+          bytes: buf.length
+        });
 
         return {
           audioBase64,

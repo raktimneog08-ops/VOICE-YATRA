@@ -309,7 +309,7 @@ export default function App() {
   const [dark, setDark] = useState(false);
   const [demoMode, setDemoMode] = useState(false);
   const [offline, setOffline] = useState(false);
-  const [sttProvider, setSttProvider] = useState<'sarvam' | 'whisper' | 'web-speech'>('sarvam');
+  const [sttProvider, setSttProvider] = useState<'sarvam' | 'web-speech'>('sarvam');
   const [ttsProvider, setTtsProvider] = useState<'sarvam' | 'browser'>('sarvam');
   const [micUnavailable, setMicUnavailable] = useState(false);
   const [stream, setStream] = useState('');
@@ -1043,7 +1043,7 @@ export default function App() {
   // Determine truthful STT/TTS status
   let sttStatus: 'sarvam' | 'browser' | 'offline' = 'offline';
   if (!offline && !demoMode && !micUnavailable) {
-    sttStatus = (sttProvider === 'sarvam' || sttProvider === 'whisper') ? 'sarvam' : 'browser';
+    sttStatus = sttProvider === 'sarvam' ? 'sarvam' : 'browser';
   }
 
   const currentGreeting = say(lang, 'greeting');

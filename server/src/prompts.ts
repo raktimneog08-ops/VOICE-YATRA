@@ -329,8 +329,6 @@ export const prompts: Record<Language, Record<string, string>> = {
 
     statusSarvam: 'Sarvam active',
     statusSarvamTip: 'Using Sarvam AI Saaras v4 STT & Bulbul neural voices',
-    statusWhisper: 'Whisper active',
-    statusWhisperTip: 'Using server-side Groq Whisper for speech recognition',
     statusBrowser: 'Browser voice',
     statusBrowserTip: 'Using local Web Speech API fallback',
     statusOffline: 'Offline demo mode',
@@ -437,8 +435,6 @@ export const prompts: Record<Language, Record<string, string>> = {
 
     statusSarvam: 'सर्वम सक्रिय',
     statusSarvamTip: 'सर्वम एआई सारस v4 STT और बुलबुल न्यूरल वॉयस सक्रिय है',
-    statusWhisper: 'व्हिस्पर सक्रिय',
-    statusWhisperTip: 'आवाज़ पहचान के लिए सर्वर-साइड व्हिस्पर सक्रिय है',
     statusBrowser: 'ब्राउज़र आवाज़',
     statusBrowserTip: 'लोकल वेब स्पीच एपीआई का उपयोग कर रहा है',
     statusOffline: 'ऑफ़लाइन डेमो मोड',
@@ -545,8 +541,6 @@ export const prompts: Record<Language, Record<string, string>> = {
 
     statusSarvam: 'সারভম সক্রিয়',
     statusSarvamTip: 'সারভম এআই সারস v4 STT এবং বুলবুল নিউরাল ভয়েস সক্রিয়',
-    statusWhisper: 'হুইস্পার সক্রিয়',
-    statusWhisperTip: 'ভয়েস চেনার জন্য সার্ভার-সাইড হুইস্পার সক্রিয়',
     statusBrowser: 'ব্রাউজার ভয়েস',
     statusBrowserTip: 'লোকাল ওয়েব স্পিচ এপিআই ব্যবহার করা হচ্ছে',
     statusOffline: 'অফলাইন ডেমো মোড',
@@ -653,8 +647,6 @@ export const prompts: Record<Language, Record<string, string>> = {
 
     statusSarvam: 'சார்வம் செயலில்',
     statusSarvamTip: 'சார்வம் AI சாரஸ் v4 STT மற்றும் புல்புல் நியூரல் குரல் செயலில் உள்ளது',
-    statusWhisper: 'விஸ்பர் செயலில்',
-    statusWhisperTip: 'குரல் அறிதலுக்கான சர்வர் விஸ்பர் செயலில் உள்ளது',
     statusBrowser: 'உலாவி குரல்',
     statusBrowserTip: 'உள்ளூர் வெப் ஸ்பீச் ஏபிஐ பயன்படுத்துகிறது',
     statusOffline: 'ஆஃப்லைன் டெமோ',
@@ -761,8 +753,6 @@ export const prompts: Record<Language, Record<string, string>> = {
 
     statusSarvam: 'సర్వం క్రియాశీలం',
     statusSarvamTip: 'సర్వం AI సారస్ v4 STT & బుల్‌బుల్ న్యూరల్ వాయిస్',
-    statusWhisper: 'విస్పర్ క్రియాశీలం',
-    statusWhisperTip: 'సర్వర్-సైడ్ గ్రోక్ విస్పర్',
     statusBrowser: 'బ్రౌజర్ వాయిస్',
     statusBrowserTip: 'స్థానిక వెబ్ స్పీచ్ API',
     statusOffline: 'ఆఫ్‌లైన్ డెమో మోడ్',

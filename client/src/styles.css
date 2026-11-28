@@ -146,15 +146,13 @@ h1, h2, h3, .brand b, .hero h1, .pnr {
   transform: translateY(-1px);
 }
 
-.status-pill.status-sarvam,
-.status-pill.status-whisper {
+.status-pill.status-sarvam {
   background: #e2f5ec;
   color: #0d5538;
   border-color: #86d4aa;
 }
 
-.dark .status-pill.status-sarvam,
-.dark .status-pill.status-whisper {
+.dark .status-pill.status-sarvam {
   background: #0f3524;
   color: #86efac;
   border-color: #1d6b47;

@@ -453,7 +453,7 @@ export function localUnderstand(
 export async function understand(text: string, sessionLanguage: Language) {
   const local = localUnderstand(text, sessionLanguage);
   const provider =
-    process.env.LLM_PROVIDER || (process.env.SARVAM_API_KEY ? 'sarvam' : process.env.GROQ_API_KEY ? 'groq' : 'local');
+    process.env.LLM_PROVIDER || (process.env.SARVAM_API_KEY ? 'sarvam' : 'local');
 
   if (provider === 'sarvam' && process.env.SARVAM_API_KEY) {
     try {

@@ -180,7 +180,6 @@ test('Check (a): switching language changes all visible text without English lef
     'micThinking',
     'micSpeaking',
     'statusSarvam',
-    'statusWhisper',
     'statusBrowser',
     'statusOffline',
     'tickets',
@@ -264,7 +263,7 @@ test('Check (e): status pill reflects active STT mode and never says "Connected"
 
   function resolveStatus(offline: boolean, demoMode: boolean, micUnavailable: boolean, stt: string) {
     if (offline || demoMode || micUnavailable) return 'offline';
-    return stt === 'sarvam' || stt === 'whisper' ? 'sarvam' : 'browser';
+    return stt === 'sarvam' ? 'sarvam' : 'browser';
   }
 
   assert.equal(resolveStatus(false, false, false, 'sarvam'), 'sarvam');
@@ -289,15 +288,22 @@ test('Sarvam 1: STT failure triggers Web Speech fallback cleanly', async () => {
     originalname: 'test.webm'
   };
 
-  await assert.rejects(
-    async () => {
-      await provider.transcribe(dummyFile, 'hi');
-    },
-    (err: Error) => {
-      assert.ok(err.message.includes('Sarvam STT failed') || err.message.includes('fetch'));
-      return true;
-    }
-  );
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = (async () => new Response('Unauthorized', { status: 403 })) as typeof fetch;
+
+  try {
+    await assert.rejects(
+      async () => {
+        await provider.transcribe(dummyFile, 'hi');
+      },
+      (err: Error) => {
+        assert.ok(err.message.includes('Sarvam STT failed') || err.message.includes('fetch'));
+        return true;
+      }
+    );
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });
 
 test('Sarvam 2: TTS audio caching serves disk/memory hits instantaneously', async () => {
@@ -484,10 +490,18 @@ test('Real-World Scenario 4: Customer changes travel date with correction', () =
   r = say(r.session, 'yes');
   assert.equal(r.session.state, 'S2');
 
-  // Customer changes date
-  r = say(r.session, 'Actually change the date to 29 November');
+  const future = new Date(Date.now() + 5 * 24 * 60 * 60 * 1000);
+  const futurePhrase = new Intl.DateTimeFormat('en-IN', {
+    day: 'numeric',
+    month: 'long',
+    timeZone: 'Asia/Kolkata'
+  }).format(future);
+  const expectedIso = future.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+
+  // Customer changes date to a date-invariant future day
+  r = say(r.session, `Actually change the date to ${futurePhrase}`);
   assert.notEqual(r.session.trip.date, oldDate);
-  assert.match(r.session.trip.date!, /\d{4}-11-29/);
+  assert.equal(r.session.trip.date, expectedIso);
 });
 
 test('Real-World Scenario 5: Customer switches language midway without losing slots', () => {
