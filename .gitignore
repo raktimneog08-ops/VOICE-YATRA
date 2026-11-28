@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Build outputs & TypeScript incremental info
+dist/
+client/dist/
+server/dist/
+*.tsbuildinfo
+
+# Environment & secrets (never commit .env files; preserve *.example templates)
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Embedded SQLite database & runtime data
+server/data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Generated TTS audio caches
+audio-cache/
+server/audio-cache/
+client/public/audio/cache/*.mp3
+
+# Test artifacts, coverage & logs
+coverage/
+playwright-report/
+test-results/
+*.log
+npm-debug.log*
+
+# OS, editor & agent scratch metadata
+.DS_Store
+Thumbs.db
+.agents/

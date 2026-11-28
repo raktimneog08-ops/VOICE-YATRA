@@ -1,0 +1,2 @@
+export interface NotifyAdapter { schedule(alert:{source:string|undefined;destination:string|undefined;date:string|undefined;opensAt:string}):Promise<{id:string;createdAt:string}> }
+export class LocalNotifyAdapter implements NotifyAdapter { async schedule(_alert:{source:string|undefined;destination:string|undefined;date:string|undefined;opensAt:string}){return {id:`alert-${Date.now()}`,createdAt:new Date().toISOString()};} }

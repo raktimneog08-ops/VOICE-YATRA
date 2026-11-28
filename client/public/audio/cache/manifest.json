@@ -1,0 +1,794 @@
+{
+  "en:greeting": {
+    "lang": "en",
+    "key": "greeting",
+    "text": "Namaste! I'm VoiceYatra. I can book trains, flights, or check delays. Where shall we go?",
+    "hash": "3fe680674b98d835b7b915c3abdf403f2114eaeb6ea7bbedc74ad1048dada596"
+  },
+  "en:route": {
+    "lang": "en",
+    "key": "route",
+    "text": "Sure, Kolkata to New Delhi on 15 December. Correct?",
+    "hash": "588ca55b7a8e4e13b364082443ed8d6ee679753f62163be7d984f96cd9864683"
+  },
+  "en:askSource": {
+    "lang": "en",
+    "key": "askSource",
+    "text": "Got it. Where are you starting from?",
+    "hash": "e2b006c10209e31e3dbe6fdea5b98f3dd919ea8df5ec08aef33eb5d390bd800f"
+  },
+  "en:askDestination": {
+    "lang": "en",
+    "key": "askDestination",
+    "text": "Understood. Where would you like to go?",
+    "hash": "e79b8ae4e5726c9c5aa79b4b833bcd69a8db34ae0e0207735a4fd10676b7abf1"
+  },
+  "en:askDate": {
+    "lang": "en",
+    "key": "askDate",
+    "text": "Sure. Which date would you like to travel?",
+    "hash": "7b7f2e9b483c88337e2c6d7b7ea0bb78ad43d50fa7d4edd7ecdfeed98208e3be"
+  },
+  "en:askConfirmRoute": {
+    "lang": "en",
+    "key": "askConfirmRoute",
+    "text": "Kolkata to New Delhi on 15 December. Is that right?",
+    "hash": "ed6c8f98889e721b623630aa52d224f14fac88bf42d4fd9e11f48e79e830ff6e"
+  },
+  "en:availability": {
+    "lang": "en",
+    "key": "availability",
+    "text": "Found three trains. Shall I read them out?",
+    "hash": "291f4577a913a0cab27f9b167620fb173a0316d9de8dca69155e7e12fc75c74d"
+  },
+  "en:notOpen": {
+    "lang": "en",
+    "key": "notOpen",
+    "text": "Booking opens 15 December. Should I set a reminder?",
+    "hash": "3b22db63a0daece227d7aba72241389c9b644a23fae4cb9bace8b3a38ea744d1"
+  },
+  "en:alertDone": {
+    "lang": "en",
+    "key": "alertDone",
+    "text": "Done! I'll remind you an hour before booking opens.",
+    "hash": "2976a61fe9cf7e4954284eead17e1af4a9e7788d529a2bef57cb1ac427de55ed"
+  },
+  "en:chooseTrain": {
+    "lang": "en",
+    "key": "chooseTrain",
+    "text": "Which train would you prefer?",
+    "hash": "9ded2c83e13ae116d09f46a06ef491e744c7ffead1b0c7034e167508f9688b7f"
+  },
+  "en:trainConfirm": {
+    "lang": "en",
+    "key": "trainConfirm",
+    "text": "Rajdhani Express, three A C, leaves at 16:55. Sounds good?",
+    "hash": "2ab88c4580ebbae814b60e892f0bf1441ecc03a77aed07d862c82ff2be4b1482"
+  },
+  "en:askName": {
+    "lang": "en",
+    "key": "askName",
+    "text": "Sure. What is the passenger's name?",
+    "hash": "1d07816bff241ae2efb3ce08c3b188686c580c37964bdab550a5b9da7d024836"
+  },
+  "en:spell": {
+    "lang": "en",
+    "key": "spell",
+    "text": "I heard R, A, K, T, I, M. Is that correct?",
+    "hash": "997732bcb8f3d4657aab242eeb318b9ea57030af83634aa0486beb957451a2f8"
+  },
+  "en:spellAgain": {
+    "lang": "en",
+    "key": "spellAgain",
+    "text": "Sorry about that. Please spell the name letter by letter.",
+    "hash": "e4f03a9ea995ed183b814b6931fcfd85cc29cd1bdf63970d9f5d160c64fbe087"
+  },
+  "en:askAge": {
+    "lang": "en",
+    "key": "askAge",
+    "text": "Got it. What is the passenger's age?",
+    "hash": "fe1d5ca46cd1272e1babebe7b98a35aeba2033a6facd5854743d3e2bf7d9e870"
+  },
+  "en:confirmAge": {
+    "lang": "en",
+    "key": "confirmAge",
+    "text": "Age {age}. Correct?",
+    "hash": "389c42a4128e8222b205ecbcd7a9d74a7c530bc3dc367469c9979bbd36cfe478"
+  },
+  "en:askGender": {
+    "lang": "en",
+    "key": "askGender",
+    "text": "And what is the passenger's gender?",
+    "hash": "68a131477af6c528c5893c8298760d90dc2603dc69464c3d5db43703623c3820"
+  },
+  "en:confirmGender": {
+    "lang": "en",
+    "key": "confirmGender",
+    "text": "{gender}. Right?",
+    "hash": "ec16a1965586faabec679ce98fa59a21ad9eb036aa72d3a368fba1431004be80"
+  },
+  "en:summary": {
+    "lang": "en",
+    "key": "summary",
+    "text": "Okay, Kolkata to New Delhi, Rajdhani Express three A C. {name}, age {age}. Fare 1850 rupees. Say confirm to book.",
+    "hash": "bffa70b150200dd4452ecec47d6c66504bfdda19ba48a620700d6b3641bf445e"
+  },
+  "en:confirmRisk": {
+    "lang": "en",
+    "key": "confirmRisk",
+    "text": "Please say confirm to book, or say change to edit.",
+    "hash": "bbc186a707a1b5ddcb047424e7db9d7928a7a40d55c8e1af446e9ed5478f827e"
+  },
+  "en:booked": {
+    "lang": "en",
+    "key": "booked",
+    "text": "Great! Your ticket is booked. PNR is {pnr}.",
+    "hash": "251c330b4bcc1c5ede5d97d8da77781aa5dfefcfbab7a9a98a584b15506bdb0e"
+  },
+  "en:delay": {
+    "lang": "en",
+    "key": "delay",
+    "text": "Ek minute... Rajdhani Express is running 25 minutes late. New departure 16:55, platform 9.",
+    "hash": "54fd9c5b060574121bd6f9acd5513a610a2eb477f92d4cb7f0c14a91acbcbf5b"
+  },
+  "en:flight": {
+    "lang": "en",
+    "key": "flight",
+    "text": "Cheapest flight is IndiGo at 16:55 for 1850 rupees. Want to book it?",
+    "hash": "0d8f87c99216a6746355207a7562bdfa8c30248b77e7e57332d106ea3da21fc7"
+  },
+  "en:cancelAsk": {
+    "lang": "en",
+    "key": "cancelAsk",
+    "text": "Cancel this booking? Please say yes or no.",
+    "hash": "d8fa0ee3786c2905693fa63096cff8de574c2e9e525e865298aa12ec4f7d3ea7"
+  },
+  "en:cancelled": {
+    "lang": "en",
+    "key": "cancelled",
+    "text": "Okay, cancelled that step.",
+    "hash": "3ac3f89625446b5eb54e6f8a36594da49f4c9da502a063b4ff5d3c6e1a57923c"
+  },
+  "en:repeat": {
+    "lang": "en",
+    "key": "repeat",
+    "text": "I said: {last}",
+    "hash": "6fa4fbc0c2fc0c5a2bfee4e8bf677e985f026b4218bc09a8b1f0f6fa85ce85ab"
+  },
+  "en:help": {
+    "lang": "en",
+    "key": "help",
+    "text": "I can book trains and flights and check delays. Which one would you like?",
+    "hash": "95f187c0dc885daa66bfb483f0d9bf9cfab28de3fec2eb04ebe425d06f1b8dc0"
+  },
+  "en:didNotHear": {
+    "lang": "en",
+    "key": "didNotHear",
+    "text": "Sorry, I couldn't hear you clearly. Could you say that again?",
+    "hash": "a5f3cbbed8bb59f7451fcf55ec44e1789e83d7b38143c1b9bf507b5cac18f5f0"
+  },
+  "en:noMatch": {
+    "lang": "en",
+    "key": "noMatch",
+    "text": "I didn't quite catch that. Could you say it another way?",
+    "hash": "e035b6a02edb2df5083424c7bf234b73d0c0f48949a671b141717c91e2f91074"
+  },
+  "en:languageAsk": {
+    "lang": "en",
+    "key": "languageAsk",
+    "text": "Shall I continue in {language}?",
+    "hash": "ae4ae36952ecbd44607c6f4f336bcd28b2f76bc74b5e79db4985f79dda7cf309"
+  },
+  "en:sttFallback": {
+    "lang": "en",
+    "key": "sttFallback",
+    "text": "Voice recognition is unavailable right now. You can type below.",
+    "hash": "9584f5b7081a266ab7cd1eb047f4febdc7170d497c4446257750ade0f5e9bdd9"
+  },
+  "en:wrongDate": {
+    "lang": "en",
+    "key": "wrongDate",
+    "text": "Sorry about that. Which date would you like?",
+    "hash": "e9ab741b5c1d32386311ef7a4939cdcf2b5b990c2e642fc0c04fa7dc55842017"
+  },
+  "en:acknowledgement": {
+    "lang": "en",
+    "key": "acknowledgement",
+    "text": "Got it.",
+    "hash": "97ee38bd02ff50aa0c4b8f405a5c333fb423da8d7512c0f847bfe221590f8fed"
+  },
+  "hi:greeting": {
+    "lang": "hi",
+    "key": "greeting",
+    "text": "नमस्ते! मैं वॉइस यात्रा हूँ। ट्रेन, फ्लाइट बुक कर सकता हूँ। कहाँ चलेंगे?",
+    "hash": "d375d0109ee4805d9844df23c29a2369ab07cddf1d518b1748ee62f284c610dc"
+  },
+  "hi:route": {
+    "lang": "hi",
+    "key": "route",
+    "text": "हाँ, Kolkata से New Delhi, 15 December। सही है ना?",
+    "hash": "726b58f97ccdc73b585118e704d527f7caab234159ce01c836c1e8a5339abc6d"
+  },
+  "hi:askSource": {
+    "lang": "hi",
+    "key": "askSource",
+    "text": "ठीक है। आप कहाँ से यात्रा शुरू करेंगे?",
+    "hash": "4d37ea93c94ef7c4d850984593d130323f66a3e3d53988ccfe1bb36d84fa08ee"
+  },
+  "hi:askDestination": {
+    "lang": "hi",
+    "key": "askDestination",
+    "text": "समझा। आप कहाँ जाना चाहते हैं?",
+    "hash": "5c10e76728b1c5a4354890c13f82ab03cf2a210730ce68e323126b184bdf1f7b"
+  },
+  "hi:askDate": {
+    "lang": "hi",
+    "key": "askDate",
+    "text": "हाँ। आप किस तारीख़ को चलेंगे?",
+    "hash": "134cbadd63de4bf05f7a68bb3e36e0a275561eb7f8db4e306f2dfbead755a4fe"
+  },
+  "hi:askConfirmRoute": {
+    "lang": "hi",
+    "key": "askConfirmRoute",
+    "text": "Kolkata से New Delhi, 15 December। क्या यह सही है?",
+    "hash": "abe88ca66dedc2ecd595c4447653d20ef55a20ca370782ffe3b14236e14552df"
+  },
+  "hi:availability": {
+    "lang": "hi",
+    "key": "availability",
+    "text": "तीन ट्रेन विकल्प मिले हैं। क्या पढ़कर सुनाऊँ?",
+    "hash": "ffe3eda4b78470df66552730f4b6f2bfb81b3334e673a56435b0c91ed3009d16"
+  },
+  "hi:notOpen": {
+    "lang": "hi",
+    "key": "notOpen",
+    "text": "बुकिंग 15 December को खुलेगी। क्या याद दिला दूँ?",
+    "hash": "59c878e55f6fd5eb964e8636db75369a1ae35a35b497504c2fa85f0da7ae3180"
+  },
+  "hi:alertDone": {
+    "lang": "hi",
+    "key": "alertDone",
+    "text": "बिल्कुल! बुकिंग खुलने से एक घंटे पहले याद दिला दूँगा।",
+    "hash": "b025ef449dca24143483a251f247d1cd113f9501f5b1e16929349f4ff0f6e492"
+  },
+  "hi:chooseTrain": {
+    "lang": "hi",
+    "key": "chooseTrain",
+    "text": "आप कौन सी ट्रेन लेना चाहेंगे?",
+    "hash": "f49a2c3f216932144a8cb709e70637ef1b4bac90363c86b21c390e547ba233fe"
+  },
+  "hi:trainConfirm": {
+    "lang": "hi",
+    "key": "trainConfirm",
+    "text": "Rajdhani Express, 3 ए सी, प्रस्थान 16:55। ठीक है?",
+    "hash": "4253c97d87c73663d946aaf7f58922d7d6af13eb1ac1a10c3df4872bbdbdd8c5"
+  },
+  "hi:askName": {
+    "lang": "hi",
+    "key": "askName",
+    "text": "हाँ। यात्री का नाम बताइए?",
+    "hash": "79b2707b195306c4253199176b9f20eb7dbebce13fc3919616613e29dd350c2b"
+  },
+  "hi:spell": {
+    "lang": "hi",
+    "key": "spell",
+    "text": "मैंने R, A, K, T, I, M सुना। सही है ना?",
+    "hash": "a98a8b8573955f8f6d691f25cd3bd7065ebd87ba6901be23d71a4076fbbd7f70"
+  },
+  "hi:spellAgain": {
+    "lang": "hi",
+    "key": "spellAgain",
+    "text": "माफ़ कीजिए। कृपया अपना नाम एक-एक अक्षर करके बोलें।",
+    "hash": "1a1fc07a400292ba14519b7fe3b9b865259b301f1349e91172512856592a49dc"
+  },
+  "hi:askAge": {
+    "lang": "hi",
+    "key": "askAge",
+    "text": "समझ गया। यात्री की उम्र क्या है?",
+    "hash": "9f8ceae8e1690be37c7a5443ce46e42fd26b6da85615caf9907030e1473b1543"
+  },
+  "hi:confirmAge": {
+    "lang": "hi",
+    "key": "confirmAge",
+    "text": "उम्र {age} साल। सही है?",
+    "hash": "e85fb12f42b77f6addc25a488ce285d9a87a7a30fbf0841f4a69fb7d37afefe1"
+  },
+  "hi:askGender": {
+    "lang": "hi",
+    "key": "askGender",
+    "text": "और यात्री का लिंग क्या है?",
+    "hash": "7233ab810ecbe4dbc2fd5d0ecbd2ced440c1e11912c149226b8b14f5fc75d01a"
+  },
+  "hi:confirmGender": {
+    "lang": "hi",
+    "key": "confirmGender",
+    "text": "{gender}। सही है ना?",
+    "hash": "072ab5f53095b144844aee35e67c64a2c8c40149cb725fe66d16ef364c689bc2"
+  },
+  "hi:summary": {
+    "lang": "hi",
+    "key": "summary",
+    "text": "ठीक है, Kolkata से New Delhi, Rajdhani Express 3 ए सी। {name}, उम्र {age}। किराया 1850 रुपये। बुक करने के लिए पुष्टि कहें।",
+    "hash": "c00a0c43dd3ed108580a61cf2cc9918bdb66807334163bfcf2cf4e93780e5cf9"
+  },
+  "hi:confirmRisk": {
+    "lang": "hi",
+    "key": "confirmRisk",
+    "text": "बुक करने के लिए पुष्टि कहें, या बदलने के लिए बदलें कहें।",
+    "hash": "fb4ebac79bfd7dcdbb3bbd51219358787298266778128e49be6f57c9455e4016"
+  },
+  "hi:booked": {
+    "lang": "hi",
+    "key": "booked",
+    "text": "बधाई हो! आपकी यात्रा बुक हो गई। पीएनआर है {pnr}।",
+    "hash": "22ed5bd000b4586005c92e7fe38b55678faaa9ff9e9693731b539b7647b4c4bd"
+  },
+  "hi:delay": {
+    "lang": "hi",
+    "key": "delay",
+    "text": "एक मिनट... Rajdhani Express 25 मिनट देर से चल रही है। नया समय 16:55, प्लेटफ़ॉर्म 9।",
+    "hash": "11e72cd5617907ad747f166587c2b663fe63b5c181b3faa663c79ca9b67f2112"
+  },
+  "hi:flight": {
+    "lang": "hi",
+    "key": "flight",
+    "text": "सबसे सस्ती उड़ान IndiGo की 16:55 बजे 1850 रुपये में है। क्या बुक करें?",
+    "hash": "0e0fd3dabcc7f5b0f303d9718afda7739346e1f57166893510a76601296d5a6a"
+  },
+  "hi:cancelAsk": {
+    "lang": "hi",
+    "key": "cancelAsk",
+    "text": "क्या यह यात्रा रद्द करें? हाँ या नहीं कहें।",
+    "hash": "9b55cb842d60d2c14cb25c5c399966e94177952016a8fdd0a462e5fe9ca3a2ad"
+  },
+  "hi:cancelled": {
+    "lang": "hi",
+    "key": "cancelled",
+    "text": "ठीक है, यह कदम रद्द कर दिया।",
+    "hash": "7db440d832ffca220bd4f791a56590c1a1a5f9689072387a074fb0bf04fa904b"
+  },
+  "hi:repeat": {
+    "lang": "hi",
+    "key": "repeat",
+    "text": "मैंने कहा: {last}",
+    "hash": "bcc71a55388791b1ceb0b2eb8476b66e7632a095621d073fdedffd16c4d0a4be"
+  },
+  "hi:help": {
+    "lang": "hi",
+    "key": "help",
+    "text": "मैं ट्रेन, फ्लाइट बुक कर सकता हूँ और देरी बता सकता हूँ। क्या करना चाहेंगे?",
+    "hash": "2db2d9177ffd19ab0a62e45415c776d4071a7d3a7c64df94d0fe94836235e486"
+  },
+  "hi:didNotHear": {
+    "lang": "hi",
+    "key": "didNotHear",
+    "text": "माफ़ कीजिए, आवाज़ साफ़ नहीं आई। क्या फिर से कहेंगे?",
+    "hash": "1ba36d485822e6635a08a9252891bdbf9f200674bc375d243a58afba2eda9efa"
+  },
+  "hi:noMatch": {
+    "lang": "hi",
+    "key": "noMatch",
+    "text": "मुझे यह समझ नहीं आया। दूसरे तरीके से कहेंगे?",
+    "hash": "7af93d82ce55be6ebefeb4466072acccc9d2751290e24171ec1021dd00d8f3ee"
+  },
+  "hi:languageAsk": {
+    "lang": "hi",
+    "key": "languageAsk",
+    "text": "क्या मैं हिंदी में जारी रखूँ?",
+    "hash": "214903a349272ef853f61e9e75516e6c5e0a52c33c7e8bb3a78aa8ce72272031"
+  },
+  "hi:sttFallback": {
+    "lang": "hi",
+    "key": "sttFallback",
+    "text": "आवाज़ पहचान उपलब्ध नहीं है। नीचे लिख सकते हैं।",
+    "hash": "8ec1cba4f2fadc2930248894af4dbfaf9cb8e8423e169c5862cfcc68510f15c9"
+  },
+  "hi:wrongDate": {
+    "lang": "hi",
+    "key": "wrongDate",
+    "text": "माफ़ कीजिए। कौन सी तारीख़?",
+    "hash": "323bab83908725d3b6f770bee5b8d40afac1e7a5cee09aec441f602ec92db4df"
+  },
+  "hi:acknowledgement": {
+    "lang": "hi",
+    "key": "acknowledgement",
+    "text": "ठीक है।",
+    "hash": "503762fd3de48accac858731c3ec17d851de6127c72893252ea67eec72e52d08"
+  },
+  "bn:greeting": {
+    "lang": "bn",
+    "key": "greeting",
+    "text": "নমস্কার! আমি ভয়েসযাত্রা। ট্রেন ও ফ্লাইট বুক করতে পারি। কোথায় যেতে চান?",
+    "hash": "f172013652c207262507de734ea0a32ea686f2973da8633ee21d85adba69575c"
+  },
+  "bn:route": {
+    "lang": "bn",
+    "key": "route",
+    "text": "হ্যাঁ, Kolkata থেকে New Delhi, 15 December। ঠিক তো?",
+    "hash": "2b0479d8c1ade4028084ea2244a21bf900f9d03b4b33bd39ba78c7eaf57986da"
+  },
+  "bn:askSource": {
+    "lang": "bn",
+    "key": "askSource",
+    "text": "ঠিক আছে। কোথা থেকে যাত্রা শুরু করবেন?",
+    "hash": "1d932dada6dc0e1bb86e51cf0e0c3d3ff17c13de8d2ca6edc944d93e75238dac"
+  },
+  "bn:askDestination": {
+    "lang": "bn",
+    "key": "askDestination",
+    "text": "বুঝেছি। কোথায় যেতে চান?",
+    "hash": "00424c3387e7ded8cee1e662dd14fa7ef05dbdb3b7213a1b78247bdfcae99d08"
+  },
+  "bn:askDate": {
+    "lang": "bn",
+    "key": "askDate",
+    "text": "নিশ্চয়ই। কোন তারিখে যেতে চান?",
+    "hash": "15623cab70d1c2760317b51b53956331924ba95ddd06c4078488014f9bf22f37"
+  },
+  "bn:askConfirmRoute": {
+    "lang": "bn",
+    "key": "askConfirmRoute",
+    "text": "Kolkata থেকে New Delhi, 15 December। এটা কি ঠিক?",
+    "hash": "972d9ccba114873a95d0d7315f0f712c5e5bcbf96c7e8036407a63362365ddd8"
+  },
+  "bn:availability": {
+    "lang": "bn",
+    "key": "availability",
+    "text": "তিনটি ট্রেন পেয়েছি। পড়ে শোনাব কি?",
+    "hash": "0b7d75f66c0197a3f801964217872b7824534cecd53d60bde14298f9d2be9073"
+  },
+  "bn:notOpen": {
+    "lang": "bn",
+    "key": "notOpen",
+    "text": "বুকিং 15 December তারিখে খুলবে। মনে করিয়ে দেব?",
+    "hash": "343fec41e58181c4e4e231b7b1ff1399996adf6b843e13da6f5184de03852213"
+  },
+  "bn:alertDone": {
+    "lang": "bn",
+    "key": "alertDone",
+    "text": "ঠিক আছে! বুকিং খোলার এক ঘণ্টা আগে মনে করিয়ে দেব।",
+    "hash": "566e6e0b9088050cbadc16c490e5050d51c339feb9afe28a876a55001ee2a150"
+  },
+  "bn:chooseTrain": {
+    "lang": "bn",
+    "key": "chooseTrain",
+    "text": "কোন ট্রেনটি নিতে চান?",
+    "hash": "1fed9c3185716b97e9352b79c0d749fe9fe6256502cdf1181d2736f55fb216cd"
+  },
+  "bn:trainConfirm": {
+    "lang": "bn",
+    "key": "trainConfirm",
+    "text": "Rajdhani Express, থ্রি এ সি, ছাড়বে 16:55। চলবে?",
+    "hash": "2a7f8f168d104eeffcfe1a1ec7b570c100f53ab351c2ab00e27ee6cfd3b294d1"
+  },
+  "bn:askName": {
+    "lang": "bn",
+    "key": "askName",
+    "text": "হ্যাঁ। যাত্রীর নাম কী?",
+    "hash": "b01b53ec9bee388e86b2f22f36c2a749b34ec081572380427a6fa598e3db9d08"
+  },
+  "bn:spell": {
+    "lang": "bn",
+    "key": "spell",
+    "text": "আমি R, A, K, T, I, M শুনেছি। ঠিক তো?",
+    "hash": "fc21d763b071f1ae260ace21e63ca7cc209a986b95d33c1d4dd242d020a23645"
+  },
+  "bn:spellAgain": {
+    "lang": "bn",
+    "key": "spellAgain",
+    "text": "দুঃখিত। দয়া করে নামটি অক্ষরে অক্ষরে বলুন।",
+    "hash": "ccdb22863b051a339110f1bf3a0f62de6db5ec5ebc454907ccfd09fda305afdf"
+  },
+  "bn:askAge": {
+    "lang": "bn",
+    "key": "askAge",
+    "text": "ঠিক আছে। যাত্রীর বয়স কত?",
+    "hash": "a6e1d1faae10b1959e2041adca7ecf6de6201ff4e478037ea05a71aa27d82fd1"
+  },
+  "bn:confirmAge": {
+    "lang": "bn",
+    "key": "confirmAge",
+    "text": "বয়স {age}। ঠিক তো?",
+    "hash": "aee61f7419d98662449e5212c939edfdc25bd82c836277015bfaad7846131058"
+  },
+  "bn:askGender": {
+    "lang": "bn",
+    "key": "askGender",
+    "text": "যাত্রীর লিঙ্গ কী?",
+    "hash": "3b8bcb89845e1f38737521a1951c068b600b117f466fbbc89ff1eee40c9eaf86"
+  },
+  "bn:confirmGender": {
+    "lang": "bn",
+    "key": "confirmGender",
+    "text": "{gender}। ঠিক?",
+    "hash": "cf8761f36739279c13fac34e412e23517e1d16501b6ea91263f6f42d17b3b224"
+  },
+  "bn:summary": {
+    "lang": "bn",
+    "key": "summary",
+    "text": "ঠিক আছে, Kolkata থেকে New Delhi, Rajdhani Express থ্রি এ সি। {name}, বয়স {age}। ভাড়া 1850 টাকা। বুক করতে নিশ্চিত বলুন।",
+    "hash": "954de3c213019a7d94d83398e97f472afb354f59cdaea1428e2a5a06ff39c3fc"
+  },
+  "bn:confirmRisk": {
+    "lang": "bn",
+    "key": "confirmRisk",
+    "text": "বুক করতে নিশ্চিত বলুন, বা বদলাতে পরিবর্তন বলুন।",
+    "hash": "5a913860741805b547346d49a4d570fa16500b3d6055100f7c4ae02f6aa3b02f"
+  },
+  "bn:booked": {
+    "lang": "bn",
+    "key": "booked",
+    "text": "অভিনন্দন! আপনার যাত্রা বুক হয়েছে। পিএনআর {pnr}।",
+    "hash": "eb39ba9fed112eb4de7501000c25182575ae630097053e74c66834e8d54389bd"
+  },
+  "bn:delay": {
+    "lang": "bn",
+    "key": "delay",
+    "text": "একটু দেখছি... Rajdhani Express 25 মিনিট দেরিতে চলছে। নতুন সময় 16:55, প্ল্যাটফর্ম 9।",
+    "hash": "ceec3497b67e55a0bfdf9887eb396954e4e95a1d39df804a2b9272899ff73f7d"
+  },
+  "bn:flight": {
+    "lang": "bn",
+    "key": "flight",
+    "text": "সবচেয়ে সস্তা ফ্লাইট IndiGo, 16:55টায় 1850 টাকা। বুক করবেন?",
+    "hash": "ed1d4b4323b2a47457b7cd002b57a3d38794ba50560f4639b064b1ee54cc7d45"
+  },
+  "bn:cancelAsk": {
+    "lang": "bn",
+    "key": "cancelAsk",
+    "text": "এই যাত্রা বাতিল করবেন? হ্যাঁ বা না বলুন।",
+    "hash": "92ef9d73b2ad84fea71e8adfdd3aa7c8a291a36b3de5f2269f8e0b55219f6433"
+  },
+  "bn:cancelled": {
+    "lang": "bn",
+    "key": "cancelled",
+    "text": "ঠিক আছে, এই ধাপটি বাতিল করলাম।",
+    "hash": "15a9b3d748682a81a45766af1ffaf9bb9edcd57525baabf4364a478fd8397b4f"
+  },
+  "bn:repeat": {
+    "lang": "bn",
+    "key": "repeat",
+    "text": "আমি বলেছিলাম: {last}",
+    "hash": "e8287c73db20315e38dc7c397c3e3a0391c7646a63166f0f0bac78987d9140a6"
+  },
+  "bn:help": {
+    "lang": "bn",
+    "key": "help",
+    "text": "আমি ট্রেন ও বিমান বুকিং এবং দেরির খবর দিতে পারি। কী করতে চান?",
+    "hash": "0399170e34c47636cb62f8c750ca01b055af2c0a3b47b3d753374d9f6670043c"
+  },
+  "bn:didNotHear": {
+    "lang": "bn",
+    "key": "didNotHear",
+    "text": "দুঃখিত, ঠিকমতো শুনতে পাইনি। আরেকবার বলবেন?",
+    "hash": "0eb78b6149789b444b818d360c72e54a7e8347df020cb79cc77427d6c91df504"
+  },
+  "bn:noMatch": {
+    "lang": "bn",
+    "key": "noMatch",
+    "text": "বুঝতে পারিনি। একটু অন্যভাবে বলবেন?",
+    "hash": "23a1de354794bf0002da4ec3af1587600f2cc36d0d9e7ff1c0eab742292a6ae9"
+  },
+  "bn:languageAsk": {
+    "lang": "bn",
+    "key": "languageAsk",
+    "text": "আমি কি বাংলায় চালিয়ে যাব?",
+    "hash": "d908bdf6a6e4448fb8842af69c1f27f46e0a06dcf12b3c9f96b1aa98fdca95c9"
+  },
+  "bn:sttFallback": {
+    "lang": "bn",
+    "key": "sttFallback",
+    "text": "ভয়েস শনাক্ত করা যাচ্ছে না। নিচে লিখুন।",
+    "hash": "4307d34491bf70f55a0e0d4b97ebf693544018f5fc00f501fd7a7dad149605de"
+  },
+  "bn:wrongDate": {
+    "lang": "bn",
+    "key": "wrongDate",
+    "text": "দুঃখিত। কোন তারিখে যেতে চান?",
+    "hash": "bc220f4c167d15c7f583b78d7d2efd44ee6d3c5bde75aa2933a3283ab24eb79d"
+  },
+  "bn:acknowledgement": {
+    "lang": "bn",
+    "key": "acknowledgement",
+    "text": "ঠিক আছে।",
+    "hash": "a6e6466376985f25d42d7be82249295691438aa6b854645a416ce531201ff463"
+  },
+  "ta:greeting": {
+    "lang": "ta",
+    "key": "greeting",
+    "text": "வணக்கம்! நான் வாய்ஸ்யாத்ரா. ரயில், விமானம் முன்பதிவு செய்ய உதவவா? எங்கே செல்லலாம்?",
+    "hash": "b396e966e627e8c02cb3d083536236581f73d4de892f09f3a3c30857e73b8351"
+  },
+  "ta:route": {
+    "lang": "ta",
+    "key": "route",
+    "text": "சரி, Kolkata முதல் New Delhi, 15 December. சரியா?",
+    "hash": "9f64dbbe6311f9b25a03b35905f26bd606364700624a5fefe9e8ef3a0f0e8d29"
+  },
+  "ta:askSource": {
+    "lang": "ta",
+    "key": "askSource",
+    "text": "சரி. எங்கிருந்து புறப்படுகிறீர்கள்?",
+    "hash": "f78799e0fd0fe0b9893b3636dd6a7fb4ffa230b9a30dda1ef7f7b5bd71454509"
+  },
+  "ta:askDestination": {
+    "lang": "ta",
+    "key": "askDestination",
+    "text": "புரிந்தது. எங்கே செல்ல வேண்டும்?",
+    "hash": "a486706a8b65990c7a971098671de46cd7b5d98bc2f1b9797d54b862a08b55f3"
+  },
+  "ta:askDate": {
+    "lang": "ta",
+    "key": "askDate",
+    "text": "சரி. எந்தத் தேதியில் பயணம்?",
+    "hash": "50f9e715ad810b832ba11b88d9eb8664d7daea691ee05c2e383e99b147329459"
+  },
+  "ta:askConfirmRoute": {
+    "lang": "ta",
+    "key": "askConfirmRoute",
+    "text": "Kolkata முதல் New Delhi, 15 December. இது சரியா?",
+    "hash": "b3b3e47ce67baaec61b1e80310255d73f4e9408777309cb0de85df114718ad5b"
+  },
+  "ta:availability": {
+    "lang": "ta",
+    "key": "availability",
+    "text": "மூன்று ரயில்கள் உள்ளன. படித்துச் சொல்லவா?",
+    "hash": "cb37b3ebd7e217b75f9b7f5d89fef491715e450f241c5dc6c99f65698f2d86a8"
+  },
+  "ta:notOpen": {
+    "lang": "ta",
+    "key": "notOpen",
+    "text": "முன்பதிவு 15 December அன்று தொடங்கும். நினைவூட்டவா?",
+    "hash": "9098c8d78a59cdb6e9050833fe21eb73922c9f3482eb05508db91d89b222a92c"
+  },
+  "ta:alertDone": {
+    "lang": "ta",
+    "key": "alertDone",
+    "text": "சரி! முன்பதிவு தொடங்குவதற்கு ஒரு மணி நேரம் முன் நினைவூட்டுகிறேன்.",
+    "hash": "4655881b6875b472388dc131770d1f5171c844fd09356413cfb1e99dc2bfa916"
+  },
+  "ta:chooseTrain": {
+    "lang": "ta",
+    "key": "chooseTrain",
+    "text": "எந்த ரயிலைத் தேர்வு செய்கிறீர்கள்?",
+    "hash": "9ee0cdc46253004ce069114e608955291262dcca84444e154b34257ffb42ad15"
+  },
+  "ta:trainConfirm": {
+    "lang": "ta",
+    "key": "trainConfirm",
+    "text": "Rajdhani Express, three A C, புறப்படும் நேரம் 16:55. சரியா?",
+    "hash": "d31241fe1d29d340f794c93d6ef5f91f61b8a90f3734b5ae347a1fafb234de96"
+  },
+  "ta:askName": {
+    "lang": "ta",
+    "key": "askName",
+    "text": "சரி. பயணியின் பெயர் என்ன?",
+    "hash": "bffdd7d6a387f06078aa1cf0e8ea9ebc9ac6d69a3893e4554b2c02de15de7356"
+  },
+  "ta:spell": {
+    "lang": "ta",
+    "key": "spell",
+    "text": "R, A, K, T, I, M என்று கேட்டேன். சரியா?",
+    "hash": "b9cc26de98f7e08659b53ca8994f2922c121970a6186526f8421599d75f557f5"
+  },
+  "ta:spellAgain": {
+    "lang": "ta",
+    "key": "spellAgain",
+    "text": "மன்னிக்கவும். பெயரை எழுத்து எழுத்தாகச் சொல்லுங்கள்.",
+    "hash": "d196849ed783eb83699da8c840c62ebf0999d19ce17f11d44bfeff543d8fbba8"
+  },
+  "ta:askAge": {
+    "lang": "ta",
+    "key": "askAge",
+    "text": "சரி. பயணியின் வயது என்ன?",
+    "hash": "ac3579f8547024412045eda8e8d21de281b16b1b3a452e40bdc5f9bb3afcd3dd"
+  },
+  "ta:confirmAge": {
+    "lang": "ta",
+    "key": "confirmAge",
+    "text": "வயது {age}. சரியா?",
+    "hash": "7e62c4338146da351a35a4aab5fe6367a9e0d2ccdfda2a614b1000d11a0f1f4f"
+  },
+  "ta:askGender": {
+    "lang": "ta",
+    "key": "askGender",
+    "text": "பயணியின் பாலினம் என்ன?",
+    "hash": "b0566df247338e654c039698328b19984fae08d1e34bd82a88e1653d183ead4f"
+  },
+  "ta:confirmGender": {
+    "lang": "ta",
+    "key": "confirmGender",
+    "text": "{gender}. சரியா?",
+    "hash": "185d90bb0ceeab5c8cdb90ed58d596fb2fa1cecb0abbc8b3f7961d50aadb9993"
+  },
+  "ta:summary": {
+    "lang": "ta",
+    "key": "summary",
+    "text": "சரி, Kolkata முதல் New Delhi, Rajdhani Express three A C. {name}, வயது {age}. கட்டணம் 1850 ரூபாய். முன்பதிவு செய்ய உறுதி சொல்லுங்கள்.",
+    "hash": "e049762022b4740f0af5ee892db9910788fa82ca8a5621820c5bfff17d50a426"
+  },
+  "ta:confirmRisk": {
+    "lang": "ta",
+    "key": "confirmRisk",
+    "text": "முன்பதிவு செய்ய உறுதி சொல்லுங்கள், மாற்ற மாற்று சொல்லுங்கள்.",
+    "hash": "3e2aa563226aa907f5833bf6ee7141d51705d1ee1a80fb7fb997f2c334b4f71a"
+  },
+  "ta:booked": {
+    "lang": "ta",
+    "key": "booked",
+    "text": "அருமை! டிக்கெட் முன்பதிவு முடிந்தது. உங்கள் PNR {pnr}.",
+    "hash": "52dbe736c1efe4ab2629a0e0038217c4f6d0f153aa265f8966cb28d630f4fd6a"
+  },
+  "ta:delay": {
+    "lang": "ta",
+    "key": "delay",
+    "text": "ஒரு நிமிடம்... Rajdhani Express 25 நிமிடம் தாமதம். புதிய நேரம் 16:55, நடைமேடை 9.",
+    "hash": "34527a03efa4076d9291e3c2dba5e5239ad4faeb45560ad366924e9272304833"
+  },
+  "ta:flight": {
+    "lang": "ta",
+    "key": "flight",
+    "text": "குறைந்த கட்டண விமானம் IndiGo, 16:55 மணிக்கு 1850 ரூபாய். புக் செய்யவா?",
+    "hash": "7b3509c9cd57dacd244c580558d1d2327ff02c358caffce55d029c543f1b44f3"
+  },
+  "ta:cancelAsk": {
+    "lang": "ta",
+    "key": "cancelAsk",
+    "text": "இந்தப் பயணத்தை ரத்து செய்யவா? ஆம் அல்லது இல்லை சொல்லுங்கள்.",
+    "hash": "f6d5fd9be3f6faef3e7a374df183e7593cd1b948a7ae8aa198c6451015c72613"
+  },
+  "ta:cancelled": {
+    "lang": "ta",
+    "key": "cancelled",
+    "text": "சரி, இந்தப் படியை ரத்து செய்தேன்.",
+    "hash": "dc002b11a9735802e7ecc99088b5e83750c671a956b12385b69a2e6541156467"
+  },
+  "ta:repeat": {
+    "lang": "ta",
+    "key": "repeat",
+    "text": "நான் சொன்னது: {last}",
+    "hash": "155b0b9139bfe92a238e28bdbfa0f1267fd27a0bb2ffe75753fc5107fab03fd8"
+  },
+  "ta:help": {
+    "lang": "ta",
+    "key": "help",
+    "text": "ரயில், விமானம் முன்பதிவு செய்யவும் தாமதம் அறியவும் உதவுவேன். என்ன வேண்டும்?",
+    "hash": "37d464db4faf1774a62f6a8a72330dd158f301224246ba3f7da5a1a41a35ec9a"
+  },
+  "ta:didNotHear": {
+    "lang": "ta",
+    "key": "didNotHear",
+    "text": "மன்னிக்கவும், சரியாகக் கேட்கவில்லை. மீண்டும் சொல்வீர்களா?",
+    "hash": "ec3005580d3f8440b64000741bb173660b6ac8d26886fa49b07f60786bf61ba5"
+  },
+  "ta:noMatch": {
+    "lang": "ta",
+    "key": "noMatch",
+    "text": "புரியவில்லை. வேறு விதமாகச் சொல்லுங்கள்.",
+    "hash": "393b4b75757bf6377587ddb18a01308a75738a0f8edcac644079edb206fdfa97"
+  },
+  "ta:languageAsk": {
+    "lang": "ta",
+    "key": "languageAsk",
+    "text": "தமிழில் தொடரலாமா?",
+    "hash": "14ef9afcc6c24475181747732a1ac17d28a302ba3da3e181f3ed6de9cecb45ea"
+  },
+  "ta:sttFallback": {
+    "lang": "ta",
+    "key": "sttFallback",
+    "text": "குரல் அறிதல் கிடைக்கவில்லை. கீழே தட்டச்சு செய்யுங்கள்.",
+    "hash": "1591825560250fa4fea7a49a0f3602395d19c41f454650961565f9f823c96d87"
+  },
+  "ta:wrongDate": {
+    "lang": "ta",
+    "key": "wrongDate",
+    "text": "மன்னிக்கவும். எந்தத் தேதி?",
+    "hash": "73b9cfff544adca4dedcde19209faa49ede81d575410fe053a24d30ab3e41b23"
+  },
+  "ta:acknowledgement": {
+    "lang": "ta",
+    "key": "acknowledgement",
+    "text": "சரி.",
+    "hash": "94b6c2a3804120261f985cf3e464f2b191df587820f7bc5f9aef219ea6c0d86c"
+  }
+}
