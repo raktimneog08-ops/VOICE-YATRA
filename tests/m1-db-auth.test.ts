@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import http from 'node:http';
 import { execFileSync } from 'node:child_process';
 import {
@@ -126,8 +127,8 @@ test('M1-DB-2: Full Session, BookingStateStore, voice_settings, and alerts persi
 
   const session = newSession('hi');
   session.bookingState.bookingType = 'train';
-  session.bookingState.origin = 'Kolkata';
-  session.bookingState.destination = 'New Delhi';
+  session.bookingState.origin = 'KOAA';
+  session.bookingState.destination = 'NDLS';
   session.bookingState.travelDate = '2026-12-20';
   session.bookingState.passengerCount = 2;
   session.bookingState.passengers = [{ name: 'Asha Sen', age: 29, gender: 'female' }];
@@ -159,8 +160,8 @@ test('M1-DB-2: Full Session, BookingStateStore, voice_settings, and alerts persi
   assert.ok(restored);
   assert.equal(restored.userId, userId);
   assert.equal(restored.session.language, 'hi');
-  assert.equal(restored.session.bookingState.origin, 'Kolkata');
-  assert.equal(restored.session.bookingState.getFieldState('destination').value, 'New Delhi');
+  assert.equal(restored.session.bookingState.origin, 'KOAA');
+  assert.equal(restored.session.bookingState.getFieldState('destination').value, 'NDLS');
   assert.equal(restored.session.bookingState.passengers.length, 1);
   assert.equal(restored.session.bookingState.passengers[0].name, 'Asha Sen');
   assert.equal(restored.session.bookingState.selectedOption?.name, 'Rajdhani Express');
@@ -378,7 +379,7 @@ test('M1-OWNERSHIP-1: Protected vs public routes, forged req.body.session ignore
     body: { sessionId: sessionIdA, text: 'yes' }
   });
   assert.equal(turn2A.res.status, 200);
-  assert.equal(turn2A.json.session.state, 'S2');
+  assert.equal(turn2A.json.session.state, 'S5_COUNT');
   assert.equal(turn2A.json.stateVersion, 2);
 
   // User B gets 403 on User A's session
@@ -603,7 +604,7 @@ test('M1-SEC-1: PII redaction, forbidden financial fields, CORS, security header
 });
 
 test('M1-HYGIENE-1: Git hygiene and Groq cleanup verified', () => {
-  const rootDir = path.resolve('..');
+  const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   const serverPkg = JSON.parse(fs.readFileSync(path.join(rootDir, 'server/package.json'), 'utf8'));
   assert.equal(serverPkg.dependencies?.openai, undefined, 'openai dependency must be removed');
 
@@ -631,4 +632,130 @@ test('M1-HYGIENE-1: Git hygiene and Groq cleanup verified', () => {
   );
   assert.match(ignoredCheck, /server\/\.env/);
   assert.match(ignoredCheck, /voiceyatra\.db/);
+});
+
+test('Authenticated conversation, checkout recovery, idempotent receipt and history', async () => {
+  const login=await api('/api/auth/register',{method:'POST',body:{name:'Checkout tester',email:'checkout@example.test',password:'SafePassword123!'}});
+  const headers={Authorization:'Bearer '+login.json.token};
+  let id;
+  for(const text of ['Book a train from Kolkata to Delhi tomorrow','yes','1','3AC','yes','Rajdhani','yes','Test Passenger','yes','21','yes','male','yes','confirm']){
+    const turn=await api('/api/turn',{method:'POST',headers,body:{text,language:'en',sessionId:id}});
+    assert.equal(turn.res.status,200,turn.text);id=turn.json.sessionId;
+  }
+  for(const [scenario,status] of [['decline','SIMULATED_FAILURE'],['wait','PENDING'],['cancel','CANCELLED']]){
+    const paid=await api('/api/payments/'+id,{method:'POST',headers,body:{method:'upi',scenario,attempt:'checkout-'+scenario}});
+    assert.equal(paid.json.status,status,paid.text);
+  }
+  const concurrentApproval = () => api('/api/payments/'+id,{method:'POST',headers,body:{method:'upi',scenario:'approve',attempt:'checkout-approve'}});
+  const [first, replay] = await Promise.all([concurrentApproval(), concurrentApproval()]);
+  assert.equal(first.json.status, 'SIMULATED_SUCCESS');
+  assert.deepEqual(first.json, replay.json);
+  const history=await api('/api/payments/history',{headers});
+  assert.equal(history.json.length,1);
+  assert.equal(JSON.parse(history.json[0].receipt_json).amount,1850);
+  const cancelPath = '/api/payments/history/' + history.json[0].id + '/cancel';
+  const other = await api('/api/auth/register', {method:'POST',body:{name:'Other tester',email:'other-checkout@example.test',password:'SafePassword123!'}});
+  const forbidden = await api(cancelPath, {method:'POST',headers:{Authorization:'Bearer '+other.json.token}});
+  assert.equal(forbidden.res.status, 404);
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const cancelled = await api(cancelPath, {method:'POST',headers});
+    assert.equal(cancelled.json.bookingStatus, 'PROTOTYPE_CANCELLED');
+  }
+  const updated = await api('/api/payments/history', {headers});
+  assert.equal(updated.json[0].booking_status, 'PROTOTYPE_CANCELLED');
+});
+
+test('Expired payment window rejects a late simulated charge', async () => {
+  const login = await api('/api/auth/register', {method:'POST',body:{name:'Timer tester',email:'timer@example.test',password:'SafePassword123!'}});
+  const headers = {Authorization:'Bearer '+login.json.token};
+  let id: string | undefined;
+  for(const text of ['Book a train from Kolkata to Delhi tomorrow','yes','1','3AC','yes','Rajdhani','yes','Test Passenger','yes','21','yes','male','yes','confirm']){
+    const turn=await api('/api/turn',{method:'POST',headers,body:{text,language:'en',sessionId:id}});
+    assert.equal(turn.res.status,200,turn.text);id=turn.json.sessionId;
+  }
+  const stored=getBookingSessionById(id!);
+  assert.ok(stored);
+  stored.session.timers ??= {};
+  stored.session.timers.paymentExpiresAt = Date.now()-1000;
+  upsertBookingSession({id:stored.id,userId:stored.userId,session:stored.session,expectedVersion:stored.stateVersion});
+  const payment=await api('/api/payments/'+id,{method:'POST',headers,body:{method:'upi',scenario:'approve',attempt:'expired-window-try'}});
+  assert.equal(payment.res.status,400);
+  assert.match(payment.json.message,/expired/i);
+
+  const restarted = await api('/api/payments/' + id + '/restart', { method: 'POST', headers });
+  assert.equal(restarted.res.status, 200, restarted.text);
+  assert.ok(restarted.json.session.timers.paymentExpiresAt > Date.now());
+  const retried = await api('/api/payments/' + id, { method: 'POST', headers, body: { method: 'upi', scenario: 'approve', attempt: 'restarted-window-try' } });
+  assert.equal(retried.res.status, 200, retried.text);
+  assert.equal(retried.json.status, 'SIMULATED_SUCCESS');
+});
+
+test('A failed checkout cannot be applied to a corrected journey', async () => {
+  const login = await api('/api/auth/register', {method:'POST',body:{name:'Correction tester',email:'correction@example.test',password:'SafePassword123!'}});
+  const headers = {Authorization:'Bearer '+login.json.token};
+  let id: string | undefined;
+  async function send(phrases: string[]) {
+    for (const text of phrases) {
+      const turn = await api('/api/turn', {method:'POST',headers,body:{text,language:'en',sessionId:id}});
+      assert.equal(turn.res.status, 200, turn.text);
+      id = turn.json.sessionId;
+    }
+  }
+  await send(['Book a train from Kolkata to Delhi tomorrow for 1 passenger in 3AC','yes','yes','Rajdhani','yes','Test Passenger','yes','21','yes','male','yes','confirm']);
+  const declined = await api('/api/payments/'+id,{method:'POST',headers,body:{method:'upi',scenario:'decline',attempt:'initial-decline'}});
+  assert.equal(declined.json.status, 'SIMULATED_FAILURE');
+  await send(['change date to day after tomorrow','yes','yes','Rajdhani','yes','Test Passenger','yes','21','yes','male','yes','confirm']);
+  const approved = await api('/api/payments/'+id,{method:'POST',headers,body:{method:'upi',scenario:'approve',attempt:'new-journey-approve'}});
+  assert.equal(approved.res.status, 400);
+  assert.match(approved.json.message, /earlier journey/);
+});
+
+test('Authenticated Howrah search filters every option to the requested class', async () => {
+  const login = await api('/api/auth/register', {method:'POST',body:{name:'Class tester',email:'class@example.test',password:'SafePassword123!'}});
+  const headers = {Authorization:'Bearer '+login.json.token};
+  const route = await api('/api/turn',{method:'POST',headers,body:{text:'Book one train ticket from Howrah to Delhi tomorrow in 3AC',language:'en'}});
+  const result = await api('/api/turn',{method:'POST',headers,body:{text:'yes',sessionId:route.json.sessionId,language:'en'}});
+  assert.equal(result.json.session.state, 'S2');
+  assert.ok(result.json.options.length > 1);
+  assert.ok(result.json.options.every((option: {class:string}) => option.class === '3AC'));
+});
+
+test('Authenticated round-trip flight search persists the return date and quotes both legs', async () => {
+  const login = await api('/api/auth/register', {method:'POST',body:{name:'Flight tester',email:'flight@example.test',password:'SafePassword123!'}});
+  const headers = {Authorization:'Bearer '+login.json.token};
+  let id: string | undefined;
+  let turn;
+  for (const text of ['Book a round trip economy flight from Kolkata to Mumbai tomorrow for 2 adults', 'day after tomorrow']) {
+    turn = await api('/api/turn', {method:'POST',headers,body:{text,language:'en',sessionId:id}});
+    assert.equal(turn.res.status, 200, turn.text);
+    id = turn.json.sessionId;
+  }
+  assert.equal(turn?.json.session.state, 'S9');
+  assert.equal(turn?.json.options[0].name, 'IndiGo');
+  assert.equal(turn?.json.options[0].fare, 6900);
+  const restored = await api('/api/sessions/'+id, {headers});
+  assert.equal(restored.json.session.trip.tripType, 'round_trip');
+  assert.ok(restored.json.session.trip.returnDate > restored.json.session.trip.date);
+});
+
+test('Flight checkout reconciles adult and infant categories with confirmed ages', async () => {
+  const login = await api('/api/auth/register', {method:'POST',body:{name:'Family tester',email:'flight-family@example.test',password:'SafePassword123!'}});
+  const headers = {Authorization:'Bearer '+login.json.token};
+  let id: string | undefined;
+  let turn;
+  const phrases = [
+    'Book a one-way economy flight from Kolkata to Mumbai tomorrow for 1 adult and 1 infant',
+    'IndiGo', 'Dev Example', 'yes', '31', 'yes', 'male', 'yes',
+    'Ari Example', 'yes', '0', 'yes', 'male', 'yes', 'confirm'
+  ];
+  for (const text of phrases) {
+    turn = await api('/api/turn', {method:'POST',headers,body:{text,language:'en',sessionId:id}});
+    assert.equal(turn.res.status, 200, turn.text);
+    id = turn.json.sessionId;
+  }
+  assert.equal(turn?.json.session.state, 'S6_PAYMENT');
+  const payment = await api('/api/payments/'+id,{method:'POST',headers,body:{method:'upi',scenario:'approve',attempt:'family-flight-approval'}});
+  assert.equal(payment.json.status, 'SIMULATED_SUCCESS', payment.text);
+  const history = await api('/api/payments/history', {headers});
+  assert.deepEqual(JSON.parse(history.json[0].receipt_json).categories, { adults: 1, children: 0, infants: 1 });
 });

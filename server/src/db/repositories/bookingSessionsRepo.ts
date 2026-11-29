@@ -23,7 +23,7 @@ export function serializeSession(session: Session): string {
 
 export function deserializeSession(stateJson: string): Session {
   const parsed = JSON.parse(stateJson) as Session & { bookingState?: unknown };
-  const lang = (parsed.language || 'en') as Language;
+  const lang = (['en', 'hi', 'bn', 'ta'].includes(parsed.language) ? parsed.language : 'en') as Language;
   const bookingState = deserializeBookingState(parsed.bookingState, parsed.id, lang);
   return {
     ...parsed,
@@ -84,7 +84,7 @@ export function upsertBookingSession(input: {
   const b = input.session.bookingState;
   const t = input.session.trip;
   const bookingType = b?.bookingType || t?.kind || null;
-  const tripType = 'one_way';
+  const tripType = t.tripType || 'one_way';
   const origin = b?.origin || t?.source || null;
   const destination = b?.destination || t?.destination || null;
   const travelDate = b?.travelDate || t?.date || null;
@@ -97,6 +97,7 @@ export function upsertBookingSession(input: {
   const conversationJson = JSON.stringify(input.conversation ?? []);
 
   if (!existing) {
+    if (input.expectedVersion !== undefined) throw new Error('SESSION_VERSION_CONFLICT');
     const initialVersion = 1;
     db.prepare(
       `INSERT INTO booking_sessions (
@@ -115,7 +116,7 @@ export function upsertBookingSession(input: {
       origin,
       destination,
       travelDate,
-      null,
+      t.returnDate ?? null,
       passengerCount,
       travelClass,
       bookingStatus,
@@ -149,6 +150,7 @@ export function upsertBookingSession(input: {
       origin = ?,
       destination = ?,
       travel_date = ?,
+      return_date = ?,
       passenger_count = ?,
       travel_class = ?,
       booking_status = ?,
@@ -167,6 +169,7 @@ export function upsertBookingSession(input: {
     origin,
     destination,
     travelDate,
+    t.returnDate ?? null,
     passengerCount,
     travelClass,
     bookingStatus,

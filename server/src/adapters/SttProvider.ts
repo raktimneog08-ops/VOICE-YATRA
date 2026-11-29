@@ -12,12 +12,10 @@ const langMap: Record<string, Language> = {
   'hi-IN': 'hi',
   'bn-IN': 'bn',
   'ta-IN': 'ta',
-  'te-IN': 'te',
   'en-IN': 'en',
   hi: 'hi',
   bn: 'bn',
   ta: 'ta',
-  te: 'te',
   en: 'en'
 };
 
@@ -41,10 +39,12 @@ export class SarvamSttProvider implements SttProvider {
 
     try {
       const formData = new FormData();
+      const baseMime = (file.mimetype || 'audio/webm').split(';')[0].trim().toLowerCase() || 'audio/webm';
+      const ext = baseMime.includes('ogg') ? 'ogg' : baseMime.includes('mp4') ? 'mp4' : baseMime.includes('wav') ? 'wav' : 'webm';
       const audioBlob = new Blob([new Uint8Array(file.buffer)], {
-        type: file.mimetype || 'audio/webm'
+        type: baseMime
       });
-      formData.append('file', audioBlob, file.originalname || 'voice.webm');
+      formData.append('file', audioBlob, file.originalname || `voice.${ext}`);
       formData.append('model', this.model);
       formData.append('mode', 'transcribe');
 

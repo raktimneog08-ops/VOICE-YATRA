@@ -1,794 +1,5392 @@
 {
-  "en:greeting": {
+  "en:recoveryPromptAlt:0": {
     "lang": "en",
+    "languageCode": "en-IN",
+    "key": "recoveryPromptAlt",
+    "variant": 0,
+    "text": "I'm still with you. Try a nearby date, class, or travel mode.",
+    "hash": "130801cb9401a2c663241c3fbb791c1d9097eaefcdb90aa2d20603f2b65ba29d",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:replyAgain:0": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "replyAgain",
+    "variant": 0,
+    "text": "I’m here to help. Say that once more, or tap one of the choices.",
+    "hash": "b23bc81ad17f004cdaf741bebae424fce4050ef4eaaacec50f5b77c67eaedd2f",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:emptyNoRoute:0": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "emptyNoRoute",
+    "variant": 0,
+    "text": "I don’t have direct {mode} from Kolkata to New Delhi in this demo. Try another route or travel mode.",
+    "hash": "ade2428ebebfb5053052c233c5b225f475b1e3c2ab9b8baf0c6f11d71cbdea56",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:emptyClass:0": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "emptyClass",
+    "variant": 0,
+    "text": "That class isn’t listed for {mode} from Kolkata to New Delhi. Try another class or travel mode.",
+    "hash": "1941fd0226cf2242998bee185dab43cf453dc5c3b9b4bddb25b14bc9e97d39f3",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:emptySoldOut:0": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "emptySoldOut",
+    "variant": 0,
+    "text": "No three A C seats from Kolkata to New Delhi on 15 December. Try another date or class.",
+    "hash": "1e8924c1c122df68709f3d8d28d925878acff51fb49fc732769db053e6422068",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:emptyWindow:0": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "emptyWindow",
+    "variant": 0,
+    "text": "Train booking for 15 December isn’t open yet. Try a later date or set an alert.",
+    "hash": "ad9b67a0e4ccf8fd7e7152fd927e489a1bfe41d28cbac29b5119f19e0f44f015",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:recoveryPrompt:0": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "recoveryPrompt",
+    "variant": 0,
+    "text": "Try a nearby date, another class, or switch between trains and flights.",
+    "hash": "bf8f682eea9ac94ed723cb06de4194516823bcfcb7cad72ba175c090b11161a5",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:greeting:0": {
+    "lang": "en",
+    "languageCode": "en-IN",
     "key": "greeting",
+    "variant": 0,
     "text": "Namaste! I'm VoiceYatra. I can book trains, flights, or check delays. Where shall we go?",
-    "hash": "3fe680674b98d835b7b915c3abdf403f2114eaeb6ea7bbedc74ad1048dada596"
+    "hash": "692f730bf411e30aa9c528090d616588ef2acf4fc33b416884c7794282161900",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "en:route": {
+  "en:askBookingType:0": {
     "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askBookingType",
+    "variant": 0,
+    "text": "Would you like a train or a flight?",
+    "hash": "f6f16e783270bfa693cfb00f8ad719d4d93a386e3e20e0a638932fb707f96953",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askBookingType:1": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askBookingType",
+    "variant": 1,
+    "text": "Are you booking a train or flying?",
+    "hash": "5f990825caad55ce7f813246c2951fdbd0df7a7a612c38418c9aaba789e5682f",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askBookingType:2": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askBookingType",
+    "variant": 2,
+    "text": "Which would you prefer, train or flight?",
+    "hash": "c9b1e01ed469f1b9290687fd68ec21349f26677b0e091e539123f3be8ff74139",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askBookingType:3": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askBookingType",
+    "variant": 3,
+    "text": "How would you like to travel: by train or plane?",
+    "hash": "495a9fae8ee41ff84d5bec4a4215dba69c38ddd77eb7e40d3f86ea3992500c09",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askBookingType:4": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askBookingType",
+    "variant": 4,
+    "text": "Shall I look for a train or a flight?",
+    "hash": "05a53a5ade21254e917eb4b6063bf26a9d86f8d7f690271805865c96479ac46a",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askPassengerCount:0": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askPassengerCount",
+    "variant": 0,
+    "text": "How many people are travelling?",
+    "hash": "bed0b7d7c8f7b7099a809530060cf0f9464a4a05de21ab8011aebb179dc89d17",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askPassengerCount:1": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askPassengerCount",
+    "variant": 1,
+    "text": "How many passengers should I include?",
+    "hash": "2cf16018015e1bf6e898b5242a5cb8d93d5ab03d00c11000018c04163968a84a",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askPassengerCount:2": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askPassengerCount",
+    "variant": 2,
+    "text": "How many seats do you need?",
+    "hash": "3079637152f87d89a9ba500859017f6899b07c4753c208cf2d3e6679b5d64978",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askPassengerCount:3": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askPassengerCount",
+    "variant": 3,
+    "text": "How many travellers are in your group?",
+    "hash": "003835550467392a61fc03f857eb9debd1860b971f273891667783309f43a624",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askPassengerCount:4": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askPassengerCount",
+    "variant": 4,
+    "text": "How many people should I book for?",
+    "hash": "d7fef8a9a42513a762c82cb6e873b6b93a3de505a7c553016cccdad918dfd578",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askClassTrain:0": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askClassTrain",
+    "variant": 0,
+    "text": "Would you like Sleeper or AC?",
+    "hash": "a74891f42364e477331398bb0fd3590357b43c1295658a2bbabb83730d11eae9",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askClassTrain:1": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askClassTrain",
+    "variant": 1,
+    "text": "Which train class should I check: Sleeper or AC?",
+    "hash": "9d0384f3c334104db73475a255c9f8ed1867639c96fd463b3d6e34d65e68ad96",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askClassTrain:2": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askClassTrain",
+    "variant": 2,
+    "text": "Do you prefer Sleeper or an AC class?",
+    "hash": "f4030c840545c44cc37620f2c2dbeb150cba3c70180cc24b5b14ec04aac38985",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askClassTrain:3": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askClassTrain",
+    "variant": 3,
+    "text": "Should I look for Sleeper or AC seats?",
+    "hash": "d149ad624756c2d13af950f056e012c89ed2841f47134a4bc18ebd5f9d7d0faf",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askClassTrain:4": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askClassTrain",
+    "variant": 4,
+    "text": "Which sounds better, Sleeper or AC?",
+    "hash": "80fb5a5b786e92daa98bd4e673f28b794f756120514e23bec66ba7b6abb55223",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askClassFlight:0": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askClassFlight",
+    "variant": 0,
+    "text": "Would you like Economy or Business?",
+    "hash": "d8c61ea5e9c6caa605da9eaf02e09856f440a6a6472fa53f33aecf3129e48973",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askClassFlight:1": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askClassFlight",
+    "variant": 1,
+    "text": "Which cabin do you prefer, Economy or Business?",
+    "hash": "e56f55f6ee2d85ed860ab5b093a06dc46f867d22a4d2018b976bf1b0b070003a",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askClassFlight:2": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askClassFlight",
+    "variant": 2,
+    "text": "Should I look for Economy or Business?",
+    "hash": "7b23914cd87d4d87d6d1ace70a5f861f6d8e24e3987e5866ca25adaf141020ec",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askClassFlight:3": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askClassFlight",
+    "variant": 3,
+    "text": "Would Economy or Business suit you?",
+    "hash": "10f2e16dd194e8397a4ccd79b240c82a0b07c90fb133aceadae5e7f15a9c822a",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askClassFlight:4": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askClassFlight",
+    "variant": 4,
+    "text": "Which cabin should I check, Economy or Business?",
+    "hash": "c1aeed6022bb20cd63efb42f36b057fb271a131cd978ac4c5e99e93d6bde1043",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:datePast:0": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "datePast",
+    "variant": 0,
+    "text": "That date has already passed. Which upcoming date would you like to travel?",
+    "hash": "3236aa4672eaffca8b4546041b76dce0f255b0cd2b2166da5920b81e11cd43f8",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:optionsFound:0": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "optionsFound",
+    "variant": 0,
+    "text": "I found {count} suitable options. First is Rajdhani Express departing at 16:55, fare 1850 rupees. Shall I select this?",
+    "hash": "aab392025a5de0307711964df209e805b1661a3b10294882d34c7aa216a4229f",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:passengerProgress:0": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "passengerProgress",
+    "variant": 0,
+    "text": "Let's enter details for passenger {current} of {total}. What is their full name?",
+    "hash": "54e0a89855ce17e1e682a7ce60a1ca7de7feda48bf69b8c6dc18685ccd80d9b1",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:summaryMulti:0": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "summaryMulti",
+    "variant": 0,
+    "text": "Booking summary: Kolkata to New Delhi on 15 December. {passengers} passenger(s) in Rajdhani Express three A C. Total fare 1850 rupees. Proceed to payment?",
+    "hash": "95c56862cfd23ef605938330bd273980b568893e4bc0004bdbe49a87cab4b109",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:paymentPrompt:0": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "paymentPrompt",
+    "variant": 0,
+    "text": "Total fare is 1850 rupees. Would you like to pay now via UPI or card?",
+    "hash": "3bf19d70d788b86091850bbae22b13cfd20ddcd02544e6fb726393bb060d1ad0",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:paymentSuccess:0": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "paymentSuccess",
+    "variant": 0,
+    "text": "Payment of 1850 rupees verified! Your ticket is booked. PNR is {pnr}.",
+    "hash": "369171cfacc5c243e08c56a0acf6ea95ca3df281fb7b7b9634ccbb663d4d457c",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:paymentFailed:0": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "paymentFailed",
+    "variant": 0,
+    "text": "Payment could not be completed. Would you like to try again or cancel?",
+    "hash": "e5bde1216771d752cf6b646b9ab341d3a1efb75d3d1b1f5132db39a5f31d885a",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:correctionConfirm:0": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "correctionConfirm",
+    "variant": 0,
+    "text": "Understood, updated your {field} to {value}. Continuing your booking.",
+    "hash": "0f972352cd549d8a58a708d0cf6fed7325555957bfc09bd9f764f97c8dd67f82",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:route:0": {
+    "lang": "en",
+    "languageCode": "en-IN",
     "key": "route",
+    "variant": 0,
     "text": "Sure, Kolkata to New Delhi on 15 December. Correct?",
-    "hash": "588ca55b7a8e4e13b364082443ed8d6ee679753f62163be7d984f96cd9864683"
+    "hash": "3996c0ee734b4e730ac51b687595e14fdf275bccfc5022abec387fa4029e0045",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "en:askSource": {
+  "en:askSource:0": {
     "lang": "en",
+    "languageCode": "en-IN",
     "key": "askSource",
-    "text": "Got it. Where are you starting from?",
-    "hash": "e2b006c10209e31e3dbe6fdea5b98f3dd919ea8df5ec08aef33eb5d390bd800f"
+    "variant": 0,
+    "text": "Where will you start your journey?",
+    "hash": "8bf508fa8c6f442031dae756ba1d6283676d8392c6c88bf996d542af551b4af7",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "en:askDestination": {
+  "en:askSource:1": {
     "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askSource",
+    "variant": 1,
+    "text": "Which station or city are you leaving from?",
+    "hash": "3c2695387d5194b4f5659dbe1972da2122173d0fab3714af1e8ed352562140fc",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askSource:2": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askSource",
+    "variant": 2,
+    "text": "Where are you travelling from?",
+    "hash": "f94865749abb1b1521a3fe794a5644b2f71499a50d16b73b573e3f27cdb31577",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askSource:3": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askSource",
+    "variant": 3,
+    "text": "What is your starting city?",
+    "hash": "470e61d006d5c582aa8a1970c8eeb27a047dbfa3c3ac6b3ffab3d1b51935b0ea",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askSource:4": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askSource",
+    "variant": 4,
+    "text": "Where will you be setting off from?",
+    "hash": "cea236f9e2c319cfe0a15a6104b152a63222b7ee8551f6888137e67bd17aa5eb",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askDestination:0": {
+    "lang": "en",
+    "languageCode": "en-IN",
     "key": "askDestination",
-    "text": "Understood. Where would you like to go?",
-    "hash": "e79b8ae4e5726c9c5aa79b4b833bcd69a8db34ae0e0207735a4fd10676b7abf1"
+    "variant": 0,
+    "text": "Where would you like to travel to?",
+    "hash": "15be1be4e264962ac8d71ec6a364c1d4756b02b94b9acd9a666e67b18ca060c5",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "en:askDate": {
+  "en:askDestination:1": {
     "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askDestination",
+    "variant": 1,
+    "text": "Which city are you heading to?",
+    "hash": "94eff42d8c5916f8b73e0d5c78e31e9befcaf4c6a890e6e5910fce2196c53ec0",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askDestination:2": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askDestination",
+    "variant": 2,
+    "text": "What is your destination?",
+    "hash": "249cd493f2c84c5bb6500eaa211f9ba9ff1d215e2ff74c41cf4711ad39f19f7c",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askDestination:3": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askDestination",
+    "variant": 3,
+    "text": "Where should I look for your trip?",
+    "hash": "11169b603a0ff18a3f84dacf75282963e9976af19a81cce384aa00b3dbaef8f3",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askDestination:4": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askDestination",
+    "variant": 4,
+    "text": "Which place would you like to reach?",
+    "hash": "6cdfe61f41c3a4035fa597bbd3bfa4bc560777c832a759333f9a4c9ce3e4d493",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askDate:0": {
+    "lang": "en",
+    "languageCode": "en-IN",
     "key": "askDate",
-    "text": "Sure. Which date would you like to travel?",
-    "hash": "7b7f2e9b483c88337e2c6d7b7ea0bb78ad43d50fa7d4edd7ecdfeed98208e3be"
+    "variant": 0,
+    "text": "When would you like to travel?",
+    "hash": "b039d8fd77120b1378b880c9950976c9c65ba6f242bc07e385565cddbcccb5a3",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "en:askConfirmRoute": {
+  "en:askDate:1": {
     "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askDate",
+    "variant": 1,
+    "text": "What date should I check?",
+    "hash": "816b2d5244c89f3c8ebe9c04b2266bef0701291f9db610cdc725db42cfbbaa73",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askDate:2": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askDate",
+    "variant": 2,
+    "text": "Which day are you planning to leave?",
+    "hash": "723381e5e4cdce50941566d210257642c63928453674f941a1b4fc6ae88c4f20",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askDate:3": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askDate",
+    "variant": 3,
+    "text": "When are you thinking of going?",
+    "hash": "32a4232ada6e5e49fdc68ec8b20c4795e4046513a37e00b09ca7ac3871fdb23b",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askDate:4": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askDate",
+    "variant": 4,
+    "text": "What travel date works for you?",
+    "hash": "b44df871c73591cb79e2d9b7a36b6af69d1bcda7f1ee44cb3acaaacee33daeb5",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askConfirmRoute:0": {
+    "lang": "en",
+    "languageCode": "en-IN",
     "key": "askConfirmRoute",
+    "variant": 0,
     "text": "Kolkata to New Delhi on 15 December. Is that right?",
-    "hash": "ed6c8f98889e721b623630aa52d224f14fac88bf42d4fd9e11f48e79e830ff6e"
+    "hash": "6f8d2a2dd7fda4d70cd52d7fcf10658b32f9c1afbe3a94d564006e38a5619eb3",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "en:availability": {
+  "en:availability:0": {
     "lang": "en",
+    "languageCode": "en-IN",
     "key": "availability",
+    "variant": 0,
     "text": "Found three trains. Shall I read them out?",
-    "hash": "291f4577a913a0cab27f9b167620fb173a0316d9de8dca69155e7e12fc75c74d"
+    "hash": "c28a9cb64b4c6228147158ff2366f32a09d1c8a0b03f739a8511d4b6db4b904f",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "en:notOpen": {
+  "en:notOpen:0": {
     "lang": "en",
+    "languageCode": "en-IN",
     "key": "notOpen",
+    "variant": 0,
     "text": "Booking opens 15 December. Should I set a reminder?",
-    "hash": "3b22db63a0daece227d7aba72241389c9b644a23fae4cb9bace8b3a38ea744d1"
+    "hash": "4dcc0ff0816da8b622ad5ef724ebf59987600b54d8039562ccef762f2de833ac",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "en:alertDone": {
+  "en:alertDone:0": {
     "lang": "en",
+    "languageCode": "en-IN",
     "key": "alertDone",
+    "variant": 0,
     "text": "Done! I'll remind you an hour before booking opens.",
-    "hash": "2976a61fe9cf7e4954284eead17e1af4a9e7788d529a2bef57cb1ac427de55ed"
+    "hash": "eff49a723b8f0b33275334534c7ee1efb8fd91c7bd90703add0d8b7321e9596d",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "en:chooseTrain": {
+  "en:chooseTrain:0": {
     "lang": "en",
+    "languageCode": "en-IN",
     "key": "chooseTrain",
-    "text": "Which train would you prefer?",
-    "hash": "9ded2c83e13ae116d09f46a06ef491e744c7ffead1b0c7034e167508f9688b7f"
+    "variant": 0,
+    "text": "Which train would you like?",
+    "hash": "2b348f4316f94c33f303d9dfa191b3c9e9778732e1f614359e2ab367d8a8cb47",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "en:trainConfirm": {
+  "en:chooseTrain:1": {
     "lang": "en",
+    "languageCode": "en-IN",
+    "key": "chooseTrain",
+    "variant": 1,
+    "text": "Which option should I select?",
+    "hash": "5d34086b34f752fadeab4c6970836c67a672b8afc4a62fe5817a66dca069fa60",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:chooseTrain:2": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "chooseTrain",
+    "variant": 2,
+    "text": "Would you prefer the first, second or third train?",
+    "hash": "9b0d20ef0a9b9a1ea5578dc8f3efbc146afc0319f3554523cc58a4d82e165180",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:chooseTrain:3": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "chooseTrain",
+    "variant": 3,
+    "text": "Tell me the train name or option number.",
+    "hash": "38f72c8b54b53c4abfdf31df8df1abf7774481059cd80b7dabe52128ec9eb31a",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:chooseTrain:4": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "chooseTrain",
+    "variant": 4,
+    "text": "Which train works for you?",
+    "hash": "49a10b2610e534abd4d02b43bf972029aee690e4ef72fb90c91d2be5b6768589",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:trainConfirm:0": {
+    "lang": "en",
+    "languageCode": "en-IN",
     "key": "trainConfirm",
+    "variant": 0,
     "text": "Rajdhani Express, three A C, leaves at 16:55. Sounds good?",
-    "hash": "2ab88c4580ebbae814b60e892f0bf1441ecc03a77aed07d862c82ff2be4b1482"
+    "hash": "a373b5fe6881c69358f53057074052c9bceb645b0eeb0c181f60ddc6abe7d970",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "en:askName": {
+  "en:askName:0": {
     "lang": "en",
+    "languageCode": "en-IN",
     "key": "askName",
-    "text": "Sure. What is the passenger's name?",
-    "hash": "1d07816bff241ae2efb3ce08c3b188686c580c37964bdab550a5b9da7d024836"
+    "variant": 0,
+    "text": "What is the passenger’s full name?",
+    "hash": "ef3a08708b76bb0f95a4050de73c5bf0daa25f34963ac7f92eaea6e060d84599",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "en:spell": {
+  "en:askName:1": {
     "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askName",
+    "variant": 1,
+    "text": "Please tell me the traveller’s name.",
+    "hash": "00d4a9f207bda70705047f619625ecae80c257f3933e9a93a8c4853bd3bf874c",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askName:2": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askName",
+    "variant": 2,
+    "text": "What name should I enter?",
+    "hash": "9a95ef021d01e69ec29384c17f62b4422f67bd3447cb7398725c6bb4c4ac24b3",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askName:3": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askName",
+    "variant": 3,
+    "text": "May I have the passenger’s full name?",
+    "hash": "b045a9696d0bd67adabc91c69950380ba6eeec0a038c19541959cc5a1797a304",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askName:4": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askName",
+    "variant": 4,
+    "text": "Who is travelling? Please say their full name.",
+    "hash": "c4c6604c0a23687e9851effd55f75961871242469ca81e54e31a365e07fb4e23",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:spell:0": {
+    "lang": "en",
+    "languageCode": "en-IN",
     "key": "spell",
+    "variant": 0,
     "text": "I heard R, A, K, T, I, M. Is that correct?",
-    "hash": "997732bcb8f3d4657aab242eeb318b9ea57030af83634aa0486beb957451a2f8"
+    "hash": "5be2d06afbc996d5b4e01801c4f3a1f547e816d17ee895256ee244371c1de770",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "en:spellAgain": {
+  "en:spellAgain:0": {
     "lang": "en",
+    "languageCode": "en-IN",
     "key": "spellAgain",
+    "variant": 0,
     "text": "Sorry about that. Please spell the name letter by letter.",
-    "hash": "e4f03a9ea995ed183b814b6931fcfd85cc29cd1bdf63970d9f5d160c64fbe087"
+    "hash": "c2286b9bfbd44417342b408587da768d3c21d184b16c6fb9bd5f03ee0a6b41e5",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "en:askAge": {
+  "en:askAge:0": {
     "lang": "en",
+    "languageCode": "en-IN",
     "key": "askAge",
-    "text": "Got it. What is the passenger's age?",
-    "hash": "fe1d5ca46cd1272e1babebe7b98a35aeba2033a6facd5854743d3e2bf7d9e870"
+    "variant": 0,
+    "text": "How old is the passenger?",
+    "hash": "3fc3cd320cf375acf98e9b1cbff107782f07ce4bf3967dcd43d19fc339718164",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "en:confirmAge": {
+  "en:askAge:1": {
     "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askAge",
+    "variant": 1,
+    "text": "What is the traveller’s age?",
+    "hash": "b5136d540bca3b8b1dfbfb9064abe2eeb63ad703395c9c09690294e069781c1e",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askAge:2": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askAge",
+    "variant": 2,
+    "text": "Please tell me the passenger’s age.",
+    "hash": "e60b14bd35fbd3005099562262095f353890d8b2f26efb95859a34b63217fc26",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askAge:3": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askAge",
+    "variant": 3,
+    "text": "What age should I enter?",
+    "hash": "3629ade303ceb5580cc886f746490734b924f8dbff9669087864007d2ae4cfc1",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askAge:4": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askAge",
+    "variant": 4,
+    "text": "How many years old is the passenger?",
+    "hash": "d944e1114212b35798ffeef1135267cbed67bb96148f6f271478135d1d907202",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:confirmAge:0": {
+    "lang": "en",
+    "languageCode": "en-IN",
     "key": "confirmAge",
+    "variant": 0,
     "text": "Age {age}. Correct?",
-    "hash": "389c42a4128e8222b205ecbcd7a9d74a7c530bc3dc367469c9979bbd36cfe478"
+    "hash": "591f8a7b2b8a11e2a01a4a596ff0167b789b84464ea8859a81d438b1f6b4d95a",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "en:askGender": {
+  "en:askGender:0": {
     "lang": "en",
+    "languageCode": "en-IN",
     "key": "askGender",
-    "text": "And what is the passenger's gender?",
-    "hash": "68a131477af6c528c5893c8298760d90dc2603dc69464c3d5db43703623c3820"
+    "variant": 0,
+    "text": "What is the passenger’s gender?",
+    "hash": "89336d53a655939c61ad70cae3aa426a4c66d0d0bd23a306ebd744bf474d9fcc",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "en:confirmGender": {
+  "en:askGender:1": {
     "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askGender",
+    "variant": 1,
+    "text": "Please tell me the traveller’s gender.",
+    "hash": "cd082b72fae6e62df178f5c2eac4fa97a9173d2b08286fd499b8e6850c480318",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askGender:2": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askGender",
+    "variant": 2,
+    "text": "Which gender should I enter for the passenger?",
+    "hash": "9e261923cea618d8ce2e08b23397f60b31b73f60f41dd236c8b28b3ca106f6f8",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askGender:3": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askGender",
+    "variant": 3,
+    "text": "How should I record the passenger’s gender?",
+    "hash": "6869359c1c93fc802e35956ccfebe21cd955a513aaeae10c7c21a2175b759f62",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askGender:4": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askGender",
+    "variant": 4,
+    "text": "What gender should I select?",
+    "hash": "77822ce36455aaff9d44c94a56a581a69bc311f2efb3535d1d37a0ddd4627d97",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:confirmGender:0": {
+    "lang": "en",
+    "languageCode": "en-IN",
     "key": "confirmGender",
+    "variant": 0,
     "text": "{gender}. Right?",
-    "hash": "ec16a1965586faabec679ce98fa59a21ad9eb036aa72d3a368fba1431004be80"
+    "hash": "10d89678435c46b072c81efb22e7e1565f14e4779c775010aa86af7df62477c3",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "en:summary": {
+  "en:summary:0": {
     "lang": "en",
+    "languageCode": "en-IN",
     "key": "summary",
+    "variant": 0,
     "text": "Okay, Kolkata to New Delhi, Rajdhani Express three A C. {name}, age {age}. Fare 1850 rupees. Say confirm to book.",
-    "hash": "bffa70b150200dd4452ecec47d6c66504bfdda19ba48a620700d6b3641bf445e"
+    "hash": "87bf6991088d3e34945c8cf5118f55de85746c8e3135f2622c68b464ed0b015c",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "en:confirmRisk": {
+  "en:confirmRisk:0": {
     "lang": "en",
+    "languageCode": "en-IN",
     "key": "confirmRisk",
+    "variant": 0,
     "text": "Please say confirm to book, or say change to edit.",
-    "hash": "bbc186a707a1b5ddcb047424e7db9d7928a7a40d55c8e1af446e9ed5478f827e"
+    "hash": "aa8688768c87e8f2b8dd3e413aacceb2fbbca1f2867770111468b50048908f1c",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "en:booked": {
+  "en:booked:0": {
     "lang": "en",
+    "languageCode": "en-IN",
     "key": "booked",
+    "variant": 0,
     "text": "Great! Your ticket is booked. PNR is {pnr}.",
-    "hash": "251c330b4bcc1c5ede5d97d8da77781aa5dfefcfbab7a9a98a584b15506bdb0e"
+    "hash": "dfa317eee73a9fed606638dd7074d4fbb1a33b7e9e32bb71ebf652c2325162c4",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "en:delay": {
+  "en:delay:0": {
     "lang": "en",
+    "languageCode": "en-IN",
     "key": "delay",
+    "variant": 0,
     "text": "Ek minute... Rajdhani Express is running 25 minutes late. New departure 16:55, platform 9.",
-    "hash": "54fd9c5b060574121bd6f9acd5513a610a2eb477f92d4cb7f0c14a91acbcbf5b"
+    "hash": "b375e22372c403f5bd3ece2eae60e4c1bdbcb7135de0e49faf2ced97c6a84417",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "en:flight": {
+  "en:flight:0": {
     "lang": "en",
+    "languageCode": "en-IN",
     "key": "flight",
+    "variant": 0,
     "text": "Cheapest flight is IndiGo at 16:55 for 1850 rupees. Want to book it?",
-    "hash": "0d8f87c99216a6746355207a7562bdfa8c30248b77e7e57332d106ea3da21fc7"
+    "hash": "13211875cee6830899d1715ad3765de532541409888f4d9d5eb76692c9b9a3ef",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "en:cancelAsk": {
+  "en:cancelAsk:0": {
     "lang": "en",
+    "languageCode": "en-IN",
     "key": "cancelAsk",
+    "variant": 0,
     "text": "Cancel this booking? Please say yes or no.",
-    "hash": "d8fa0ee3786c2905693fa63096cff8de574c2e9e525e865298aa12ec4f7d3ea7"
+    "hash": "68b8b5ddca56d61689da8f9e47e27632afc23d9020e8b662c84aca3a78999b69",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "en:cancelled": {
+  "en:cancelled:0": {
     "lang": "en",
+    "languageCode": "en-IN",
     "key": "cancelled",
+    "variant": 0,
     "text": "Okay, cancelled that step.",
-    "hash": "3ac3f89625446b5eb54e6f8a36594da49f4c9da502a063b4ff5d3c6e1a57923c"
+    "hash": "46ba849eb2fbd127042f87c83762c289dbdf7b5dd3f90be202aa2aefc7a49b42",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "en:repeat": {
+  "en:repeat:0": {
     "lang": "en",
+    "languageCode": "en-IN",
     "key": "repeat",
+    "variant": 0,
     "text": "I said: {last}",
-    "hash": "6fa4fbc0c2fc0c5a2bfee4e8bf677e985f026b4218bc09a8b1f0f6fa85ce85ab"
+    "hash": "2b65d7a792e88c76af4c7983bdfbfcb3547e48c1762f1af13a15b24f8fc361e1",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "en:help": {
+  "en:help:0": {
     "lang": "en",
+    "languageCode": "en-IN",
     "key": "help",
+    "variant": 0,
     "text": "I can book trains and flights and check delays. Which one would you like?",
-    "hash": "95f187c0dc885daa66bfb483f0d9bf9cfab28de3fec2eb04ebe425d06f1b8dc0"
+    "hash": "b83b37531efc0de55ac61da8026cde0e4f7994efb9c286cded1e686280e9d919",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "en:didNotHear": {
+  "en:didNotHear:0": {
     "lang": "en",
+    "languageCode": "en-IN",
     "key": "didNotHear",
+    "variant": 0,
     "text": "Sorry, I couldn't hear you clearly. Could you say that again?",
-    "hash": "a5f3cbbed8bb59f7451fcf55ec44e1789e83d7b38143c1b9bf507b5cac18f5f0"
+    "hash": "f17a58be331dcd560ce5bb32c26aefdabd9fa4935647cbd8af5451d34443cb94",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "en:noMatch": {
+  "en:didNotHear:1": {
     "lang": "en",
+    "languageCode": "en-IN",
+    "key": "didNotHear",
+    "variant": 1,
+    "text": "Pardon me, it's a bit noisy. Please say that once more.",
+    "hash": "645a940a0af3ed3904ff17a38bf9a9d441238f65c9da65b13ebccdac6c31ea55",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:didNotHear:2": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "didNotHear",
+    "variant": 2,
+    "text": "I missed that. Could you repeat, please?",
+    "hash": "197605bc48dd7c7d65d00abed98ed4b0e527a016c8d68aa0874ef6841d5ec69b",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:noMatch:0": {
+    "lang": "en",
+    "languageCode": "en-IN",
     "key": "noMatch",
+    "variant": 0,
     "text": "I didn't quite catch that. Could you say it another way?",
-    "hash": "e035b6a02edb2df5083424c7bf234b73d0c0f48949a671b141717c91e2f91074"
+    "hash": "262dd8cbf8602c47e77daaedf4768f3f3169f9ed1a919290489892e63321554a",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "en:languageAsk": {
+  "en:noMatch:1": {
     "lang": "en",
+    "languageCode": "en-IN",
+    "key": "noMatch",
+    "variant": 1,
+    "text": "Could you rephrase that? Happy to help.",
+    "hash": "df7149da2bacba377ba3908497e4290ae5595ab44cddfbfbd7fb1286666c172b",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:noMatch:2": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "noMatch",
+    "variant": 2,
+    "text": "Sorry, please tell me your starting station or query.",
+    "hash": "eb2afea1dbb0aed47bba2c4fc0d8117760c4fd9ce4054fa4223d69a2f54d82ba",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:languageAsk:0": {
+    "lang": "en",
+    "languageCode": "en-IN",
     "key": "languageAsk",
+    "variant": 0,
     "text": "Shall I continue in {language}?",
-    "hash": "ae4ae36952ecbd44607c6f4f336bcd28b2f76bc74b5e79db4985f79dda7cf309"
+    "hash": "21b8392ed8eae2eb8be6b78e997a5f5aa438e61b60078e0bcbb2fcfe8c4b0df7",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "en:sttFallback": {
+  "en:sttFallback:0": {
     "lang": "en",
+    "languageCode": "en-IN",
     "key": "sttFallback",
+    "variant": 0,
     "text": "Voice recognition is unavailable right now. You can type below.",
-    "hash": "9584f5b7081a266ab7cd1eb047f4febdc7170d497c4446257750ade0f5e9bdd9"
+    "hash": "0792c9a09617046d8c8bd83550e299679f98ab3a9819f54ee7f898a2a0e49bda",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "en:wrongDate": {
+  "en:wrongDate:0": {
     "lang": "en",
+    "languageCode": "en-IN",
     "key": "wrongDate",
+    "variant": 0,
     "text": "Sorry about that. Which date would you like?",
-    "hash": "e9ab741b5c1d32386311ef7a4939cdcf2b5b990c2e642fc0c04fa7dc55842017"
+    "hash": "85ee0a9446c3ed4e19ba31710ec0caee634c67c155d9ff72697037f21d31d2f3",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "en:acknowledgement": {
+  "en:acknowledgement:0": {
     "lang": "en",
+    "languageCode": "en-IN",
     "key": "acknowledgement",
+    "variant": 0,
     "text": "Got it.",
-    "hash": "97ee38bd02ff50aa0c4b8f405a5c333fb423da8d7512c0f847bfe221590f8fed"
+    "hash": "7526d3f63244a2a95350f7f5c3c9b11994b266715abc64d72577cdd5bcba6f0e",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "hi:greeting": {
+  "en:acknowledgement:1": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "acknowledgement",
+    "variant": 1,
+    "text": "Okay.",
+    "hash": "d2962a528f96da2876e535ee3c58cc969324423622d46381d7fafdf36a5f5d6b",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:acknowledgement:2": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "acknowledgement",
+    "variant": 2,
+    "text": "Sure.",
+    "hash": "0c96fb22cb663c9997b956f70535c34e89fd8baa1898565437876762f4c7e064",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:acknowledgement:3": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "acknowledgement",
+    "variant": 3,
+    "text": "One moment.",
+    "hash": "41b6ecd285a03ec3cd379e9405670a8bded3f8b90b1ed5f2ef2888f332c8e818",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askPassengerCategories:0": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askPassengerCategories",
+    "variant": 0,
+    "text": "How many adults, children and infants?",
+    "hash": "f52fc6f5bfc06665186fa4566510ca245d1f62075bf623e8c001614454cf8bf9",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askPassengerCategories:1": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askPassengerCategories",
+    "variant": 1,
+    "text": "Please tell me the number of adults, children and infants.",
+    "hash": "10104b472b9b76f1074270dd04e8099466b9c552381b5417ce09dd983a9990ac",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askPassengerCategories:2": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askPassengerCategories",
+    "variant": 2,
+    "text": "How many adults and children are travelling?",
+    "hash": "0a55e6c7ef10dab53035bbf794737b15a9015b00856d5387b6d0ccf092cd21ac",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askPassengerCategories:3": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askPassengerCategories",
+    "variant": 3,
+    "text": "What are the adult, child and infant counts?",
+    "hash": "d5ca033e6f8ba4f1a145f6317ce2ce876ef4d15e6d004ff423d18324a40f7c5a",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askPassengerCategories:4": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askPassengerCategories",
+    "variant": 4,
+    "text": "How many travellers in each age group?",
+    "hash": "6ab3be2994263ad53a94cfb470a077c8d5daf743b53a67c41b2e7f58d8e6e8fe",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askTripType:0": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askTripType",
+    "variant": 0,
+    "text": "Is this one way or a round trip?",
+    "hash": "eec030b9aaa68f46c6937763ae648daaa9d42b82c80635ab1c7f8753026e7731",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askTripType:1": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askTripType",
+    "variant": 1,
+    "text": "Will you return on another date?",
+    "hash": "87527a9abed9b8023b22a90f75119eec2aa22a8cd7dbade35064c0686976d60e",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askTripType:2": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askTripType",
+    "variant": 2,
+    "text": "Are you travelling one way or coming back too?",
+    "hash": "7324a9dcef4ad6a960a6be253c48ef1e669805f8b120c0720dd13741454ec80f",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askTripType:3": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askTripType",
+    "variant": 3,
+    "text": "Should I book only the onward trip or a return?",
+    "hash": "477d5a62d8904bc7c8bc98871ad440c81583ff698d0d106833a3db2634e45017",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askTripType:4": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askTripType",
+    "variant": 4,
+    "text": "Do you need a return journey?",
+    "hash": "810ba3969e72774d0520d7b6ad06e97f37d3b9b550ce8105c26d7d5927fc2960",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askReturnDate:0": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askReturnDate",
+    "variant": 0,
+    "text": "When would you like to return?",
+    "hash": "f90224bf7a09b7e7cbbe3ffd922246752ced2b9c48e2a64ab9a6b6c780b393c1",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askReturnDate:1": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askReturnDate",
+    "variant": 1,
+    "text": "What date will you come back?",
+    "hash": "c88444187d00b479c748c87dee748a9ef6b5af386ebdbcea12dba75b1d51af70",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askReturnDate:2": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askReturnDate",
+    "variant": 2,
+    "text": "Which day should I check for your return?",
+    "hash": "8d0932732ef3e43f995a12b78f2ec630f5f9fe8ddcf6933fead3c5614df548a6",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askReturnDate:3": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askReturnDate",
+    "variant": 3,
+    "text": "When is your return journey?",
+    "hash": "27e2f6215771e5965551f3cf67203b1af97ada2b9acfbf7f127a6c4bbbe30bbe",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:askReturnDate:4": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "askReturnDate",
+    "variant": 4,
+    "text": "What is the return travel date?",
+    "hash": "0dcd2f8eb019df4752cc51139b1581532b59d7f7bce0e04b6d1a0224ec5c57f4",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:chooseFlight:0": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "chooseFlight",
+    "variant": 0,
+    "text": "Which flight would you like?",
+    "hash": "31a19801c7ed3f8a63ad60350aaf9a6bc4d48ec36e81bb1239eb5d81dffc3b99",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:chooseFlight:1": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "chooseFlight",
+    "variant": 1,
+    "text": "Which option should I select?",
+    "hash": "5d34086b34f752fadeab4c6970836c67a672b8afc4a62fe5817a66dca069fa60",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:chooseFlight:2": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "chooseFlight",
+    "variant": 2,
+    "text": "Would you prefer the first, second or third flight?",
+    "hash": "e18ebcdd4d81b78dd0cdce2b63440140f62d3b075e506aa0acdaa6814cfd5238",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:chooseFlight:3": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "chooseFlight",
+    "variant": 3,
+    "text": "Tell me the airline or option number.",
+    "hash": "1d67ba7babf3abc1d1b332d36ba98021da7a57ae80b905919177cefdbeb7169b",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "en:chooseFlight:4": {
+    "lang": "en",
+    "languageCode": "en-IN",
+    "key": "chooseFlight",
+    "variant": 4,
+    "text": "Which flight works for you?",
+    "hash": "08bdecba623ec4b1fdc326d93ec53fdb1290481d93cc1f5ff73f4481476b1f80",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:recoveryPromptAlt:0": {
     "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "recoveryPromptAlt",
+    "variant": 0,
+    "text": "मैं यहीं हूँ। पास की तारीख, दूसरी क्लास या यात्रा का साधन चुनें।",
+    "hash": "91ad8b21686c19934b2f747fffb24be197dd530086da1be5b08fa16bda238b8b",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:replyAgain:0": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "replyAgain",
+    "variant": 0,
+    "text": "मैं मदद के लिए यहीं हूँ। फिर से कहें या कोई विकल्प दबाएँ।",
+    "hash": "e6bb04a013deeac393ce14b56122e6d9a7e657038058d9878c97d43b932f1174",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:emptyNoRoute:0": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "emptyNoRoute",
+    "variant": 0,
+    "text": "इस डेमो में कोलकाता से नई दिल्ली तक सीधी {mode} नहीं है। दूसरा रास्ता या यात्रा का साधन चुनें।",
+    "hash": "abf7ed461d7513b89a563d8773cb1fb05c4ff8cb824ce6132fab9fe98e998be0",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:emptyClass:0": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "emptyClass",
+    "variant": 0,
+    "text": "कोलकाता से नई दिल्ली की {mode} में यह क्लास नहीं है। दूसरी क्लास या साधन चुनें।",
+    "hash": "55e0eb237bfa4b3b942b2493825e0254b55c64c34b511aa8b2859a240d6fc7bd",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:emptySoldOut:0": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "emptySoldOut",
+    "variant": 0,
+    "text": "15 December को कोलकाता से नई दिल्ली तक 3 ए सी सीटें नहीं हैं। दूसरी तारीख या क्लास चुनें।",
+    "hash": "6c0e1146ed4108e46de508238f02772d898b4ef6778cf04ce499488f19010893",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:emptyWindow:0": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "emptyWindow",
+    "variant": 0,
+    "text": "15 December की ट्रेन बुकिंग अभी नहीं खुली है। बाद की तारीख चुनें या अलर्ट लगाएँ।",
+    "hash": "7b5e76da1d0232c854b1b12ad1278569f6df0c50123784a9f20d59c6e74b85b3",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:recoveryPrompt:0": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "recoveryPrompt",
+    "variant": 0,
+    "text": "पास की तारीख, दूसरी क्लास या ट्रेन और फ्लाइट में से चुनें।",
+    "hash": "093f79f6ce677c9961ff10b1002c3d41aacd9f40cd8c2669caaa249a3591e95b",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:greeting:0": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
     "key": "greeting",
+    "variant": 0,
     "text": "नमस्ते! मैं वॉइस यात्रा हूँ। ट्रेन, फ्लाइट बुक कर सकता हूँ। कहाँ चलेंगे?",
-    "hash": "d375d0109ee4805d9844df23c29a2369ab07cddf1d518b1748ee62f284c610dc"
+    "hash": "18b519456877c9f870f210a4af00a7a81b01ebf283e8d3ef6d1f5c170eec1502",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "hi:route": {
+  "hi:askBookingType:0": {
     "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askBookingType",
+    "variant": 0,
+    "text": "ट्रेन से जाना है या हवाई जहाज़ से?",
+    "hash": "5cd13c2f0330b53412e8197660dcc15d36b6b06346cc3717d7f93c77ad007de2",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askBookingType:1": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askBookingType",
+    "variant": 1,
+    "text": "आप ट्रेन बुक करेंगे या फ्लाइट?",
+    "hash": "b88783fd01625a7f024763e12631b05c10e960198215092280ec576fd87b40e9",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askBookingType:2": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askBookingType",
+    "variant": 2,
+    "text": "ट्रेन चाहिए या फ्लाइट?",
+    "hash": "154d12072cdfdce39f819b9b575419f8f6f417524292c9165fe07b9beeb4f510",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askBookingType:3": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askBookingType",
+    "variant": 3,
+    "text": "आप ट्रेन से सफ़र करेंगे या विमान से?",
+    "hash": "d853dc79911346876a89533751830dbb3156ec290305c23f1d66aa2cf6789816",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askBookingType:4": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askBookingType",
+    "variant": 4,
+    "text": "ट्रेन देखूँ या फ्लाइट?",
+    "hash": "639758c9a26d6dc29d91e663599cee1ee74c8a678e6f068501b7ad076423359b",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askPassengerCount:0": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askPassengerCount",
+    "variant": 0,
+    "text": "कितने लोग यात्रा करेंगे?",
+    "hash": "457acce8bc9d72b1cf4154aed02e133f2e540046c9a42e025471be70695be2a2",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askPassengerCount:1": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askPassengerCount",
+    "variant": 1,
+    "text": "कितने यात्रियों के लिए टिकट देखूँ?",
+    "hash": "e49fa1acd61fa84b3103526c0efae02abdef1069f6de7102858e72140c61bf46",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askPassengerCount:2": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askPassengerCount",
+    "variant": 2,
+    "text": "आपके साथ कितने यात्री हैं?",
+    "hash": "c9f5cf47e6a4a54a7fbf7949d32aa18fbe3f17f9236d47c890e1a94668a56a81",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askPassengerCount:3": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askPassengerCount",
+    "variant": 3,
+    "text": "कितनी सीटें चाहिए?",
+    "hash": "8900f1d152f1bab380edcf3b29b278c03db361195bdc9f1347eb13c65d6394ca",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askPassengerCount:4": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askPassengerCount",
+    "variant": 4,
+    "text": "कितने लोगों की बुकिंग करनी है?",
+    "hash": "30f2dffc6b8f8a2f85357bf8676d48be4acec36fbb0c759aa316dda51cf2a031",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askClassTrain:0": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askClassTrain",
+    "variant": 0,
+    "text": "स्लीपर चाहिए या एसी?",
+    "hash": "6961d54b82f4195c0452371e7eac821a3f054619ca695ed9e64445c96c4ea2ad",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askClassTrain:1": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askClassTrain",
+    "variant": 1,
+    "text": "ट्रेन में कौन सी क्लास देखूँ, स्लीपर या एसी?",
+    "hash": "3a9943bf1c341e8d0f5e2f125ad3768b64a2fde7aa6fb46661714c078406bf1c",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askClassTrain:2": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askClassTrain",
+    "variant": 2,
+    "text": "आप स्लीपर लेंगे या एसी?",
+    "hash": "1d06b336a9a72db279cb8a85f64170830efe75bf76e94d6f51cda5a08ec7c669",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askClassTrain:3": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askClassTrain",
+    "variant": 3,
+    "text": "स्लीपर सीट देखूँ या एसी?",
+    "hash": "f25de19ff8f97be09ff72678bdce8b92f912caae8a0da1888b23bd7d2f22f50e",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askClassTrain:4": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askClassTrain",
+    "variant": 4,
+    "text": "कौन सी क्लास पसंद है, स्लीपर या एसी?",
+    "hash": "bb0afa035a0a7a7c48623034f4e97b36abec59422bcaff28201ab24248f8e9fa",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askClassFlight:0": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askClassFlight",
+    "variant": 0,
+    "text": "इकोनॉमी चाहिए या बिज़नेस?",
+    "hash": "6e1065dcc4b668c8904614d5aa595643d94f6e47e9fe72b570228525253734fd",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askClassFlight:1": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askClassFlight",
+    "variant": 1,
+    "text": "आप कौन सी कैबिन पसंद करेंगे, इकोनॉमी या बिज़नेस?",
+    "hash": "3caae007da11726061095a22ce65e19ffe70cde00b4de71583d83fb22d09dc6c",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askClassFlight:2": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askClassFlight",
+    "variant": 2,
+    "text": "इकोनॉमी देखूँ या बिज़नेस?",
+    "hash": "a247bc9a3d312e0c181eb8bf03c828e2004e765159a36d4268cb496703fe1600",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askClassFlight:3": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askClassFlight",
+    "variant": 3,
+    "text": "फ्लाइट में इकोनॉमी लेंगे या बिज़नेस?",
+    "hash": "6b60baa02e29bc2b271131b916147a0830c75355cf254f2dc6128f7e8220a0a7",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askClassFlight:4": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askClassFlight",
+    "variant": 4,
+    "text": "कौन सी कैबिन देखूँ, इकोनॉमी या बिज़नेस?",
+    "hash": "38884cba18bffd31941b0c0b27eb977d63940333ee19bbd71deeb555edf362e7",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:datePast:0": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "datePast",
+    "variant": 0,
+    "text": "वह तारीख बीत चुकी है। आप आने वाली किस तारीख को यात्रा करना चाहेंगे?",
+    "hash": "9cc3c279f60904a75f50c810c315339426cc73a430bee1f692559bed05b96b2c",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:optionsFound:0": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "optionsFound",
+    "variant": 0,
+    "text": "मुझे {count} विकल्प मिले हैं। पहली Rajdhani Express 16:55 बजे है, किराया 1850 रुपये। क्या इसे चुनें?",
+    "hash": "44f4dad3d45b6e708a056abaffea1cd0674c5f57b68cf8567558c80a9eb9ee3c",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:passengerProgress:0": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "passengerProgress",
+    "variant": 0,
+    "text": "यात्री {current} (कुल {total}) का विवरण दर्ज करते हैं। उनका पूरा नाम क्या है?",
+    "hash": "fa6438afb5f2903bb4e38990a384a784b895efd5211840ebc04d288955c4a298",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:summaryMulti:0": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "summaryMulti",
+    "variant": 0,
+    "text": "बुकिंग विवरण: कोलकाता से नई दिल्ली, 15 December। {passengers} यात्री, Rajdhani Express 3 ए सी। कुल किराया 1850 रुपये। क्या भुगतान करें?",
+    "hash": "27e168656a22ae5b5e1a377ff14e6e1c1f45decee8df411151d9326d37e03bb7",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:paymentPrompt:0": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "paymentPrompt",
+    "variant": 0,
+    "text": "कुल किराया 1850 रुपये है। क्या आप अभी यूपीआई या कार्ड से भुगतान करना चाहते हैं?",
+    "hash": "24a828ec333b1ec389f598265bb807aa0ad691892e0be9b5a641bbb26523b254",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:paymentSuccess:0": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "paymentSuccess",
+    "variant": 0,
+    "text": "रुपये 1850 का भुगतान सफल रहा! आपकी टिकट बुक हो गई है। पीएनआर है {pnr}।",
+    "hash": "d1183d06667e0f2ae72f52d53cf3c985137aaa57d6e02a451da3aba02f031610",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:paymentFailed:0": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "paymentFailed",
+    "variant": 0,
+    "text": "भुगतान पूरा नहीं हो सका। क्या दोबारा प्रयास करेंगे या रद्द करें?",
+    "hash": "7505bb2a588b37dbf182d554c43d4c6fe18e1788c546068bd55233c032078eb2",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:correctionConfirm:0": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "correctionConfirm",
+    "variant": 0,
+    "text": "समझ गया, आपका {field} बदलकर {value} कर दिया है। बुकिंग जारी रखते हैं।",
+    "hash": "07c127e5915958dcba1ce0cbda6503150b7626f651f6ec90acc221bfc266b655",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:route:0": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
     "key": "route",
-    "text": "हाँ, Kolkata से New Delhi, 15 December। सही है ना?",
-    "hash": "726b58f97ccdc73b585118e704d527f7caab234159ce01c836c1e8a5339abc6d"
+    "variant": 0,
+    "text": "हाँ, कोलकाता से नई दिल्ली, 15 December। सही है ना?",
+    "hash": "ae5e2ce95dd9cf8011a34c9df63095ba43b756b34bfc9eadee4e2a75e2ab6bd1",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "hi:askSource": {
+  "hi:askSource:0": {
     "lang": "hi",
+    "languageCode": "hi-IN",
     "key": "askSource",
-    "text": "ठीक है। आप कहाँ से यात्रा शुरू करेंगे?",
-    "hash": "4d37ea93c94ef7c4d850984593d130323f66a3e3d53988ccfe1bb36d84fa08ee"
+    "variant": 0,
+    "text": "आपकी यात्रा कहाँ से शुरू होगी?",
+    "hash": "7c398eda2323793fd405454d000444e61d5c02ad3f0b68e8bad45fa9aa87dfce",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "hi:askDestination": {
+  "hi:askSource:1": {
     "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askSource",
+    "variant": 1,
+    "text": "आप किस शहर या स्टेशन से निकलेंगे?",
+    "hash": "3ec1551e03ba45e387a0a99986fd76b2a87a370d648fb70121b341182ed52448",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askSource:2": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askSource",
+    "variant": 2,
+    "text": "आप कहाँ से चलेंगे?",
+    "hash": "028a8989d6fa35aa98e5aa540c0fafd12dcdb9db41862d94c2f0f0ceec6ea641",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askSource:3": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askSource",
+    "variant": 3,
+    "text": "आपका शुरुआती शहर कौन सा है?",
+    "hash": "7f2830709b57c118f261a756d85f45ff8401a62569196fe54738a8e0ea18bab1",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askSource:4": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askSource",
+    "variant": 4,
+    "text": "आप कहाँ से रवाना होंगे?",
+    "hash": "4cc045ca41107f26d95644c1de31d1559f8339dc3b7891c32370e5ce49264a87",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askDestination:0": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
     "key": "askDestination",
-    "text": "समझा। आप कहाँ जाना चाहते हैं?",
-    "hash": "5c10e76728b1c5a4354890c13f82ab03cf2a210730ce68e323126b184bdf1f7b"
+    "variant": 0,
+    "text": "आप किस शहर जाना चाहते हैं?",
+    "hash": "7f05b7e48bb742b2e7ef366e5ff902ed6d707e3f1856a4f08dce80d6f0a853d6",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "hi:askDate": {
+  "hi:askDestination:1": {
     "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askDestination",
+    "variant": 1,
+    "text": "आपकी मंज़िल क्या है?",
+    "hash": "4d7f7d18e6394e01b4daa81d16b26849b30ff16ab4b69b0ada323ff36b66b264",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askDestination:2": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askDestination",
+    "variant": 2,
+    "text": "कहाँ जाना है?",
+    "hash": "8eafd21e159ff24a1a823f8d35640cad061ecf3e16efc1039f29e917694c4e5c",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askDestination:3": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askDestination",
+    "variant": 3,
+    "text": "आप कहाँ पहुँचना चाहेंगे?",
+    "hash": "24c1717166fca57567da42630cf4a7223c392ddeb60ff2ae3043b1462ad4b6ce",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askDestination:4": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askDestination",
+    "variant": 4,
+    "text": "किस शहर के लिए देखूँ?",
+    "hash": "b5d9f6e2a5c5317c16911d7806079a322e279d90aaf7dc31a47e2ce0e98c4bd0",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askDate:0": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
     "key": "askDate",
-    "text": "हाँ। आप किस तारीख़ को चलेंगे?",
-    "hash": "134cbadd63de4bf05f7a68bb3e36e0a275561eb7f8db4e306f2dfbead755a4fe"
+    "variant": 0,
+    "text": "आप कब जाना चाहेंगे?",
+    "hash": "d5c5b69c4cf6ddd9b4f16e7e95b6098485a725ef12a842e17e51dfdf5d056613",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "hi:askConfirmRoute": {
+  "hi:askDate:1": {
     "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askDate",
+    "variant": 1,
+    "text": "किस तारीख़ की यात्रा देखूँ?",
+    "hash": "cbec6da18e6cac4b9ee3727ac0b92ce5b8cc3eadd59b5e2313ef4a59379c74ec",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askDate:2": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askDate",
+    "variant": 2,
+    "text": "आप किस दिन निकलेंगे?",
+    "hash": "15f6272fc386d9afca05b8839f0cd7ca5b657a043d61e68fce1e69743c9a04a5",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askDate:3": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askDate",
+    "variant": 3,
+    "text": "आपकी यात्रा की तारीख़ क्या है?",
+    "hash": "87aa0fbb843c7ccbfc18936e8d517dafaadc9beed9e98e15414d3a63d1af7c1c",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askDate:4": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askDate",
+    "variant": 4,
+    "text": "कब का टिकट देखना है?",
+    "hash": "b963c9acdb9b46230935adaaf59035cbbc5269a8ca814d67dc05932d9be64b3c",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askConfirmRoute:0": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
     "key": "askConfirmRoute",
-    "text": "Kolkata से New Delhi, 15 December। क्या यह सही है?",
-    "hash": "abe88ca66dedc2ecd595c4447653d20ef55a20ca370782ffe3b14236e14552df"
+    "variant": 0,
+    "text": "कोलकाता से नई दिल्ली, 15 December। क्या यह सही है?",
+    "hash": "aeb110a1a8be1fbce8ac213e4910e67a0892e4157d73fd7b628fe83805f0074c",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "hi:availability": {
+  "hi:availability:0": {
     "lang": "hi",
+    "languageCode": "hi-IN",
     "key": "availability",
+    "variant": 0,
     "text": "तीन ट्रेन विकल्प मिले हैं। क्या पढ़कर सुनाऊँ?",
-    "hash": "ffe3eda4b78470df66552730f4b6f2bfb81b3334e673a56435b0c91ed3009d16"
+    "hash": "3c7015894debebc8bff850de60a552a7580728f33f4c4ca756349c5c23162df9",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "hi:notOpen": {
+  "hi:notOpen:0": {
     "lang": "hi",
+    "languageCode": "hi-IN",
     "key": "notOpen",
+    "variant": 0,
     "text": "बुकिंग 15 December को खुलेगी। क्या याद दिला दूँ?",
-    "hash": "59c878e55f6fd5eb964e8636db75369a1ae35a35b497504c2fa85f0da7ae3180"
+    "hash": "0448d5a41ec698d333a2a355ba0c450178cc6e2ad872d10725c5b011bb096f2d",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "hi:alertDone": {
+  "hi:alertDone:0": {
     "lang": "hi",
+    "languageCode": "hi-IN",
     "key": "alertDone",
+    "variant": 0,
     "text": "बिल्कुल! बुकिंग खुलने से एक घंटे पहले याद दिला दूँगा।",
-    "hash": "b025ef449dca24143483a251f247d1cd113f9501f5b1e16929349f4ff0f6e492"
+    "hash": "a7b99678ad3850a21e321736a0957f38f30ce555c675b421da9db0b6015a3a54",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "hi:chooseTrain": {
+  "hi:chooseTrain:0": {
     "lang": "hi",
+    "languageCode": "hi-IN",
     "key": "chooseTrain",
-    "text": "आप कौन सी ट्रेन लेना चाहेंगे?",
-    "hash": "f49a2c3f216932144a8cb709e70637ef1b4bac90363c86b21c390e547ba233fe"
+    "variant": 0,
+    "text": "आप कौन सी ट्रेन चुनेंगे?",
+    "hash": "42d789d822d4f29afe9b7e5d8049929bafac2d81f30757cb156a778a5903ea25",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "hi:trainConfirm": {
+  "hi:chooseTrain:1": {
     "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "chooseTrain",
+    "variant": 1,
+    "text": "कौन सा विकल्प चुनूँ?",
+    "hash": "3e77c848019e16ec93822650e616e73a263057fd8dc83f4d2f85d922907e12e3",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:chooseTrain:2": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "chooseTrain",
+    "variant": 2,
+    "text": "पहली, दूसरी या तीसरी ट्रेन पसंद है?",
+    "hash": "ccae4829689e28ee49bb076f552d402f7233872c5ad23f36c30b43de14b0db98",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:chooseTrain:3": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "chooseTrain",
+    "variant": 3,
+    "text": "ट्रेन का नाम या विकल्प संख्या बताइए।",
+    "hash": "378916aad1a7fd9b23c88b0f6dfa3e8481255d82d269c3809edd1e21309dd9be",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:chooseTrain:4": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "chooseTrain",
+    "variant": 4,
+    "text": "कौन सी ट्रेन आपके लिए ठीक है?",
+    "hash": "b24942435e7744db2f636a697163b3901073608feaa0e904fe5a1029ac68f49b",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:trainConfirm:0": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
     "key": "trainConfirm",
+    "variant": 0,
     "text": "Rajdhani Express, 3 ए सी, प्रस्थान 16:55। ठीक है?",
-    "hash": "4253c97d87c73663d946aaf7f58922d7d6af13eb1ac1a10c3df4872bbdbdd8c5"
+    "hash": "5c22edb6f894f4952e1b8a3d1b13c718e31f8cc04da734147af974fdec2a6182",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "hi:askName": {
+  "hi:askName:0": {
     "lang": "hi",
+    "languageCode": "hi-IN",
     "key": "askName",
-    "text": "हाँ। यात्री का नाम बताइए?",
-    "hash": "79b2707b195306c4253199176b9f20eb7dbebce13fc3919616613e29dd350c2b"
+    "variant": 0,
+    "text": "यात्री का पूरा नाम क्या है?",
+    "hash": "162d42f2d0b3ce1b0ab1057cd0ccadd6d4380f70d2d6ffe052f8ef1f358ab412",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "hi:spell": {
+  "hi:askName:1": {
     "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askName",
+    "variant": 1,
+    "text": "यात्रा करने वाले का नाम बताइए।",
+    "hash": "b00906d2bae57fd65f2ff7e74cca74951e13a9b9a1b35d684e51ed524df4e2a7",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askName:2": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askName",
+    "variant": 2,
+    "text": "कौन सा नाम दर्ज करूँ?",
+    "hash": "828628990671c2b8283a89a50c55cad4497012f0eb183ff240563768bb2c0bcb",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askName:3": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askName",
+    "variant": 3,
+    "text": "यात्री का पूरा नाम बता देंगे?",
+    "hash": "957d6cc9342863d39ca04c610f6e1295a5ad27c7217decea170f73c608ca3c38",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askName:4": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askName",
+    "variant": 4,
+    "text": "कौन यात्रा करेगा? पूरा नाम बताइए।",
+    "hash": "2181c61b9cc634ce10c842a66e2c928572ec9742c6dfd4eb89938e648062bcc8",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:spell:0": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
     "key": "spell",
+    "variant": 0,
     "text": "मैंने R, A, K, T, I, M सुना। सही है ना?",
-    "hash": "a98a8b8573955f8f6d691f25cd3bd7065ebd87ba6901be23d71a4076fbbd7f70"
+    "hash": "f6c93710f5457666bdc64b8e6fffff964e5ba0527871cf5c1cb0b0ca29b98c62",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "hi:spellAgain": {
+  "hi:spellAgain:0": {
     "lang": "hi",
+    "languageCode": "hi-IN",
     "key": "spellAgain",
+    "variant": 0,
     "text": "माफ़ कीजिए। कृपया अपना नाम एक-एक अक्षर करके बोलें।",
-    "hash": "1a1fc07a400292ba14519b7fe3b9b865259b301f1349e91172512856592a49dc"
+    "hash": "ba81dbc504bb510badd28dbbd11bd0822a3483a5b408b5d7b92c2ab50b967244",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "hi:askAge": {
+  "hi:askAge:0": {
     "lang": "hi",
+    "languageCode": "hi-IN",
     "key": "askAge",
-    "text": "समझ गया। यात्री की उम्र क्या है?",
-    "hash": "9f8ceae8e1690be37c7a5443ce46e42fd26b6da85615caf9907030e1473b1543"
+    "variant": 0,
+    "text": "यात्री की उम्र कितनी है?",
+    "hash": "6a42756b182f3b4704d123f678fbcbf6e198baefc023aa0549151cad13a72933",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "hi:confirmAge": {
+  "hi:askAge:1": {
     "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askAge",
+    "variant": 1,
+    "text": "यात्रा करने वाले की आयु बताइए।",
+    "hash": "6f0044e33a925b8b5b4c2f43608318bf1f477c32fdd680d7380d21639fe2b20a",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askAge:2": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askAge",
+    "variant": 2,
+    "text": "कौन सी उम्र दर्ज करूँ?",
+    "hash": "c0bff4a7b00ceeb98ff560e21ca87db23a92cb6de7a20177534d498855909cb7",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askAge:3": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askAge",
+    "variant": 3,
+    "text": "यात्री कितने साल के हैं?",
+    "hash": "40b7ca75bd796c18a961b1e6300fe9ba2159d86b74989db61542eddd997b013b",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askAge:4": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askAge",
+    "variant": 4,
+    "text": "यात्री की उम्र क्या लिखूँ?",
+    "hash": "faa2c963556b624850e84bc8286686f70fc9630d13d4cade8ada502992e78588",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:confirmAge:0": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
     "key": "confirmAge",
+    "variant": 0,
     "text": "उम्र {age} साल। सही है?",
-    "hash": "e85fb12f42b77f6addc25a488ce285d9a87a7a30fbf0841f4a69fb7d37afefe1"
+    "hash": "31eece4f3bc4ed1b19d1dfc74181ecbe646ea36d7360b00288353744c9bedefb",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "hi:askGender": {
+  "hi:askGender:0": {
     "lang": "hi",
+    "languageCode": "hi-IN",
     "key": "askGender",
-    "text": "और यात्री का लिंग क्या है?",
-    "hash": "7233ab810ecbe4dbc2fd5d0ecbd2ced440c1e11912c149226b8b14f5fc75d01a"
+    "variant": 0,
+    "text": "यात्री का लिंग क्या है?",
+    "hash": "6eb84a7c4fbe02e13eafb82f255089eac33e100c0948142a83b2372e689557b9",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "hi:confirmGender": {
+  "hi:askGender:1": {
     "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askGender",
+    "variant": 1,
+    "text": "यात्रा करने वाले का लिंग बताइए।",
+    "hash": "ae875cdc04f97d388bab67c1778c9a7f09695aab8f4df0f4e8e6e5e6c2190ce2",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askGender:2": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askGender",
+    "variant": 2,
+    "text": "यात्री के लिए कौन सा लिंग दर्ज करूँ?",
+    "hash": "003260c2098c0f5612b1c00cc8857de6e390f2c50fcb6988c525f83f90a09e3b",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askGender:3": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askGender",
+    "variant": 3,
+    "text": "यात्री का लिंग कैसे दर्ज करूँ?",
+    "hash": "7b21ac4592f06279385a3a9105dbef4bb3825ddb83f27684d9b6a8adf95b9927",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askGender:4": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askGender",
+    "variant": 4,
+    "text": "कौन सा लिंग चुनूँ?",
+    "hash": "d4a8c756cc9579d5b4211a7868429db5a3491b7bb3beb7782eea61ecadf7ae94",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:confirmGender:0": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
     "key": "confirmGender",
+    "variant": 0,
     "text": "{gender}। सही है ना?",
-    "hash": "072ab5f53095b144844aee35e67c64a2c8c40149cb725fe66d16ef364c689bc2"
+    "hash": "0a7e031b9bcba63347eb5ba971b21a521b3aeb894655e82dd61fd0faa7e43e65",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "hi:summary": {
+  "hi:summary:0": {
     "lang": "hi",
+    "languageCode": "hi-IN",
     "key": "summary",
-    "text": "ठीक है, Kolkata से New Delhi, Rajdhani Express 3 ए सी। {name}, उम्र {age}। किराया 1850 रुपये। बुक करने के लिए पुष्टि कहें।",
-    "hash": "c00a0c43dd3ed108580a61cf2cc9918bdb66807334163bfcf2cf4e93780e5cf9"
+    "variant": 0,
+    "text": "ठीक है, कोलकाता से नई दिल्ली, Rajdhani Express 3 ए सी। {name}, उम्र {age}। किराया 1850 रुपये। बुक करने के लिए पुष्टि कहें।",
+    "hash": "057998ea2acd614226aa0e52bcff9a8266896a65447670a6f71bbf9582341874",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "hi:confirmRisk": {
+  "hi:confirmRisk:0": {
     "lang": "hi",
+    "languageCode": "hi-IN",
     "key": "confirmRisk",
+    "variant": 0,
     "text": "बुक करने के लिए पुष्टि कहें, या बदलने के लिए बदलें कहें।",
-    "hash": "fb4ebac79bfd7dcdbb3bbd51219358787298266778128e49be6f57c9455e4016"
+    "hash": "24038708f733d80c3fe6295547b0749d7fdaad9bfc78b72af7039031dbad7b56",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "hi:booked": {
+  "hi:booked:0": {
     "lang": "hi",
+    "languageCode": "hi-IN",
     "key": "booked",
+    "variant": 0,
     "text": "बधाई हो! आपकी यात्रा बुक हो गई। पीएनआर है {pnr}।",
-    "hash": "22ed5bd000b4586005c92e7fe38b55678faaa9ff9e9693731b539b7647b4c4bd"
+    "hash": "50e0667b03bab56c9c5a52f962d383e8bcb62e14665428055ab56dfd6937f3c3",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "hi:delay": {
+  "hi:delay:0": {
     "lang": "hi",
+    "languageCode": "hi-IN",
     "key": "delay",
+    "variant": 0,
     "text": "एक मिनट... Rajdhani Express 25 मिनट देर से चल रही है। नया समय 16:55, प्लेटफ़ॉर्म 9।",
-    "hash": "11e72cd5617907ad747f166587c2b663fe63b5c181b3faa663c79ca9b67f2112"
+    "hash": "bc1261ebf338d24049a4c11642b542427d61caf3c623eb530e16331d3a5462b0",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "hi:flight": {
+  "hi:flight:0": {
     "lang": "hi",
+    "languageCode": "hi-IN",
     "key": "flight",
+    "variant": 0,
     "text": "सबसे सस्ती उड़ान IndiGo की 16:55 बजे 1850 रुपये में है। क्या बुक करें?",
-    "hash": "0e0fd3dabcc7f5b0f303d9718afda7739346e1f57166893510a76601296d5a6a"
+    "hash": "ce0017d9e3c736dede67c3cd6d308e766603488c96f1ff7b8093744533f14557",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "hi:cancelAsk": {
+  "hi:cancelAsk:0": {
     "lang": "hi",
+    "languageCode": "hi-IN",
     "key": "cancelAsk",
+    "variant": 0,
     "text": "क्या यह यात्रा रद्द करें? हाँ या नहीं कहें।",
-    "hash": "9b55cb842d60d2c14cb25c5c399966e94177952016a8fdd0a462e5fe9ca3a2ad"
+    "hash": "579fa78822d7bf39d47cc2fd5da9cd21ef55c0df7d19c022279052370d4287dc",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "hi:cancelled": {
+  "hi:cancelled:0": {
     "lang": "hi",
+    "languageCode": "hi-IN",
     "key": "cancelled",
+    "variant": 0,
     "text": "ठीक है, यह कदम रद्द कर दिया।",
-    "hash": "7db440d832ffca220bd4f791a56590c1a1a5f9689072387a074fb0bf04fa904b"
+    "hash": "12a4151e778e867316fa43175c9754351def493efa6831152e2b7da364e25662",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "hi:repeat": {
+  "hi:repeat:0": {
     "lang": "hi",
+    "languageCode": "hi-IN",
     "key": "repeat",
+    "variant": 0,
     "text": "मैंने कहा: {last}",
-    "hash": "bcc71a55388791b1ceb0b2eb8476b66e7632a095621d073fdedffd16c4d0a4be"
+    "hash": "66fa388711d712078ef825e23da28ad5015baf0b8deeaac0134280f9c54504e3",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "hi:help": {
+  "hi:help:0": {
     "lang": "hi",
+    "languageCode": "hi-IN",
     "key": "help",
+    "variant": 0,
     "text": "मैं ट्रेन, फ्लाइट बुक कर सकता हूँ और देरी बता सकता हूँ। क्या करना चाहेंगे?",
-    "hash": "2db2d9177ffd19ab0a62e45415c776d4071a7d3a7c64df94d0fe94836235e486"
+    "hash": "285d1158cfa1896f40ef91022f28494a41865c1116bb77e3092b58760c069d6f",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "hi:didNotHear": {
+  "hi:didNotHear:0": {
     "lang": "hi",
+    "languageCode": "hi-IN",
     "key": "didNotHear",
+    "variant": 0,
     "text": "माफ़ कीजिए, आवाज़ साफ़ नहीं आई। क्या फिर से कहेंगे?",
-    "hash": "1ba36d485822e6635a08a9252891bdbf9f200674bc375d243a58afba2eda9efa"
+    "hash": "6654f4d8dd0021e90e8cb04bf710293516f4e83ad547b364c74ab938696c6de3",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "hi:noMatch": {
+  "hi:didNotHear:1": {
     "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "didNotHear",
+    "variant": 1,
+    "text": "सुन नहीं पाया। कृपया एक बार फिर बोलिए।",
+    "hash": "03a243911f9f23951663f9edb85a3a4dbc8bf51cbed8095f93170eaefaf27893",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:didNotHear:2": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "didNotHear",
+    "variant": 2,
+    "text": "माफ़ी चाहता हूँ, समझ नहीं आया। दोबारा बताएँगे?",
+    "hash": "8864ebb3431bfc194414f545d9f27d72f9edb663523b6b59fc98c523404ed5fa",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:noMatch:0": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
     "key": "noMatch",
+    "variant": 0,
     "text": "मुझे यह समझ नहीं आया। दूसरे तरीके से कहेंगे?",
-    "hash": "7af93d82ce55be6ebefeb4466072acccc9d2751290e24171ec1021dd00d8f3ee"
+    "hash": "7db409226e144d39edf31d74017c8fb42b3f9b77ac7c47f003151a3c76b2aba6",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "hi:languageAsk": {
+  "hi:noMatch:1": {
     "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "noMatch",
+    "variant": 1,
+    "text": "माफ़ कीजिए, फिर से बताइए कहाँ से कहाँ जाना है?",
+    "hash": "fe4c3120493ab15c2fb102bf9e911b4550389976e7312055315c098224650108",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:noMatch:2": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "noMatch",
+    "variant": 2,
+    "text": "कृपया अपना जवाब थोड़े अलग शब्दों में बोलें।",
+    "hash": "9fc844bee4bad08d017d946fac508f1ba09387f814b7e93f2edac079258feeec",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:languageAsk:0": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
     "key": "languageAsk",
+    "variant": 0,
     "text": "क्या मैं हिंदी में जारी रखूँ?",
-    "hash": "214903a349272ef853f61e9e75516e6c5e0a52c33c7e8bb3a78aa8ce72272031"
+    "hash": "c6d2fe7b54207f6f60f798798a8ac3f636425ad37ee6364115fb700eb285a059",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "hi:sttFallback": {
+  "hi:sttFallback:0": {
     "lang": "hi",
+    "languageCode": "hi-IN",
     "key": "sttFallback",
+    "variant": 0,
     "text": "आवाज़ पहचान उपलब्ध नहीं है। नीचे लिख सकते हैं।",
-    "hash": "8ec1cba4f2fadc2930248894af4dbfaf9cb8e8423e169c5862cfcc68510f15c9"
+    "hash": "3d6c2cd52d8d69dacdb2f7aaf8934fd6eac8af123e877af9b544081f7b327840",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "hi:wrongDate": {
+  "hi:wrongDate:0": {
     "lang": "hi",
+    "languageCode": "hi-IN",
     "key": "wrongDate",
+    "variant": 0,
     "text": "माफ़ कीजिए। कौन सी तारीख़?",
-    "hash": "323bab83908725d3b6f770bee5b8d40afac1e7a5cee09aec441f602ec92db4df"
+    "hash": "f4cc4618f91c57e4880b7ab7574278b749204a2b2fe60115af7cce411d49df8f",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "hi:acknowledgement": {
+  "hi:acknowledgement:0": {
     "lang": "hi",
+    "languageCode": "hi-IN",
     "key": "acknowledgement",
+    "variant": 0,
     "text": "ठीक है।",
-    "hash": "503762fd3de48accac858731c3ec17d851de6127c72893252ea67eec72e52d08"
+    "hash": "f02185528720e4292d05c04dcddfa652b1a832c8befda12c94955352dedefccf",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "bn:greeting": {
+  "hi:acknowledgement:1": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "acknowledgement",
+    "variant": 1,
+    "text": "हाँ जी।",
+    "hash": "bde4594dae43f7351ac9ad4136594be90dd5fff5550c3912ca03d4359102256c",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:acknowledgement:2": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "acknowledgement",
+    "variant": 2,
+    "text": "बिल्कुल।",
+    "hash": "5a6bc1c4914c0d187bd825f7d05e0d876aea16f87bcc1197a243e597ea54ac29",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:acknowledgement:3": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "acknowledgement",
+    "variant": 3,
+    "text": "एक पल।",
+    "hash": "4d7b58298c57faa39018e67da4e29582f11b6b199bed1e57b71d4d967f239db7",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askPassengerCategories:0": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askPassengerCategories",
+    "variant": 0,
+    "text": "कितने वयस्क, बच्चे और शिशु हैं?",
+    "hash": "c99c3867eb1c78ae2235353a5ec8219c9934d4f5c40ca8a0850f4ddc4410bbf6",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askPassengerCategories:1": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askPassengerCategories",
+    "variant": 1,
+    "text": "वयस्कों, बच्चों और शिशुओं की संख्या बताइए।",
+    "hash": "a5e6e0c48c538a79bb7f56d6933b0634d375ebb0628a38fe89a2a0074eb886c2",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askPassengerCategories:2": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askPassengerCategories",
+    "variant": 2,
+    "text": "कितने बड़े और कितने बच्चे यात्रा करेंगे?",
+    "hash": "3c49542fa953a7b05f48919ce56c0fe1002e3c799e5e8c8b940b5d161da76955",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askPassengerCategories:3": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askPassengerCategories",
+    "variant": 3,
+    "text": "हर उम्र के यात्रियों की संख्या क्या है?",
+    "hash": "aef739aca2b7b8eb322e3ad804c33e7666a6a4d0384bf4eb3e1b9637debac9bf",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askPassengerCategories:4": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askPassengerCategories",
+    "variant": 4,
+    "text": "कितने वयस्क और बच्चे साथ जा रहे हैं?",
+    "hash": "56d5a131c3cc8f2ab91652b771c19ccadd71f72c3b8b3b59641aa061540599ae",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askTripType:0": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askTripType",
+    "variant": 0,
+    "text": "एक तरफ़ की यात्रा है या आना-जाना?",
+    "hash": "5c3f98748bb3bbd8b42f180fd3a68e0977d1bc184d98edccd3946339d852f3f2",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askTripType:1": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askTripType",
+    "variant": 1,
+    "text": "क्या वापसी की यात्रा भी चाहिए?",
+    "hash": "b7e3f640abfba2d9b1430176d3574cf193d1bed9274878c524b7952edf797167",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askTripType:2": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askTripType",
+    "variant": 2,
+    "text": "सिर्फ़ जाना है या लौटना भी है?",
+    "hash": "4a48c10bd986d229e51adc8bd72ba60359cf7fe879145cf3246324f7a8def88e",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askTripType:3": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askTripType",
+    "variant": 3,
+    "text": "क्या वापसी का टिकट भी देखूँ?",
+    "hash": "7c756c52a7c1468e3e4d78827bdf93772cd671e5ec5c357cc5ee4173dce55598",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askTripType:4": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askTripType",
+    "variant": 4,
+    "text": "आप एक तरफ़ जाएंगे या वापस भी आएंगे?",
+    "hash": "caeb0a4e7b9f9507f239a54853a3c6d8060b3d06172284c001a2c7efe16b9d9e",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askReturnDate:0": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askReturnDate",
+    "variant": 0,
+    "text": "आप कब लौटना चाहेंगे?",
+    "hash": "90d516664e49897b014dfba9d7bc09ecf58fe1de8225015c51ae852e695a5bfa",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askReturnDate:1": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askReturnDate",
+    "variant": 1,
+    "text": "वापसी की तारीख़ क्या होगी?",
+    "hash": "12f767702a80e9006635d791f79ee93664d4d98a524d273249f0e6cbfd8537a1",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askReturnDate:2": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askReturnDate",
+    "variant": 2,
+    "text": "किस दिन की वापसी देखूँ?",
+    "hash": "a8d9190b4965d158e23c49a80b78012ebd2ea341c6e97ccbdec04cbc179a5cd9",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askReturnDate:3": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askReturnDate",
+    "variant": 3,
+    "text": "आपकी लौटने की यात्रा कब है?",
+    "hash": "997bdef57a85a63a68453a29ab6e1ddf79b8d544f46bb532363df4e1fceeb1e5",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:askReturnDate:4": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "askReturnDate",
+    "variant": 4,
+    "text": "वापसी के लिए कौन सी तारीख़ ठीक है?",
+    "hash": "32769c8b32997221e7464b6898316aa554bdc876f3ca347d9b5781160803d2c8",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:chooseFlight:0": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "chooseFlight",
+    "variant": 0,
+    "text": "आप कौन सी फ्लाइट चुनेंगे?",
+    "hash": "3c7962d2dc51c4c58e9d126cb1718051e58ef16e46cb5fa7dda689af12867718",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:chooseFlight:1": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "chooseFlight",
+    "variant": 1,
+    "text": "कौन सा विकल्प चुनूँ?",
+    "hash": "3e77c848019e16ec93822650e616e73a263057fd8dc83f4d2f85d922907e12e3",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:chooseFlight:2": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "chooseFlight",
+    "variant": 2,
+    "text": "पहली, दूसरी या तीसरी फ्लाइट पसंद है?",
+    "hash": "ccdbdb58a1e73c4e7d316dcf58466b197ea9be23fe183de59e92b07ba1b3509e",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:chooseFlight:3": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "chooseFlight",
+    "variant": 3,
+    "text": "एयरलाइन या विकल्प संख्या बताइए।",
+    "hash": "85194e7f40a9fe428c6ac932082d1ab835a1e5825706cf6b1cb1eecc4184fe28",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "hi:chooseFlight:4": {
+    "lang": "hi",
+    "languageCode": "hi-IN",
+    "key": "chooseFlight",
+    "variant": 4,
+    "text": "कौन सी फ्लाइट आपके लिए ठीक है?",
+    "hash": "b9469c7ae90196ec41b19c44fe0bf3f174563461e5c4e9b2bd11fe087e53c231",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:recoveryPromptAlt:0": {
     "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "recoveryPromptAlt",
+    "variant": 0,
+    "text": "আমি শুনছি। কাছের তারিখ, অন্য ক্লাস বা যাতায়াত বেছে নিন।",
+    "hash": "5d03a35b54ac81cee8d436e9857b9fdcec77265953356d5135354eea4820feda",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:replyAgain:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "replyAgain",
+    "variant": 0,
+    "text": "আমি সাহায্য করতে আছি। আবার বলুন বা একটি বিকল্প চাপুন।",
+    "hash": "4a43ff69b556f0216eb7c6f2d01795466c1345528f4e2df3953c684a1e9cbf12",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:emptyNoRoute:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "emptyNoRoute",
+    "variant": 0,
+    "text": "এই ডেমোতে কলকাতা থেকে নয়াদিল্লি সরাসরি {mode} নেই। অন্য পথ বা যাতায়াত বেছে নিন।",
+    "hash": "7d4177acbe25c2852810854df42e1d865493ba4f6f803f75d1942f02f7e096f4",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:emptyClass:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "emptyClass",
+    "variant": 0,
+    "text": "কলকাতা থেকে নয়াদিল্লি {mode}-এ এই ক্লাস নেই। অন্য ক্লাস বা যাতায়াত বেছে নিন।",
+    "hash": "800a60ed4cff2d170f6a93689eb093969253c82d4e0388c1e3cc3fcdef9d9454",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:emptySoldOut:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "emptySoldOut",
+    "variant": 0,
+    "text": "15 December তারিখে কলকাতা থেকে নয়াদিল্লি থ্রি এ সি আসন নেই। অন্য তারিখ বা ক্লাস দেখুন।",
+    "hash": "aa9624447ec777ab6ae26dc1bc716c04c70c26bc0d7ba0e9a788178d9afb61ed",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:emptyWindow:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "emptyWindow",
+    "variant": 0,
+    "text": "15 December তারিখের ট্রেন বুকিং এখনও খোলেনি। পরের তারিখ নিন বা অ্যালার্ট দিন।",
+    "hash": "65e9fc446377f12e82eb31e85259dbca2ca5491c1de394cdb8e7545c19c1fa07",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:recoveryPrompt:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "recoveryPrompt",
+    "variant": 0,
+    "text": "কাছের তারিখ, অন্য ক্লাস, বা ট্রেন-বিমানের মধ্যে বেছে নিন।",
+    "hash": "760e43e52dc5ff9e41b25bef1aa375a39531f5c74cd6c8431d430c6caee454f7",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:greeting:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
     "key": "greeting",
+    "variant": 0,
     "text": "নমস্কার! আমি ভয়েসযাত্রা। ট্রেন ও ফ্লাইট বুক করতে পারি। কোথায় যেতে চান?",
-    "hash": "f172013652c207262507de734ea0a32ea686f2973da8633ee21d85adba69575c"
+    "hash": "a50247d7d3b3a7c899a0fb23f2092b923f36afcac70f052b602e040e11b4c792",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "bn:route": {
+  "bn:askBookingType:0": {
     "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askBookingType",
+    "variant": 0,
+    "text": "ট্রেনে যাবেন, নাকি বিমানে?",
+    "hash": "0be17b4e49b06d1b7668c6c40838ca7f677aa9514699c525ceae30d11d9e1143",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askBookingType:1": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askBookingType",
+    "variant": 1,
+    "text": "ট্রেন বুক করবেন, নাকি ফ্লাইট?",
+    "hash": "a2c050b97576fddbdca3b2be86f41d9b33afbce62654cdbc1a6174c4241e9cb1",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askBookingType:2": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askBookingType",
+    "variant": 2,
+    "text": "কোনটি চাই, ট্রেন না বিমান?",
+    "hash": "adc1ab43e3284c88714436b1da9df403812959625cf604fe0a17b44d36d0d5f8",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askBookingType:3": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askBookingType",
+    "variant": 3,
+    "text": "রেলে যাবেন, নাকি উড়োজাহাজে?",
+    "hash": "05cdd725759490b50b81c04a8b6d62e9f29cf6c9b145b6cfe6f988b4071567e3",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askBookingType:4": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askBookingType",
+    "variant": 4,
+    "text": "ট্রেনের টিকিট দেখব, না ফ্লাইট?",
+    "hash": "2d77d4c642676172c65f2896170ffa14ac2f021d64782d408af869538a3f33ba",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askPassengerCount:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askPassengerCount",
+    "variant": 0,
+    "text": "কতজন ভ্রমণ করবেন?",
+    "hash": "469e341a740cf2acd0c3015b22f84c74c62aea217d99004efa6b30c3211d8c7e",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askPassengerCount:1": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askPassengerCount",
+    "variant": 1,
+    "text": "কতজন যাত্রীর টিকিট দেখব?",
+    "hash": "fd759eb86b0771bc55b8073763dcc9fecc6ccee37e09395c3811d01ec53bc5a4",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askPassengerCount:2": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askPassengerCount",
+    "variant": 2,
+    "text": "আপনার সঙ্গে কতজন আছেন?",
+    "hash": "91385bb9514b504e1d9878bc8b779caa1b3df8cc522f9336700ed14d88951b8e",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askPassengerCount:3": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askPassengerCount",
+    "variant": 3,
+    "text": "কতটি আসন লাগবে?",
+    "hash": "c6d35b463bb7cf0267db5e9a477527e62dd0355d788cf977cb5b95380f0be77a",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askPassengerCount:4": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askPassengerCount",
+    "variant": 4,
+    "text": "কতজনের বুকিং করব?",
+    "hash": "7c34afae21f3c951d3a0c34b60a4dab2d657d397fc06e901e6c4369e0cff5d10",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askClassTrain:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askClassTrain",
+    "variant": 0,
+    "text": "স্লিপার নাকি এসি চান?",
+    "hash": "e9c43148b08eef7344a893ffbb9bf58e794445b67ad469db1a33a69fe0b5d178",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askClassTrain:1": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askClassTrain",
+    "variant": 1,
+    "text": "ট্রেনে কোন ক্লাস দেখব, স্লিপার না এসি?",
+    "hash": "dd4eb9aeedb9e696db15b72f8374c204b9e499d500990cc776fa61459b2e60a0",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askClassTrain:2": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askClassTrain",
+    "variant": 2,
+    "text": "আপনি স্লিপার নেবেন, না এসি?",
+    "hash": "58e91db63207a4b854e278aeb5e660903567719b782c585aba77e445f1a54f7f",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askClassTrain:3": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askClassTrain",
+    "variant": 3,
+    "text": "স্লিপার দেখব, নাকি এসি?",
+    "hash": "ffce340ac4b4b6cfaa52e7489cad624ae6030d53658b8c8693f814fbd292c77c",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askClassTrain:4": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askClassTrain",
+    "variant": 4,
+    "text": "কোন ক্লাসে যেতে চান, স্লিপার না এসি?",
+    "hash": "b590bf0e78672fab04183b0b410358eb6c256e034371ca60b9986bfc8ee19b5a",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askClassFlight:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askClassFlight",
+    "variant": 0,
+    "text": "ইকোনমি নাকি বিজনেস চান?",
+    "hash": "a05450b70a1c7b9c0b782a8d8b75be9d6da0e4f33ebb843b716a4f48f33b3d1f",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askClassFlight:1": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askClassFlight",
+    "variant": 1,
+    "text": "কোন কেবিন পছন্দ, ইকোনমি না বিজনেস?",
+    "hash": "e2f89017066151218199bdf6c004189a82defdb044185ce41e00decf788d0fb1",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askClassFlight:2": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askClassFlight",
+    "variant": 2,
+    "text": "ইকোনমি দেখব, নাকি বিজনেস?",
+    "hash": "8ae675aeddc4ae5935a3d1bca08233802a643b82eaf921337d7a03214f1f152e",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askClassFlight:3": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askClassFlight",
+    "variant": 3,
+    "text": "ফ্লাইটে ইকোনমি নেবেন, না বিজনেস?",
+    "hash": "2c15c8247af0a3beb6951da0731cd90eb442066caeb092dc0fdbf92eade059d5",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askClassFlight:4": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askClassFlight",
+    "variant": 4,
+    "text": "কোন কেবিন দেখব, ইকোনমি না বিজনেস?",
+    "hash": "d5330b8415997565e8c1e5c24ca5e4137421bafa6bfdc0f3afc1c95f7d4e202c",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:datePast:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "datePast",
+    "variant": 0,
+    "text": "সেই তারিখটি পেরিয়ে গেছে। আপনি সামনের কোন তারিখে ভ্রমণ করতে চান?",
+    "hash": "6d5ea519d7604161cab779ccbc0a6159085dc1b532eaec3029f1954f4a74427f",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:optionsFound:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "optionsFound",
+    "variant": 0,
+    "text": "আমি {count}টি অপশন পেয়েছি। প্রথমটি Rajdhani Express, সময় 16:55, ভাড়া 1850 টাকা। এটি কি বাছব?",
+    "hash": "43c9c03d30219dd583b3d60e6102f6b817e86321700bdbdef790cb9ea8a39b83",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:passengerProgress:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "passengerProgress",
+    "variant": 0,
+    "text": "যাত্রী {current} (মোট {total})-এর বিবরণ নিচ্ছি। তাঁর পুরো নাম কি?",
+    "hash": "5414363b35778dae555dca188a288ed3e1dc546c44634b31db791b21d997e4a7",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:summaryMulti:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "summaryMulti",
+    "variant": 0,
+    "text": "বুকিং বিবরণ: কলকাতা থেকে নয়াদিল্লি, 15 December। {passengers} জন যাত্রী, Rajdhani Express থ্রি এ সি। মোট ভাড়া 1850 টাকা। পেমেন্ট করবেন?",
+    "hash": "55c06df588d986917c7e3249848a20968bf80ef6b40136c06fe1bd80987fe5ab",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:paymentPrompt:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "paymentPrompt",
+    "variant": 0,
+    "text": "মোট ভাড়া 1850 টাকা। আপনি কি এখনই ইউপিআই বা কার্ড দিয়ে পেমেন্ট করতে চান?",
+    "hash": "c04bac5100a1b32a74d23b50b7d610781a279481da071afb55582058baa1d346",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:paymentSuccess:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "paymentSuccess",
+    "variant": 0,
+    "text": "1850 টাকা পেমেন্ট সফল হয়েছে! আপনার টিকিট বুক হয়ে গেছে। পিএনআর হল {pnr}।",
+    "hash": "a87173a7f248e88975af13a17d7add706c89ae3dc2a2327551bae4b629a0490e",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:paymentFailed:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "paymentFailed",
+    "variant": 0,
+    "text": "পেমেন্ট সম্পন্ন করা যায়নি। আপনি কি আবার চেষ্টা করবেন নাকি বাতিল করবেন?",
+    "hash": "78a61fdfd15457e637f9713ad58d4745615352dd4dad073134289a66c8ece2e0",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:correctionConfirm:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "correctionConfirm",
+    "variant": 0,
+    "text": "বুঝতে পেরেছি, আপনার {field} পরিবর্তন করে {value} করা হয়েছে।",
+    "hash": "18ba949981ace2e545d915a8ab048ebb2ec2b54caa2d355f598da12171c45e0b",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:route:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
     "key": "route",
-    "text": "হ্যাঁ, Kolkata থেকে New Delhi, 15 December। ঠিক তো?",
-    "hash": "2b0479d8c1ade4028084ea2244a21bf900f9d03b4b33bd39ba78c7eaf57986da"
+    "variant": 0,
+    "text": "হ্যাঁ, কলকাতা থেকে নয়াদিল্লি, 15 December। ঠিক তো?",
+    "hash": "c7e5559175a7b8d3baffc3efe930823415969126c784512dc03713d576ff28fd",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "bn:askSource": {
+  "bn:askSource:0": {
     "lang": "bn",
+    "languageCode": "bn-IN",
     "key": "askSource",
-    "text": "ঠিক আছে। কোথা থেকে যাত্রা শুরু করবেন?",
-    "hash": "1d932dada6dc0e1bb86e51cf0e0c3d3ff17c13de8d2ca6edc944d93e75238dac"
+    "variant": 0,
+    "text": "আপনার যাত্রা কোথা থেকে শুরু হবে?",
+    "hash": "a620c8bdca904627e05dd0161d63a503684aa69b9d6d8ad63009c947e84f705e",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "bn:askDestination": {
+  "bn:askSource:1": {
     "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askSource",
+    "variant": 1,
+    "text": "কোন শহর বা স্টেশন থেকে রওনা দেবেন?",
+    "hash": "7ce175fe70cd8403d4ae932d3db628b0ac5ad5f32731421ee7253d80567540a0",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askSource:2": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askSource",
+    "variant": 2,
+    "text": "কোথা থেকে যাবেন?",
+    "hash": "f2035f70fcc19656bc0820a27e89a8bc6a31a4a9635d2fc5a92f59e5b3ca178c",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askSource:3": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askSource",
+    "variant": 3,
+    "text": "আপনি কোন শহর থেকে যাত্রা করবেন?",
+    "hash": "b6badb5c30f3a436f701fcf8eeb997f6a632b15f43e754aaf9a8706dbab02d35",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askSource:4": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askSource",
+    "variant": 4,
+    "text": "কোথা থেকে রওনা হতে চান?",
+    "hash": "ee281c5cbafe8be17c1f8f14cccfe29db5e19ab08d707c418b1553654aac794d",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askDestination:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
     "key": "askDestination",
-    "text": "বুঝেছি। কোথায় যেতে চান?",
-    "hash": "00424c3387e7ded8cee1e662dd14fa7ef05dbdb3b7213a1b78247bdfcae99d08"
+    "variant": 0,
+    "text": "কোন শহরে যেতে চান?",
+    "hash": "69faa7520e514660d1bd155445715e6b158b0d4c61480d295d962088d7ffbe01",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "bn:askDate": {
+  "bn:askDestination:1": {
     "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askDestination",
+    "variant": 1,
+    "text": "আপনার গন্তব্য কোথায়?",
+    "hash": "f2bd56dbf87e3689e709d64337d9309518f5ceb9f4bef65f805e135a3e55d7b1",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askDestination:2": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askDestination",
+    "variant": 2,
+    "text": "কোথায় যাবেন?",
+    "hash": "cb23b484aa3701c5f9c007cad021525ac47bf2b1d51918d354016b7937244aa1",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askDestination:3": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askDestination",
+    "variant": 3,
+    "text": "কোন শহরে পৌঁছাতে চান?",
+    "hash": "acbe8e7135f8c3bec8dff3368b618075a731c2a35d8f9980785197e4ad2c4ee2",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askDestination:4": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askDestination",
+    "variant": 4,
+    "text": "কোথায় যাওয়ার টিকিট দেখব?",
+    "hash": "0b3bd60c093317b3d0a9f208639747185d2d1eab5d41686c726637b9ecc5a2ce",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askDate:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
     "key": "askDate",
-    "text": "নিশ্চয়ই। কোন তারিখে যেতে চান?",
-    "hash": "15623cab70d1c2760317b51b53956331924ba95ddd06c4078488014f9bf22f37"
+    "variant": 0,
+    "text": "কবে যেতে চান?",
+    "hash": "3321e19fb8202a76ae6caff0d8800dccf91ef1289f0bb2646d56810c2fca23c1",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "bn:askConfirmRoute": {
+  "bn:askDate:1": {
     "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askDate",
+    "variant": 1,
+    "text": "কোন তারিখের যাত্রা দেখব?",
+    "hash": "a928432b7d7760ad4a778277f8d9c06eb39586996d18a1deb7386766ff1adbae",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askDate:2": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askDate",
+    "variant": 2,
+    "text": "কোন দিন রওনা দেবেন?",
+    "hash": "63320c132d82882b2cb8c9e5e92b8e66cc8ba1975d971510325ed332cdceb53e",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askDate:3": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askDate",
+    "variant": 3,
+    "text": "যাত্রার তারিখটি কী?",
+    "hash": "3bd4b834a0284d114e67ce26817c6aaee8e344d19891a86083805c7a0000ff54",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askDate:4": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askDate",
+    "variant": 4,
+    "text": "কবে রওনা হতে চান?",
+    "hash": "46d707f2dfbfda7446dd46c164a3566bb7282c715d244aab7c42221ab9d185e1",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askConfirmRoute:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
     "key": "askConfirmRoute",
-    "text": "Kolkata থেকে New Delhi, 15 December। এটা কি ঠিক?",
-    "hash": "972d9ccba114873a95d0d7315f0f712c5e5bcbf96c7e8036407a63362365ddd8"
+    "variant": 0,
+    "text": "কলকাতা থেকে নয়াদিল্লি, 15 December। ঠিক আছে?",
+    "hash": "7b0cd1787200078f4c304495a1c1e25076d159f376cc3de755a654c57df92e50",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "bn:availability": {
+  "bn:availability:0": {
     "lang": "bn",
+    "languageCode": "bn-IN",
     "key": "availability",
+    "variant": 0,
     "text": "তিনটি ট্রেন পেয়েছি। পড়ে শোনাব কি?",
-    "hash": "0b7d75f66c0197a3f801964217872b7824534cecd53d60bde14298f9d2be9073"
+    "hash": "3234b7ea7ba6b5c33797c8b7632386f03f6e8f790dd3bcb400b6871fd0bbd9c1",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "bn:notOpen": {
+  "bn:notOpen:0": {
     "lang": "bn",
+    "languageCode": "bn-IN",
     "key": "notOpen",
+    "variant": 0,
     "text": "বুকিং 15 December তারিখে খুলবে। মনে করিয়ে দেব?",
-    "hash": "343fec41e58181c4e4e231b7b1ff1399996adf6b843e13da6f5184de03852213"
+    "hash": "b7ee9f9a5638f2c33ce5611ccab61728ff715d3c97cff2752891416433423a6a",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "bn:alertDone": {
+  "bn:alertDone:0": {
     "lang": "bn",
+    "languageCode": "bn-IN",
     "key": "alertDone",
+    "variant": 0,
     "text": "ঠিক আছে! বুকিং খোলার এক ঘণ্টা আগে মনে করিয়ে দেব।",
-    "hash": "566e6e0b9088050cbadc16c490e5050d51c339feb9afe28a876a55001ee2a150"
+    "hash": "eaa3c531adcbba3e55c6f1851042ba2681b012f507a08183bcd41e0a371d3856",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "bn:chooseTrain": {
+  "bn:chooseTrain:0": {
     "lang": "bn",
+    "languageCode": "bn-IN",
     "key": "chooseTrain",
-    "text": "কোন ট্রেনটি নিতে চান?",
-    "hash": "1fed9c3185716b97e9352b79c0d749fe9fe6256502cdf1181d2736f55fb216cd"
+    "variant": 0,
+    "text": "কোন ট্রেনটি নেবেন?",
+    "hash": "2b09c26df84b4ca98189f947d59f4e03bc48e87cde0cc34723b5b0f7ee6d598a",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "bn:trainConfirm": {
+  "bn:chooseTrain:1": {
     "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "chooseTrain",
+    "variant": 1,
+    "text": "কোন বিকল্পটি বেছে নেব?",
+    "hash": "60d270f108bb30fe9ea5fea03c85d7f6cb6fc2ae155dc4813ce69d00f19d89e3",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:chooseTrain:2": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "chooseTrain",
+    "variant": 2,
+    "text": "প্রথম, দ্বিতীয় না তৃতীয় ট্রেনটি চান?",
+    "hash": "ef004190123f81e2a999d92ea05fa301fb55a386e1f3006de57b787ecb5a2909",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:chooseTrain:3": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "chooseTrain",
+    "variant": 3,
+    "text": "ট্রেনের নাম বা বিকল্প নম্বর বলুন।",
+    "hash": "fb796350a81db76a5acdc19935e8f4b50aafdedf374d20dc4171b960a933ccb8",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:chooseTrain:4": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "chooseTrain",
+    "variant": 4,
+    "text": "কোন ট্রেনটি আপনার সুবিধা?",
+    "hash": "c24e3c1f68bc8c370f8e0ab23167c9db27c5e82c10050417109136fc2c67a3d3",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:trainConfirm:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
     "key": "trainConfirm",
+    "variant": 0,
     "text": "Rajdhani Express, থ্রি এ সি, ছাড়বে 16:55। চলবে?",
-    "hash": "2a7f8f168d104eeffcfe1a1ec7b570c100f53ab351c2ab00e27ee6cfd3b294d1"
+    "hash": "54d243e37fd0e6d01ba313901f065a4765c18d8bc94b4914b1dc920e618d2ab8",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "bn:askName": {
+  "bn:askName:0": {
     "lang": "bn",
+    "languageCode": "bn-IN",
     "key": "askName",
-    "text": "হ্যাঁ। যাত্রীর নাম কী?",
-    "hash": "b01b53ec9bee388e86b2f22f36c2a749b34ec081572380427a6fa598e3db9d08"
+    "variant": 0,
+    "text": "যাত্রীর পুরো নাম কী?",
+    "hash": "35caeb3a00d4961496ae79474cc597d3bdec3da00696398e16acf46d6246fe13",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "bn:spell": {
+  "bn:askName:1": {
     "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askName",
+    "variant": 1,
+    "text": "যিনি ভ্রমণ করবেন তাঁর নাম বলুন।",
+    "hash": "a5acacfd718c049223a81782eaace33988a888e6a5718fd96774468b48d2f593",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askName:2": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askName",
+    "variant": 2,
+    "text": "কোন নামটি লিখব?",
+    "hash": "555ebee7b3bca233e88c738cd4331862882057566a67221b15e39671699508b0",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askName:3": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askName",
+    "variant": 3,
+    "text": "যাত্রীর পুরো নাম বলবেন?",
+    "hash": "4efb5fe49bf770b72c1c925d671eee19eed5e2dfa216d9c613e374c298d75c8b",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askName:4": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askName",
+    "variant": 4,
+    "text": "কে ভ্রমণ করবেন? পুরো নাম বলুন।",
+    "hash": "933170d163e64ec8a8881e45ec92abe4f12cf636fc544438ea506c30700b0efb",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:spell:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
     "key": "spell",
+    "variant": 0,
     "text": "আমি R, A, K, T, I, M শুনেছি। ঠিক তো?",
-    "hash": "fc21d763b071f1ae260ace21e63ca7cc209a986b95d33c1d4dd242d020a23645"
+    "hash": "3d57cfc6c08966b5c513c986eb62850fa76604563143fc83328744fd41711272",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "bn:spellAgain": {
+  "bn:spellAgain:0": {
     "lang": "bn",
+    "languageCode": "bn-IN",
     "key": "spellAgain",
+    "variant": 0,
     "text": "দুঃখিত। দয়া করে নামটি অক্ষরে অক্ষরে বলুন।",
-    "hash": "ccdb22863b051a339110f1bf3a0f62de6db5ec5ebc454907ccfd09fda305afdf"
+    "hash": "72b0107c36e635356ef3b75f82ddb2017ef3940ee2d286103c821d396df01ea9",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "bn:askAge": {
+  "bn:askAge:0": {
     "lang": "bn",
+    "languageCode": "bn-IN",
     "key": "askAge",
-    "text": "ঠিক আছে। যাত্রীর বয়স কত?",
-    "hash": "a6e1d1faae10b1959e2041adca7ecf6de6201ff4e478037ea05a71aa27d82fd1"
+    "variant": 0,
+    "text": "যাত্রীর বয়স কত?",
+    "hash": "cccc5e4c384a3f72399092a73bd719bf9e0ef39d43253e305cc25e8dca3a57e2",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "bn:confirmAge": {
+  "bn:askAge:1": {
     "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askAge",
+    "variant": 1,
+    "text": "ভ্রমণকারীর বয়স বলুন।",
+    "hash": "d574affdf328ddc485ab14bd9b711095fd1aa5e867afda07c5d6ca9170b159bb",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askAge:2": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askAge",
+    "variant": 2,
+    "text": "কোন বয়সটি লিখব?",
+    "hash": "25953bf810ab3976bfea0a21c15208efea3361c4aa8b63ef03a2f474146e9c34",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askAge:3": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askAge",
+    "variant": 3,
+    "text": "যাত্রীর বয়স কত বছর?",
+    "hash": "0cf21aa51b7cc99a7f93cfbb211d8634bb8745cab25ea9aa3849e8b6387db8b3",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askAge:4": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askAge",
+    "variant": 4,
+    "text": "যাত্রীর বয়স কী লিখব?",
+    "hash": "85e62bc2ac0b1dfe4a9ce89d104406cdff63a66fa00f390ba0a3b547dbb74576",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:confirmAge:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
     "key": "confirmAge",
+    "variant": 0,
     "text": "বয়স {age}। ঠিক তো?",
-    "hash": "aee61f7419d98662449e5212c939edfdc25bd82c836277015bfaad7846131058"
+    "hash": "56c919f2e4f83ba713e67df3857ba70c21a3f0fb8b0663fe1db9df156dffd38a",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "bn:askGender": {
+  "bn:askGender:0": {
     "lang": "bn",
+    "languageCode": "bn-IN",
     "key": "askGender",
+    "variant": 0,
     "text": "যাত্রীর লিঙ্গ কী?",
-    "hash": "3b8bcb89845e1f38737521a1951c068b600b117f466fbbc89ff1eee40c9eaf86"
+    "hash": "1f71c3821f25ea89bebd139adc844ac4b4430fd593a92e11e60a42d418c3bf14",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "bn:confirmGender": {
+  "bn:askGender:1": {
     "lang": "bn",
-    "key": "confirmGender",
-    "text": "{gender}। ঠিক?",
-    "hash": "cf8761f36739279c13fac34e412e23517e1d16501b6ea91263f6f42d17b3b224"
-  },
-  "bn:summary": {
-    "lang": "bn",
-    "key": "summary",
-    "text": "ঠিক আছে, Kolkata থেকে New Delhi, Rajdhani Express থ্রি এ সি। {name}, বয়স {age}। ভাড়া 1850 টাকা। বুক করতে নিশ্চিত বলুন।",
-    "hash": "954de3c213019a7d94d83398e97f472afb354f59cdaea1428e2a5a06ff39c3fc"
-  },
-  "bn:confirmRisk": {
-    "lang": "bn",
-    "key": "confirmRisk",
-    "text": "বুক করতে নিশ্চিত বলুন, বা বদলাতে পরিবর্তন বলুন।",
-    "hash": "5a913860741805b547346d49a4d570fa16500b3d6055100f7c4ae02f6aa3b02f"
-  },
-  "bn:booked": {
-    "lang": "bn",
-    "key": "booked",
-    "text": "অভিনন্দন! আপনার যাত্রা বুক হয়েছে। পিএনআর {pnr}।",
-    "hash": "eb39ba9fed112eb4de7501000c25182575ae630097053e74c66834e8d54389bd"
-  },
-  "bn:delay": {
-    "lang": "bn",
-    "key": "delay",
-    "text": "একটু দেখছি... Rajdhani Express 25 মিনিট দেরিতে চলছে। নতুন সময় 16:55, প্ল্যাটফর্ম 9।",
-    "hash": "ceec3497b67e55a0bfdf9887eb396954e4e95a1d39df804a2b9272899ff73f7d"
-  },
-  "bn:flight": {
-    "lang": "bn",
-    "key": "flight",
-    "text": "সবচেয়ে সস্তা ফ্লাইট IndiGo, 16:55টায় 1850 টাকা। বুক করবেন?",
-    "hash": "ed1d4b4323b2a47457b7cd002b57a3d38794ba50560f4639b064b1ee54cc7d45"
-  },
-  "bn:cancelAsk": {
-    "lang": "bn",
-    "key": "cancelAsk",
-    "text": "এই যাত্রা বাতিল করবেন? হ্যাঁ বা না বলুন।",
-    "hash": "92ef9d73b2ad84fea71e8adfdd3aa7c8a291a36b3de5f2269f8e0b55219f6433"
-  },
-  "bn:cancelled": {
-    "lang": "bn",
-    "key": "cancelled",
-    "text": "ঠিক আছে, এই ধাপটি বাতিল করলাম।",
-    "hash": "15a9b3d748682a81a45766af1ffaf9bb9edcd57525baabf4364a478fd8397b4f"
-  },
-  "bn:repeat": {
-    "lang": "bn",
-    "key": "repeat",
-    "text": "আমি বলেছিলাম: {last}",
-    "hash": "e8287c73db20315e38dc7c397c3e3a0391c7646a63166f0f0bac78987d9140a6"
-  },
-  "bn:help": {
-    "lang": "bn",
-    "key": "help",
-    "text": "আমি ট্রেন ও বিমান বুকিং এবং দেরির খবর দিতে পারি। কী করতে চান?",
-    "hash": "0399170e34c47636cb62f8c750ca01b055af2c0a3b47b3d753374d9f6670043c"
-  },
-  "bn:didNotHear": {
-    "lang": "bn",
-    "key": "didNotHear",
-    "text": "দুঃখিত, ঠিকমতো শুনতে পাইনি। আরেকবার বলবেন?",
-    "hash": "0eb78b6149789b444b818d360c72e54a7e8347df020cb79cc77427d6c91df504"
-  },
-  "bn:noMatch": {
-    "lang": "bn",
-    "key": "noMatch",
-    "text": "বুঝতে পারিনি। একটু অন্যভাবে বলবেন?",
-    "hash": "23a1de354794bf0002da4ec3af1587600f2cc36d0d9e7ff1c0eab742292a6ae9"
-  },
-  "bn:languageAsk": {
-    "lang": "bn",
-    "key": "languageAsk",
-    "text": "আমি কি বাংলায় চালিয়ে যাব?",
-    "hash": "d908bdf6a6e4448fb8842af69c1f27f46e0a06dcf12b3c9f96b1aa98fdca95c9"
-  },
-  "bn:sttFallback": {
-    "lang": "bn",
-    "key": "sttFallback",
-    "text": "ভয়েস শনাক্ত করা যাচ্ছে না। নিচে লিখুন।",
-    "hash": "4307d34491bf70f55a0e0d4b97ebf693544018f5fc00f501fd7a7dad149605de"
-  },
-  "bn:wrongDate": {
-    "lang": "bn",
-    "key": "wrongDate",
-    "text": "দুঃখিত। কোন তারিখে যেতে চান?",
-    "hash": "bc220f4c167d15c7f583b78d7d2efd44ee6d3c5bde75aa2933a3283ab24eb79d"
-  },
-  "bn:acknowledgement": {
-    "lang": "bn",
-    "key": "acknowledgement",
-    "text": "ঠিক আছে।",
-    "hash": "a6e6466376985f25d42d7be82249295691438aa6b854645a416ce531201ff463"
-  },
-  "ta:greeting": {
-    "lang": "ta",
-    "key": "greeting",
-    "text": "வணக்கம்! நான் வாய்ஸ்யாத்ரா. ரயில், விமானம் முன்பதிவு செய்ய உதவவா? எங்கே செல்லலாம்?",
-    "hash": "b396e966e627e8c02cb3d083536236581f73d4de892f09f3a3c30857e73b8351"
-  },
-  "ta:route": {
-    "lang": "ta",
-    "key": "route",
-    "text": "சரி, Kolkata முதல் New Delhi, 15 December. சரியா?",
-    "hash": "9f64dbbe6311f9b25a03b35905f26bd606364700624a5fefe9e8ef3a0f0e8d29"
-  },
-  "ta:askSource": {
-    "lang": "ta",
-    "key": "askSource",
-    "text": "சரி. எங்கிருந்து புறப்படுகிறீர்கள்?",
-    "hash": "f78799e0fd0fe0b9893b3636dd6a7fb4ffa230b9a30dda1ef7f7b5bd71454509"
-  },
-  "ta:askDestination": {
-    "lang": "ta",
-    "key": "askDestination",
-    "text": "புரிந்தது. எங்கே செல்ல வேண்டும்?",
-    "hash": "a486706a8b65990c7a971098671de46cd7b5d98bc2f1b9797d54b862a08b55f3"
-  },
-  "ta:askDate": {
-    "lang": "ta",
-    "key": "askDate",
-    "text": "சரி. எந்தத் தேதியில் பயணம்?",
-    "hash": "50f9e715ad810b832ba11b88d9eb8664d7daea691ee05c2e383e99b147329459"
-  },
-  "ta:askConfirmRoute": {
-    "lang": "ta",
-    "key": "askConfirmRoute",
-    "text": "Kolkata முதல் New Delhi, 15 December. இது சரியா?",
-    "hash": "b3b3e47ce67baaec61b1e80310255d73f4e9408777309cb0de85df114718ad5b"
-  },
-  "ta:availability": {
-    "lang": "ta",
-    "key": "availability",
-    "text": "மூன்று ரயில்கள் உள்ளன. படித்துச் சொல்லவா?",
-    "hash": "cb37b3ebd7e217b75f9b7f5d89fef491715e450f241c5dc6c99f65698f2d86a8"
-  },
-  "ta:notOpen": {
-    "lang": "ta",
-    "key": "notOpen",
-    "text": "முன்பதிவு 15 December அன்று தொடங்கும். நினைவூட்டவா?",
-    "hash": "9098c8d78a59cdb6e9050833fe21eb73922c9f3482eb05508db91d89b222a92c"
-  },
-  "ta:alertDone": {
-    "lang": "ta",
-    "key": "alertDone",
-    "text": "சரி! முன்பதிவு தொடங்குவதற்கு ஒரு மணி நேரம் முன் நினைவூட்டுகிறேன்.",
-    "hash": "4655881b6875b472388dc131770d1f5171c844fd09356413cfb1e99dc2bfa916"
-  },
-  "ta:chooseTrain": {
-    "lang": "ta",
-    "key": "chooseTrain",
-    "text": "எந்த ரயிலைத் தேர்வு செய்கிறீர்கள்?",
-    "hash": "9ee0cdc46253004ce069114e608955291262dcca84444e154b34257ffb42ad15"
-  },
-  "ta:trainConfirm": {
-    "lang": "ta",
-    "key": "trainConfirm",
-    "text": "Rajdhani Express, three A C, புறப்படும் நேரம் 16:55. சரியா?",
-    "hash": "d31241fe1d29d340f794c93d6ef5f91f61b8a90f3734b5ae347a1fafb234de96"
-  },
-  "ta:askName": {
-    "lang": "ta",
-    "key": "askName",
-    "text": "சரி. பயணியின் பெயர் என்ன?",
-    "hash": "bffdd7d6a387f06078aa1cf0e8ea9ebc9ac6d69a3893e4554b2c02de15de7356"
-  },
-  "ta:spell": {
-    "lang": "ta",
-    "key": "spell",
-    "text": "R, A, K, T, I, M என்று கேட்டேன். சரியா?",
-    "hash": "b9cc26de98f7e08659b53ca8994f2922c121970a6186526f8421599d75f557f5"
-  },
-  "ta:spellAgain": {
-    "lang": "ta",
-    "key": "spellAgain",
-    "text": "மன்னிக்கவும். பெயரை எழுத்து எழுத்தாகச் சொல்லுங்கள்.",
-    "hash": "d196849ed783eb83699da8c840c62ebf0999d19ce17f11d44bfeff543d8fbba8"
-  },
-  "ta:askAge": {
-    "lang": "ta",
-    "key": "askAge",
-    "text": "சரி. பயணியின் வயது என்ன?",
-    "hash": "ac3579f8547024412045eda8e8d21de281b16b1b3a452e40bdc5f9bb3afcd3dd"
-  },
-  "ta:confirmAge": {
-    "lang": "ta",
-    "key": "confirmAge",
-    "text": "வயது {age}. சரியா?",
-    "hash": "7e62c4338146da351a35a4aab5fe6367a9e0d2ccdfda2a614b1000d11a0f1f4f"
-  },
-  "ta:askGender": {
-    "lang": "ta",
+    "languageCode": "bn-IN",
     "key": "askGender",
-    "text": "பயணியின் பாலினம் என்ன?",
-    "hash": "b0566df247338e654c039698328b19984fae08d1e34bd82a88e1653d183ead4f"
+    "variant": 1,
+    "text": "ভ্রমণকারীর লিঙ্গ বলুন।",
+    "hash": "0412ce4a904ad4fd79efacf958b4102642104d219860292b6916b8a328f4f247",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "ta:confirmGender": {
-    "lang": "ta",
+  "bn:askGender:2": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askGender",
+    "variant": 2,
+    "text": "যাত্রীর জন্য কোন লিঙ্গটি লিখব?",
+    "hash": "a3e21885159a14fbace21bacb8eea43445f92b6613cf328cae7120723db91f07",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askGender:3": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askGender",
+    "variant": 3,
+    "text": "যাত্রীর লিঙ্গ কীভাবে নথিভুক্ত করব?",
+    "hash": "c7cacbc8ca4760b4dd7b947fc4f2dc661ae2d73e261c024497c943175b9e2c6c",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askGender:4": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askGender",
+    "variant": 4,
+    "text": "কোন লিঙ্গটি বেছে নেব?",
+    "hash": "7770089c53c4679537c6564721241d036d126c40560afd72ef40db451b9bc81f",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:confirmGender:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
     "key": "confirmGender",
-    "text": "{gender}. சரியா?",
-    "hash": "185d90bb0ceeab5c8cdb90ed58d596fb2fa1cecb0abbc8b3f7961d50aadb9993"
+    "variant": 0,
+    "text": "{gender}। ঠিক?",
+    "hash": "a7220b55481869f107a8ba8a1dbebd5dbba3b71349d1a89afb515759f38a13eb",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "ta:summary": {
-    "lang": "ta",
+  "bn:summary:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
     "key": "summary",
-    "text": "சரி, Kolkata முதல் New Delhi, Rajdhani Express three A C. {name}, வயது {age}. கட்டணம் 1850 ரூபாய். முன்பதிவு செய்ய உறுதி சொல்லுங்கள்.",
-    "hash": "e049762022b4740f0af5ee892db9910788fa82ca8a5621820c5bfff17d50a426"
+    "variant": 0,
+    "text": "ঠিক আছে, কলকাতা থেকে নয়াদিল্লি, Rajdhani Express থ্রি এ সি। {name}, বয়স {age}। ভাড়া 1850 টাকা। বুক করতে নিশ্চিত বলুন।",
+    "hash": "2cb7def164573eaca1bc43f6e2638c88fbc7df5eb7781a400f541769b0128efb",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "ta:confirmRisk": {
-    "lang": "ta",
+  "bn:confirmRisk:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
     "key": "confirmRisk",
-    "text": "முன்பதிவு செய்ய உறுதி சொல்லுங்கள், மாற்ற மாற்று சொல்லுங்கள்.",
-    "hash": "3e2aa563226aa907f5833bf6ee7141d51705d1ee1a80fb7fb997f2c334b4f71a"
+    "variant": 0,
+    "text": "বুক করতে নিশ্চিত বলুন, বা বদলাতে পরিবর্তন বলুন।",
+    "hash": "1c205eeeaf8e698f02ff983d4c379e390904123e849f60a61057347749f37e8c",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "ta:booked": {
-    "lang": "ta",
+  "bn:booked:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
     "key": "booked",
-    "text": "அருமை! டிக்கெட் முன்பதிவு முடிந்தது. உங்கள் PNR {pnr}.",
-    "hash": "52dbe736c1efe4ab2629a0e0038217c4f6d0f153aa265f8966cb28d630f4fd6a"
+    "variant": 0,
+    "text": "অভিনন্দন! আপনার যাত্রা বুক হয়েছে। পিএনআর {pnr}।",
+    "hash": "5e13262fb9729624509364784277918c8d20e9884faeb8540425392383c26766",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "ta:delay": {
-    "lang": "ta",
+  "bn:delay:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
     "key": "delay",
-    "text": "ஒரு நிமிடம்... Rajdhani Express 25 நிமிடம் தாமதம். புதிய நேரம் 16:55, நடைமேடை 9.",
-    "hash": "34527a03efa4076d9291e3c2dba5e5239ad4faeb45560ad366924e9272304833"
+    "variant": 0,
+    "text": "একটু দেখছি... Rajdhani Express 25 মিনিট দেরিতে চলছে। নতুন সময় 16:55, প্ল্যাটফর্ম 9।",
+    "hash": "e500d01236e02e6896db774e71a352f8b7afa2328848461fc37a6595817a761e",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "ta:flight": {
-    "lang": "ta",
+  "bn:flight:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
     "key": "flight",
-    "text": "குறைந்த கட்டண விமானம் IndiGo, 16:55 மணிக்கு 1850 ரூபாய். புக் செய்யவா?",
-    "hash": "7b3509c9cd57dacd244c580558d1d2327ff02c358caffce55d029c543f1b44f3"
+    "variant": 0,
+    "text": "সবচেয়ে সস্তা ফ্লাইট IndiGo, 16:55টায় 1850 টাকা। বুক করবেন?",
+    "hash": "df2e857f61a2b94d31e01f49f295017645a83a5af6c481c2f030c22f74c3a97d",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "ta:cancelAsk": {
-    "lang": "ta",
+  "bn:cancelAsk:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
     "key": "cancelAsk",
-    "text": "இந்தப் பயணத்தை ரத்து செய்யவா? ஆம் அல்லது இல்லை சொல்லுங்கள்.",
-    "hash": "f6d5fd9be3f6faef3e7a374df183e7593cd1b948a7ae8aa198c6451015c72613"
+    "variant": 0,
+    "text": "এই যাত্রা বাতিল করবেন? হ্যাঁ বা না বলুন।",
+    "hash": "80cf7b6bd9e42047f1559175b477f5234b941689dcf3e1e9ff9d579b1a992fac",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "ta:cancelled": {
-    "lang": "ta",
+  "bn:cancelled:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
     "key": "cancelled",
-    "text": "சரி, இந்தப் படியை ரத்து செய்தேன்.",
-    "hash": "dc002b11a9735802e7ecc99088b5e83750c671a956b12385b69a2e6541156467"
+    "variant": 0,
+    "text": "ঠিক আছে, এই ধাপটি বাতিল করলাম।",
+    "hash": "57e0f82abe61f863d5193286186aef5a4d8f37ceda26c6176e8d411d8a80171e",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "ta:repeat": {
-    "lang": "ta",
+  "bn:repeat:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
     "key": "repeat",
-    "text": "நான் சொன்னது: {last}",
-    "hash": "155b0b9139bfe92a238e28bdbfa0f1267fd27a0bb2ffe75753fc5107fab03fd8"
+    "variant": 0,
+    "text": "আমি বলেছিলাম: {last}",
+    "hash": "afb3de6f0411a68ea6906e97cbcc56acad27f6871a6cc737ccc2f38ba7d53ac9",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "ta:help": {
-    "lang": "ta",
+  "bn:help:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
     "key": "help",
-    "text": "ரயில், விமானம் முன்பதிவு செய்யவும் தாமதம் அறியவும் உதவுவேன். என்ன வேண்டும்?",
-    "hash": "37d464db4faf1774a62f6a8a72330dd158f301224246ba3f7da5a1a41a35ec9a"
+    "variant": 0,
+    "text": "আমি ট্রেন ও বিমান বুকিং এবং দেরির খবর দিতে পারি। কী করতে চান?",
+    "hash": "41346871b66c904a421946f7c203548dda08b8527c6a047f2f65a6077ad39646",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "ta:didNotHear": {
-    "lang": "ta",
+  "bn:didNotHear:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
     "key": "didNotHear",
-    "text": "மன்னிக்கவும், சரியாகக் கேட்கவில்லை. மீண்டும் சொல்வீர்களா?",
-    "hash": "ec3005580d3f8440b64000741bb173660b6ac8d26886fa49b07f60786bf61ba5"
+    "variant": 0,
+    "text": "দুঃখিত, ঠিকমতো শুনতে পাইনি। আরেকবার বলবেন?",
+    "hash": "a7215e10a5e6d232e50e531d6f8273cd7c3971da7c5abef2cfd2a096106f18b9",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "ta:noMatch": {
-    "lang": "ta",
+  "bn:didNotHear:1": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "didNotHear",
+    "variant": 1,
+    "text": "শুনতে ভুল হয়েছে। দয়া করে আবার বলুন।",
+    "hash": "db4ca68c2874a9093904e9dd6f78f08e57291cbf65e4df78ceb0197ddcce76b7",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:didNotHear:2": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "didNotHear",
+    "variant": 2,
+    "text": "ক্ষমা করবেন, বুঝতে পারিনি। আরেকবার বলুন তো?",
+    "hash": "b01e70ed61b126237d3da513fab2be9d3d28a70a0d31f0396b094571370349cf",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:noMatch:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
     "key": "noMatch",
-    "text": "புரியவில்லை. வேறு விதமாகச் சொல்லுங்கள்.",
-    "hash": "393b4b75757bf6377587ddb18a01308a75738a0f8edcac644079edb206fdfa97"
+    "variant": 0,
+    "text": "বুঝতে পারিনি। একটু অন্যভাবে বলবেন?",
+    "hash": "72f538f26f021989be35f187975a86344fe14a5f5992465f73321314f366f9b5",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "ta:languageAsk": {
-    "lang": "ta",
+  "bn:noMatch:1": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "noMatch",
+    "variant": 1,
+    "text": "দুঃখিত, কোথা থেকে কোথায় যাবেন আরেকবার বলুন?",
+    "hash": "71a18f6485b867c19aa96c19f5241e21def03300b20b3fde2688429f0ffa922c",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:noMatch:2": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "noMatch",
+    "variant": 2,
+    "text": "দয়া করে বাক্যটি সহজ করে বলুন।",
+    "hash": "5b65a8d809a12063478c2ed445a2e45a467e726bbefa35148f63af893f794da0",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:languageAsk:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
     "key": "languageAsk",
-    "text": "தமிழில் தொடரலாமா?",
-    "hash": "14ef9afcc6c24475181747732a1ac17d28a302ba3da3e181f3ed6de9cecb45ea"
+    "variant": 0,
+    "text": "আমি কি বাংলায় চালিয়ে যাব?",
+    "hash": "b029c90336a6f99c8f18a34061c06272417b0ec59ad7c5f2403791b5bfc26c6a",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "ta:sttFallback": {
-    "lang": "ta",
+  "bn:sttFallback:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
     "key": "sttFallback",
-    "text": "குரல் அறிதல் கிடைக்கவில்லை. கீழே தட்டச்சு செய்யுங்கள்.",
-    "hash": "1591825560250fa4fea7a49a0f3602395d19c41f454650961565f9f823c96d87"
+    "variant": 0,
+    "text": "ভয়েস শনাক্ত করা যাচ্ছে না। নিচে লিখুন।",
+    "hash": "cb94af48aba23347c19c08104342d20f9dfd55dfbbd3f723d2b934d71de07f1f",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "ta:wrongDate": {
-    "lang": "ta",
+  "bn:wrongDate:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
     "key": "wrongDate",
-    "text": "மன்னிக்கவும். எந்தத் தேதி?",
-    "hash": "73b9cfff544adca4dedcde19209faa49ede81d575410fe053a24d30ab3e41b23"
+    "variant": 0,
+    "text": "দুঃখিত। কোন তারিখে যেতে চান?",
+    "hash": "5730a5c4bebdc39d0f7ca403fb55cc4e9791f052d357940ddac231fefecf6e58",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   },
-  "ta:acknowledgement": {
-    "lang": "ta",
+  "bn:acknowledgement:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
     "key": "acknowledgement",
+    "variant": 0,
+    "text": "ঠিক আছে।",
+    "hash": "d6fc456fde144e6b2a3ddd150e046804db91f222f252016a5e3e79ce840e4893",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:acknowledgement:1": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "acknowledgement",
+    "variant": 1,
+    "text": "নিশ্চয়ই।",
+    "hash": "4c28e2ddb9164bc9f8fd3480fbbd02e7fa32da372231d6cd17b43ef7f96676ef",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:acknowledgement:2": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "acknowledgement",
+    "variant": 2,
+    "text": "একটু অপেক্ষা।",
+    "hash": "36cda19e5ce60d6983145087c8724ab1a22905991a5138e2aac30345c640d614",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askPassengerCategories:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askPassengerCategories",
+    "variant": 0,
+    "text": "কতজন প্রাপ্তবয়স্ক, শিশু ও নবজাতক?",
+    "hash": "a0185541eb4ed78f855b20f2a02c2a8fb315e213574f2dceb8a13f94a9906bdc",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askPassengerCategories:1": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askPassengerCategories",
+    "variant": 1,
+    "text": "প্রাপ্তবয়স্ক, শিশু ও নবজাতকের সংখ্যা বলুন।",
+    "hash": "46d08f834541e1837b94463cb309de654fa34ca3ada90c96756b3aee89de125a",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askPassengerCategories:2": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askPassengerCategories",
+    "variant": 2,
+    "text": "কতজন বড় আর কতজন শিশু যাবেন?",
+    "hash": "3091b3b1ddf1330e19834a5de6ce70d8801cebe49bc26b2daf8f38ec62ac94a8",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askPassengerCategories:3": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askPassengerCategories",
+    "variant": 3,
+    "text": "বয়স অনুযায়ী যাত্রীর সংখ্যা কত?",
+    "hash": "8dce27a671fdd93b7af813337eff26d16eafbde17280ae8a0a146e07fb00d889",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askPassengerCategories:4": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askPassengerCategories",
+    "variant": 4,
+    "text": "কতজন প্রাপ্তবয়স্ক ও শিশু যাচ্ছেন?",
+    "hash": "9edb65226c260e60750282570ebf68c5445d139c79fda567925573408a2cf4be",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askTripType:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askTripType",
+    "variant": 0,
+    "text": "একমুখী যাত্রা, নাকি যাওয়া-আসা?",
+    "hash": "8d9794030532f352751889e804bc25037d1690583474609893a5b9626c66e90f",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askTripType:1": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askTripType",
+    "variant": 1,
+    "text": "ফেরার যাত্রাও কি লাগবে?",
+    "hash": "39c8fa315d1e65a9bc6fc645fc0fdf39ecf8cc15008fcbf133a48326e5ed5c48",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askTripType:2": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askTripType",
+    "variant": 2,
+    "text": "শুধু যাবেন, নাকি ফিরেও আসবেন?",
+    "hash": "c343861b07be4d2fed359e74ebada825a6ff091476e45e99c52402e250038925",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askTripType:3": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askTripType",
+    "variant": 3,
+    "text": "ফেরার টিকিটও কি দেখব?",
+    "hash": "bf5318ee0eb17858ab15bacaa34478e6f4458e7ad83b6325adb07104b0143137",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askTripType:4": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askTripType",
+    "variant": 4,
+    "text": "আপনি একদিকে যাবেন, নাকি ফিরবেনও?",
+    "hash": "7f4c7064ae2502a1c4c557ca4556cf1eab1b570b57e25a687a1a00dd049781e0",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askReturnDate:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askReturnDate",
+    "variant": 0,
+    "text": "কবে ফিরতে চান?",
+    "hash": "78f11ce8a059dd65fdb611f331e5b17ad4ed91e7238c7636fbc8eb60dff51d8d",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askReturnDate:1": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askReturnDate",
+    "variant": 1,
+    "text": "ফেরার তারিখ কী?",
+    "hash": "f58b8735afa53945cdadaa730170d7e9ec25a82ea4933d3bd7fd1a16d60a506b",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askReturnDate:2": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askReturnDate",
+    "variant": 2,
+    "text": "কোন দিনের ফেরার যাত্রা দেখব?",
+    "hash": "ca15f568534487179aad28e1130ed7a5bfc0316611ae2c60a5bfc7aab6519732",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askReturnDate:3": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askReturnDate",
+    "variant": 3,
+    "text": "আপনার ফেরার যাত্রা কবে?",
+    "hash": "050247523cdff6a789ca95b36837fa31c693985fb1f35bfcd8f82e23b1801c9e",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:askReturnDate:4": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "askReturnDate",
+    "variant": 4,
+    "text": "ফেরার জন্য কোন তারিখ ঠিক?",
+    "hash": "07861d1b751a2eec9a7f70c13054adb509c4c8ebac77f80d8f75dd74ac7446a2",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:chooseFlight:0": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "chooseFlight",
+    "variant": 0,
+    "text": "কোন ফ্লাইটটি নেবেন?",
+    "hash": "d8dfcf9d0a3b7e335f0d1a6a69f6c0d12950372fa371e3f7f225adc0053b25b2",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:chooseFlight:1": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "chooseFlight",
+    "variant": 1,
+    "text": "কোন বিকল্পটি বেছে নেব?",
+    "hash": "60d270f108bb30fe9ea5fea03c85d7f6cb6fc2ae155dc4813ce69d00f19d89e3",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:chooseFlight:2": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "chooseFlight",
+    "variant": 2,
+    "text": "প্রথম, দ্বিতীয় না তৃতীয় ফ্লাইটটি চান?",
+    "hash": "702beeadfddd6313c6445211836c95307afa246fd12e6deeeb768265ceef70f3",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:chooseFlight:3": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "chooseFlight",
+    "variant": 3,
+    "text": "এয়ারলাইন বা বিকল্প নম্বর বলুন।",
+    "hash": "eaa0ffdd8b20bbc0bfe1e51b09515b041da7b45603c789e72bdf1bd8d62a0e59",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "bn:chooseFlight:4": {
+    "lang": "bn",
+    "languageCode": "bn-IN",
+    "key": "chooseFlight",
+    "variant": 4,
+    "text": "কোন ফ্লাইটটি আপনার সুবিধা?",
+    "hash": "82e54f8539aa3808de5eee3d7b9a91b18a4e866b60e35425b97956d39eed29b9",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:recoveryPromptAlt:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "recoveryPromptAlt",
+    "variant": 0,
+    "text": "நான் கேட்கிறேன். அருகிலுள்ள தேதி, வேறு வகுப்பு அல்லது பயணத்தைத் தேர்ந்தெடுங்கள்.",
+    "hash": "15c14e4bf661815c5a3c9fb47c537925315f725f1fa1877d65dc3bcba749ca58",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:replyAgain:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "replyAgain",
+    "variant": 0,
+    "text": "உதவ நான் இருக்கிறேன். மீண்டும் சொல்லுங்கள் அல்லது ஒரு விருப்பத்தைத் தேர்ந்தெடுங்கள்.",
+    "hash": "8377bf1f539e9e767635a8f07252bf16c19885aa72ece6a34442a8b1d07b265a",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:emptyNoRoute:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "emptyNoRoute",
+    "variant": 0,
+    "text": "இந்த டெமோவில் கொல்கத்தா முதல் புது தில்லி வரை நேரடி {mode} இல்லை. வேறு வழி அல்லது பயணத்தைத் தேர்ந்தெடுங்கள்.",
+    "hash": "2d2a1d444c3af8372b2cb0d96bfbdb5c68633d138c63176faa0620de5e151851",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:emptyClass:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "emptyClass",
+    "variant": 0,
+    "text": "கொல்கத்தா முதல் புது தில்லி {mode}-இல் இந்த வகுப்பு இல்லை. வேறு வகுப்பு அல்லது பயணத்தைத் தேர்ந்தெடுங்கள்.",
+    "hash": "737ad4fdf69de02f2185ec23d962da5c29926e00e5f71b325cf5cacf5fe02f2c",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:emptySoldOut:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "emptySoldOut",
+    "variant": 0,
+    "text": "15 December அன்று கொல்கத்தா முதல் புது தில்லி வரை 3 ஏ சி இருக்கைகள் இல்லை. வேறு தேதி அல்லது வகுப்பைத் தேர்ந்தெடுங்கள்.",
+    "hash": "9948509a2a57f4b875ac9b3d3f971e91c0199b0cd2ef5a477a7b76dbe08bdb21",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:emptyWindow:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "emptyWindow",
+    "variant": 0,
+    "text": "15 Decemberக்கான ரயில் முன்பதிவு இன்னும் திறக்கவில்லை. பின்னர் தேதியைத் தேர்ந்தெடுக்கவும் அல்லது நினைவூட்டலை அமைக்கவும்.",
+    "hash": "bfbf77a05775ee4994ae7bc1b58a796678b46cd26748259bec1a14c1c8e6e5e6",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:recoveryPrompt:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "recoveryPrompt",
+    "variant": 0,
+    "text": "அருகிலுள்ள தேதி, வேறு வகுப்பு, அல்லது ரயில்/விமானத்தைத் தேர்ந்தெடுங்கள்.",
+    "hash": "a2d02fb36eb3403ba0cfc6dee75cc78b155b961c7b358454857225f67370b58f",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:greeting:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "greeting",
+    "variant": 0,
+    "text": "வணக்கம்! நான் வாய்ஸ்யாத்ரா. ரயில், விமானம் முன்பதிவு செய்ய உதவவா? எங்கே செல்லலாம்?",
+    "hash": "c18c34b011f022e67ce32f65b9081154e9fe473e935e7178141ee659bd9db3d5",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askBookingType:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askBookingType",
+    "variant": 0,
+    "text": "ரயிலில் செல்லவா, விமானத்தில் செல்லவா?",
+    "hash": "c0661fab1c2b9bf65a2166c6f0812718da7e041835288a35b8fa0243779b9872",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askBookingType:1": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askBookingType",
+    "variant": 1,
+    "text": "ரயில் பதிவு வேண்டுமா, விமானமா?",
+    "hash": "4ffc95df38021a73a1e6c7a32c264965dc9811acee0d1f00a356700fae8309b5",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askBookingType:2": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askBookingType",
+    "variant": 2,
+    "text": "ரயிலா, விமானமா?",
+    "hash": "fa0c662be5fd92be9f2d8c1b091dc7016a9988b9bf8ab58966cd48704d17e3b6",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askBookingType:3": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askBookingType",
+    "variant": 3,
+    "text": "ரயிலில் பயணம் செய்யவா, பறந்து செல்லவா?",
+    "hash": "cf86792690bb6c9dd6fd28c63aed5641169d5e83b93d92849f3d89e017a87f0f",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askBookingType:4": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askBookingType",
+    "variant": 4,
+    "text": "ரயில் டிக்கெட் பார்க்கவா, விமானமா?",
+    "hash": "1ca0687f3b9b8de3cff21db9565e76944512678e7856aa9ff27e51f6c6c0d2d5",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askPassengerCount:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askPassengerCount",
+    "variant": 0,
+    "text": "எத்தனை பேர் பயணம் செய்கிறீர்கள்?",
+    "hash": "a3ed2dc6926d01480fb08683600a497a29efe02b0f08a080d2248122f1cef640",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askPassengerCount:1": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askPassengerCount",
+    "variant": 1,
+    "text": "எத்தனை பயணிகளுக்குப் பார்க்கலாம்?",
+    "hash": "67d5c4ec20a95a6be223b6fd614cd7221bc769fda0f02cf093f9218899c51909",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askPassengerCount:2": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askPassengerCount",
+    "variant": 2,
+    "text": "உங்களுடன் எத்தனை பேர் வருகிறார்கள்?",
+    "hash": "428673c78af56549a8cb887242b058639ed57eb351e36ec515c9a786bb93e72a",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askPassengerCount:3": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askPassengerCount",
+    "variant": 3,
+    "text": "எத்தனை இருக்கைகள் வேண்டும்?",
+    "hash": "bb626083a52e9cb1e408de9b067145f69805b69044b9c66a8a27f3fa9184d679",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askPassengerCount:4": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askPassengerCount",
+    "variant": 4,
+    "text": "எத்தனை பேருக்கு பதிவு செய்ய வேண்டும்?",
+    "hash": "479542a38251f5b31665cafa8836a658322794b670ca75def6c1fa6d14af86a8",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askClassTrain:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askClassTrain",
+    "variant": 0,
+    "text": "ஸ்லீப்பரா, ஏ.சி.யா?",
+    "hash": "b8ea9ec844cb84da218d996c2436bbfb6cc8eae8ad51787dc052a9909a330f8a",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askClassTrain:1": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askClassTrain",
+    "variant": 1,
+    "text": "ரயிலில் எந்த வகுப்பு பார்க்கலாம், ஸ்லீப்பரா அல்லது ஏ.சி.யா?",
+    "hash": "62a3a70b3000413e781381130a52d0a8d4fe2a7e0b691c70f775567fffcaaf64",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askClassTrain:2": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askClassTrain",
+    "variant": 2,
+    "text": "ஸ்லீப்பர் வேண்டுமா, ஏ.சி. வேண்டுமா?",
+    "hash": "df3a9e05ea51b12664054d2001e90bed999da5e7fe44404372a72d8d86209089",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askClassTrain:3": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askClassTrain",
+    "variant": 3,
+    "text": "ஸ்லீப்பர் இருக்கையா, ஏ.சி.யா?",
+    "hash": "e3cd858f44572fabed96d7d141a9e023fcde7659db9d9a67da569143c1096d5b",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askClassTrain:4": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askClassTrain",
+    "variant": 4,
+    "text": "எந்த வகுப்பு விருப்பம், ஸ்லீப்பரா அல்லது ஏ.சி.யா?",
+    "hash": "e6f1d0ae9dc2859a60f832dcc15988e17a4fee38e92585f11ccdfdcb8f6031ef",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askClassFlight:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askClassFlight",
+    "variant": 0,
+    "text": "எகானமியா, பிசினஸா?",
+    "hash": "2f973faa4dad54d1326b4af717b24a51757dc206f79049706cf21a9cc7d2ee77",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askClassFlight:1": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askClassFlight",
+    "variant": 1,
+    "text": "எந்த கேபின் விருப்பம், எகானமியா அல்லது பிசினஸா?",
+    "hash": "ae42bcfff809caa6fe865a0bccef9e1fa2164d3bc92aa513d8392e6d90905e0b",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askClassFlight:2": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askClassFlight",
+    "variant": 2,
+    "text": "எகானமி பார்க்கவா, பிசினஸா?",
+    "hash": "72b69d5437b3709cc5b9ce46887922e0c836bc28021868d5d924e214cdf9f530",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askClassFlight:3": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askClassFlight",
+    "variant": 3,
+    "text": "விமானத்தில் எகானமி வேண்டுமா, பிசினஸா?",
+    "hash": "0ac59a4ca2e0b7dea40337a2425304d7a1e4d6484d6c940ab8f719c3018af2f9",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askClassFlight:4": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askClassFlight",
+    "variant": 4,
+    "text": "எந்த கேபினைப் பார்க்கலாம், எகானமியா அல்லது பிசினஸா?",
+    "hash": "7e89fa63cb3152f4cb33705a7c6496435624acebccbe5c8487e436d5dba89215",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:datePast:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "datePast",
+    "variant": 0,
+    "text": "அந்த தேதி முடிந்துவிட்டது. இனிவரும் எந்த தேதியில் பயணம் செய்ய விரும்புகிறீர்கள்?",
+    "hash": "a6f98ff41a9c9a662bcd4c75b2d7c95a4b239ea633c1eec879d1a06acec7466d",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:optionsFound:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "optionsFound",
+    "variant": 0,
+    "text": "நான் {count} விருப்பங்களைக் கண்டறிந்தேன். முதலாவது Rajdhani Express 16:55 மணிக்கு, கட்டணம் 1850 ரூபாய். இதை தேர்ந்தெடுக்கவா?",
+    "hash": "e5d7d2b04aeab253588ad7132525adb18e6d3b9a9867a8a29b479f632adac8c7",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:passengerProgress:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "passengerProgress",
+    "variant": 0,
+    "text": "பயணி {current}/{total} விவரங்களை உள்ளிடுவோம். அவர்களின் முழு பெயர் என்ன?",
+    "hash": "434a952108a84adc285cd785cb09f8dd128291468c7cf1e8ac011fbd870b78c4",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:summaryMulti:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "summaryMulti",
+    "variant": 0,
+    "text": "முன்பதிவு சுருக்கம்: கொல்கத்தா முதல் புது தில்லி, 15 December. {passengers} பயணிகள், Rajdhani Express 3 ஏ சி. மொத்த கட்டணம் 1850 ரூபாய். பணம் செலுத்தலாமா?",
+    "hash": "f6ccb24142263b20c03b235245845d2c6ad6ace8a6159b1379de222d8606b95f",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:paymentPrompt:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "paymentPrompt",
+    "variant": 0,
+    "text": "மொத்த கட்டணம் 1850 ரூபாய். இப்போது UPI அல்லது கார்டு மூலம் செலுத்த விரும்புகிறீர்களா?",
+    "hash": "75bd603a56c930efa52690fa816e4f9b55a7dc60a018f1d87de570fca98a8755",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:paymentSuccess:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "paymentSuccess",
+    "variant": 0,
+    "text": "1850 ரூபாய் கட்டணம் வெற்றிகரமாக செலுத்தப்பட்டது! உங்கள் டிக்கெட் புக் செய்யப்பட்டது. PNR எண் {pnr}.",
+    "hash": "a97925d5955451da1823dbe2413a7417eb3d5db40fd2da74593589eeaa453536",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:paymentFailed:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "paymentFailed",
+    "variant": 0,
+    "text": "பணம் செலுத்த முடியவில்லை. மீண்டும் முயற்சிக்கவா அல்லது ரத்து செய்யவா?",
+    "hash": "84fc4cd7d3d061390f929484553998d8ac3fcac1b162c9be54ef302d54a166fd",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:correctionConfirm:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "correctionConfirm",
+    "variant": 0,
+    "text": "புரிந்தது, உங்கள் {field} {value} என மாற்றப்பட்டது.",
+    "hash": "5e2fc7b46b9cbe24ed94dce60b4550f7fa01185a08fe98f1ee3e600bef2a527e",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:route:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "route",
+    "variant": 0,
+    "text": "சரி, கொல்கத்தா முதல் புது தில்லி, 15 December. சரியா?",
+    "hash": "8e16f1943ddaed4e6b81b1e46c435915042f394c515012ead779cc97035af87c",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askSource:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askSource",
+    "variant": 0,
+    "text": "உங்கள் பயணம் எங்கிருந்து தொடங்கும்?",
+    "hash": "fe231f065cd1aecdc928a505cffa506608747a3a2659022c802dd7b3bd8b120d",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askSource:1": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askSource",
+    "variant": 1,
+    "text": "எந்த நகரம் அல்லது நிலையத்திலிருந்து புறப்படுவீர்கள்?",
+    "hash": "fbec76120bb9e42aaccb3efb505293d398a43c25db1849c9f83ad3f9158ec590",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askSource:2": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askSource",
+    "variant": 2,
+    "text": "எங்கிருந்து செல்லப் போகிறீர்கள்?",
+    "hash": "391f6724044caad411656613bbee5c5249caea489dd31f849001dd935ec89a4c",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askSource:3": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askSource",
+    "variant": 3,
+    "text": "எந்த ஊரிலிருந்து பயணம் தொடங்கும்?",
+    "hash": "0ea9bbe813214bff5199c0e19acf5ba95061bf2f80b723a11ce9d5093b833955",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askSource:4": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askSource",
+    "variant": 4,
+    "text": "எங்கிருந்து புறப்படுவீர்கள்?",
+    "hash": "7e9baa3f6a850d34d3b3d2ad0d728421c42b99cca0f82daa74d980144f8c0fb4",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askDestination:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askDestination",
+    "variant": 0,
+    "text": "எந்த நகரத்திற்குச் செல்ல விரும்புகிறீர்கள்?",
+    "hash": "e29e7c49cae23f7c649c8dacc6123679b436fe90c9c4c82b8204a6d54bf9410d",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askDestination:1": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askDestination",
+    "variant": 1,
+    "text": "உங்கள் சேருமிடம் எது?",
+    "hash": "e94541b2a170a428d52931066e5147a9931bf8a5cb6fc3181a361d852913f0a3",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askDestination:2": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askDestination",
+    "variant": 2,
+    "text": "எங்கே செல்ல வேண்டும்?",
+    "hash": "67629155ddc0287a7dc651713328ace2e279b99f075dff40f3fddedae0b75cb4",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askDestination:3": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askDestination",
+    "variant": 3,
+    "text": "எந்த ஊரை அடைய விரும்புகிறீர்கள்?",
+    "hash": "b80b6e9733e67a9f1a3b8fd0d45a3c308b04ddf9abfba17ef646765266700cab",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askDestination:4": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askDestination",
+    "variant": 4,
+    "text": "எந்த நகரத்திற்கான பயணத்தைப் பார்க்கலாம்?",
+    "hash": "867e79a10ca200f82cff05ab44c2fb4b57155ba67707f5ce8e709b9fa4c70c30",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askDate:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askDate",
+    "variant": 0,
+    "text": "எப்போது பயணம் செய்ய விரும்புகிறீர்கள்?",
+    "hash": "7bd876bcf424d51ab483e59fc95bd04c097dfe8d87703fce33922e55a3273219",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askDate:1": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askDate",
+    "variant": 1,
+    "text": "எந்த தேதியைப் பார்க்கலாம்?",
+    "hash": "71f778c638cc17ec4ce5460731cdd2aa349b720538b51924812f5fdb556b4759",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askDate:2": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askDate",
+    "variant": 2,
+    "text": "எந்த நாளில் புறப்படுவீர்கள்?",
+    "hash": "3898f00db88cf6964d015c3a03576a7fa33fc43fb80129ef02ff20bd8bcecc48",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askDate:3": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askDate",
+    "variant": 3,
+    "text": "உங்கள் பயணத் தேதி என்ன?",
+    "hash": "5e26f56c96b8f7ce9ce18d69e6611cc77f7157c4e71eb1873251e140c128f5a7",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askDate:4": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askDate",
+    "variant": 4,
+    "text": "எப்போது புறப்பட நினைக்கிறீர்கள்?",
+    "hash": "eb66bcfdf2e768fb01cf95d3454d1b906100b37cab5c22d3baace2b6c790588a",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askConfirmRoute:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askConfirmRoute",
+    "variant": 0,
+    "text": "கொல்கத்தா முதல் புது தில்லி, 15 December. இது சரியா?",
+    "hash": "256af4c8e7f23bd7217ca970d6c51269f0f50800f933335d5770c99b303e3ce6",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:availability:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "availability",
+    "variant": 0,
+    "text": "மூன்று ரயில்கள் உள்ளன. படித்துச் சொல்லவா?",
+    "hash": "619d3355fbc5ad8e2671f49b474ccc205a61542520cb663f413943b02caa7b65",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:notOpen:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "notOpen",
+    "variant": 0,
+    "text": "முன்பதிவு 15 December அன்று தொடங்கும். நினைவூட்டவா?",
+    "hash": "f4a4bd530abadbd37722be2c88717cbf3137a7112f7e93bf9fb2da1c6b3d8f42",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:alertDone:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "alertDone",
+    "variant": 0,
+    "text": "சரி! முன்பதிவு தொடங்குவதற்கு ஒரு மணி நேரம் முன் நினைவூட்டுகிறேன்.",
+    "hash": "8e00f1fbbe55ebc31b18a5210be1f3f2063c1d918e5795b7d4884deed558d3bc",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:chooseTrain:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "chooseTrain",
+    "variant": 0,
+    "text": "எந்த ரயிலைத் தேர்வு செய்கிறீர்கள்?",
+    "hash": "d3106130a80c8e13ed6ed2a84c98b43c90b9b1de67cedf978353afaa548a0aac",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:chooseTrain:1": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "chooseTrain",
+    "variant": 1,
+    "text": "எந்த விருப்பத்தைத் தேர்வு செய்யலாம்?",
+    "hash": "da064e2519eb02e13d63969618c32b5b04333df61d0ddc25d935d5ffd5a50cf1",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:chooseTrain:2": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "chooseTrain",
+    "variant": 2,
+    "text": "முதல், இரண்டாவது அல்லது மூன்றாவது ரயிலா?",
+    "hash": "365e5ffe510a6e70ad0cf5d399cf0e7199a4c637dee20658c57270017520cb43",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:chooseTrain:3": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "chooseTrain",
+    "variant": 3,
+    "text": "ரயில் பெயர் அல்லது விருப்ப எண்ணைச் சொல்லுங்கள்.",
+    "hash": "f5feb96f430f90e01fdc4a94a0156fc32174aea3c360e37275314586e46ab9fd",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:chooseTrain:4": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "chooseTrain",
+    "variant": 4,
+    "text": "எந்த ரயில் உங்களுக்கு ஏற்றது?",
+    "hash": "99c7df49c01a261372155fcfb60228375284708dba974ae8cab981419662de25",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:trainConfirm:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "trainConfirm",
+    "variant": 0,
+    "text": "Rajdhani Express, 3 ஏ சி, புறப்படும் நேரம் 16:55. சரியா?",
+    "hash": "d9cd93477ec78b0a04dc7e3944bb9b591889681bba43db48fecc25d5c8d0eedb",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askName:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askName",
+    "variant": 0,
+    "text": "பயணியின் முழுப் பெயர் என்ன?",
+    "hash": "3e6cff2c752ecf3095481a25f55b573849233673b43fb86a65858a2405248517",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askName:1": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askName",
+    "variant": 1,
+    "text": "பயணம் செய்பவரின் பெயரைச் சொல்லுங்கள்.",
+    "hash": "915cf00c4be30cd76dd1960e609faf2743ac8057545839bdb9998bb124c9942b",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askName:2": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askName",
+    "variant": 2,
+    "text": "எந்தப் பெயரை உள்ளிடலாம்?",
+    "hash": "3c30b5e350d1398acd2285d5dde01ae9cc190d27a74e13e20dab571016e4ede4",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askName:3": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askName",
+    "variant": 3,
+    "text": "பயணியின் முழுப் பெயரைச் சொல்ல முடியுமா?",
+    "hash": "a560488770f3ca58f5556d682543b17f7cd7408a75e38df5a1d8b84e418c865b",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askName:4": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askName",
+    "variant": 4,
+    "text": "யார் பயணம் செய்கிறார்கள்? முழுப் பெயரைச் சொல்லுங்கள்.",
+    "hash": "a3edb5970b1417879afa29e69fd6155af81572ea444f1ebc373b890275726d00",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:spell:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "spell",
+    "variant": 0,
+    "text": "R, A, K, T, I, M என்று கேட்டேன். சரியா?",
+    "hash": "d98dd7d93f2d801000f95fed1f6ab5c4be7d672e5d9577f08e60226ce6128c9e",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:spellAgain:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "spellAgain",
+    "variant": 0,
+    "text": "மன்னிக்கவும். பெயரை எழுத்து எழுத்தாகச் சொல்லுங்கள்.",
+    "hash": "dfe4522c708efedcef348714c209fdf28adb12da297b4ae62c0e1cd0e9b3298f",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askAge:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askAge",
+    "variant": 0,
+    "text": "பயணியின் வயது என்ன?",
+    "hash": "56219f6351b063ac41e6b3bc345e3bc928bc94bbc033e5381131e4928121a2ee",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askAge:1": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askAge",
+    "variant": 1,
+    "text": "பயணம் செய்பவரின் வயதைச் சொல்லுங்கள்.",
+    "hash": "6302cf8426e2f2f5e06c10139303fe0b3e5f09f6ac677cb986e09a53df8aaa0b",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askAge:2": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askAge",
+    "variant": 2,
+    "text": "எந்த வயதை உள்ளிடலாம்?",
+    "hash": "9ab5e38949ae772bbbdcc6eb440f0f6a4b3f87a2eac5e1af0de540c247d4d4fb",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askAge:3": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askAge",
+    "variant": 3,
+    "text": "பயணிக்கு எத்தனை வயது?",
+    "hash": "bb8ac3b4e10cdc51a26a6bef5939a972a39c004b9164a57003ea3c9fe01889d3",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askAge:4": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askAge",
+    "variant": 4,
+    "text": "பயணியின் வயதை எப்படிப் பதிவு செய்யலாம்?",
+    "hash": "5e951714ec91a67dfa02beac04a6c111effc1362c2937597e93157b0f09c757d",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:confirmAge:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "confirmAge",
+    "variant": 0,
+    "text": "வயது {age}. சரியா?",
+    "hash": "c331815b82410201c0e9f7461104d6aea6f1ca1051619ae5fc454e19e5fa3c92",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askGender:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askGender",
+    "variant": 0,
+    "text": "பயணியின் பாலினம் என்ன?",
+    "hash": "3c02d5410b717eb6f2d3887b735e6c6b50efa2e1b3d5a06b601f4bb7b5e1ca0e",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askGender:1": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askGender",
+    "variant": 1,
+    "text": "பயணம் செய்பவரின் பாலினத்தைச் சொல்லுங்கள்.",
+    "hash": "8e3a4f01f41564a6071f5ee92781c20d80824b25ae001fe8228e260642885d96",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askGender:2": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askGender",
+    "variant": 2,
+    "text": "பயணிக்கு எந்தப் பாலினத்தைப் பதிவு செய்யலாம்?",
+    "hash": "fe58c57185920385528f01646b459bfdd7e952f990ca307ad00223d81780fec9",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askGender:3": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askGender",
+    "variant": 3,
+    "text": "பயணியின் பாலினத்தை எப்படிப் பதிவு செய்யலாம்?",
+    "hash": "ce7137e905667b600d8502129ec3582a8e82042c0aab31b27acf8f5707a638ad",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askGender:4": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askGender",
+    "variant": 4,
+    "text": "எந்தப் பாலினத்தைத் தேர்வு செய்யலாம்?",
+    "hash": "abfd9635af741469b8c6fadb98bea0925c9000859174801b1364a68713cba17b",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:confirmGender:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "confirmGender",
+    "variant": 0,
+    "text": "{gender}. சரியா?",
+    "hash": "fb8911e198258ec7a6d907a4ad47f664220f2822cc8f421782608b35d41a6380",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:summary:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "summary",
+    "variant": 0,
+    "text": "சரி, கொல்கத்தா முதல் புது தில்லி, Rajdhani Express 3 ஏ சி. {name}, வயது {age}. கட்டணம் 1850 ரூபாய். முன்பதிவு செய்ய உறுதி சொல்லுங்கள்.",
+    "hash": "8cbb48cda401439284482a371b9217e59de2d41b3074c7149df7ee2395c4b332",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:confirmRisk:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "confirmRisk",
+    "variant": 0,
+    "text": "முன்பதிவு செய்ய உறுதி சொல்லுங்கள், மாற்ற மாற்று சொல்லுங்கள்.",
+    "hash": "8d31e4d8ec74009e5719f0c4523cdbb6fb522eafc7769d11dac7eaf34c8964e4",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:booked:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "booked",
+    "variant": 0,
+    "text": "அருமை! டிக்கெட் முன்பதிவு முடிந்தது. உங்கள் PNR {pnr}.",
+    "hash": "15f3da0c9eb8352222c89c8d78a97408c628caded150636946a08c195653deaa",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:delay:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "delay",
+    "variant": 0,
+    "text": "ஒரு நிமிடம்... Rajdhani Express 25 நிமிடம் தாமதம். புதிய நேரம் 16:55, நடைமேடை 9.",
+    "hash": "c26d44fd39a402551e5b4cdfd047b61d8d39731e53b890272a6d16fedc678af9",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:flight:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "flight",
+    "variant": 0,
+    "text": "குறைந்த கட்டண விமானம் IndiGo, 16:55 மணிக்கு 1850 ரூபாய். புக் செய்யவா?",
+    "hash": "a2a3a87fd640b8c9e1548c3fe088195d583f6622df45d5c7daafe9f198e0c2ba",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:cancelAsk:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "cancelAsk",
+    "variant": 0,
+    "text": "இந்தப் பயணத்தை ரத்து செய்யவா? ஆம் அல்லது இல்லை சொல்லுங்கள்.",
+    "hash": "4f25f7f35e61b86ae10cf6aee29d3395446dc58bd59135f2da83d673c27d479f",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:cancelled:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "cancelled",
+    "variant": 0,
+    "text": "சரி, இந்தப் படியை ரத்து செய்தேன்.",
+    "hash": "4edaaa8189a5405039c67750a2e62009b2170b30802600633c825169ff1d8b33",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:repeat:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "repeat",
+    "variant": 0,
+    "text": "நான் சொன்னது: {last}",
+    "hash": "160ef6c0bbbca8dd3bbd9ed1628199030a2fff138410030542676f5c8a8a1a4e",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:help:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "help",
+    "variant": 0,
+    "text": "ரயில், விமானம் முன்பதிவு செய்யவும் தாமதம் அறியவும் உதவுவேன். என்ன வேண்டும்?",
+    "hash": "f8858204a22607487b8824e070e3bad3167ce03d5ba5c8377718822c19095ca2",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:didNotHear:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "didNotHear",
+    "variant": 0,
+    "text": "மன்னிக்கவும், சரியாகக் கேட்கவில்லை. மீண்டும் சொல்வீர்களா?",
+    "hash": "b346c158d90f88ad05f4da7345960ec297f824a90e600239172269510f69a21f",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:didNotHear:1": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "didNotHear",
+    "variant": 1,
+    "text": "கேட்க முடியவில்லை. தயவுசெய்து மீண்டும் சொல்லுங்கள்.",
+    "hash": "11d19d87ffd9f503db95ca42148ffa742fbfa315970615ee5f884412f738b1fd",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:didNotHear:2": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "didNotHear",
+    "variant": 2,
+    "text": "மன்னிக்கவும், புரியவில்லை. இன்னொரு முறை சொல்ல முடியுமா?",
+    "hash": "3431a10a997dbc71caa254d54e7903715f29d4c90f7208708d545871ef01a8fb",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:noMatch:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "noMatch",
+    "variant": 0,
+    "text": "புரியவில்லை. வேறு விதமாகச் சொல்லுங்கள்.",
+    "hash": "70d1e2f9918d8c270a75c2bc3ee441fb65f746d646b242a3934d7e70cff694aa",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:noMatch:1": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "noMatch",
+    "variant": 1,
+    "text": "மன்னிக்கவும், எங்கிருந்து எங்கு செல்ல வேண்டும் என்று மீண்டும் சொல்லுங்கள்.",
+    "hash": "eb2f215f93b32235dfbbb871a67ec602e301fa275a18f2dee00d5b647c7a62d8",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:noMatch:2": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "noMatch",
+    "variant": 2,
+    "text": "தயவுசெய்து சுருக்கமாகச் சொல்லுங்கள்.",
+    "hash": "521a5936429468e58f83fcadd3cc5640a535163fe88c98758453ba9df8491d1d",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:languageAsk:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "languageAsk",
+    "variant": 0,
+    "text": "தமிழில் தொடரலாமா?",
+    "hash": "c7f644a5a4b7e4d0856296d4a55139891a83171ed355cedb4df6091d222df392",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:sttFallback:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "sttFallback",
+    "variant": 0,
+    "text": "குரல் அறிதல் கிடைக்கவில்லை. கீழே தட்டச்சு செய்யுங்கள்.",
+    "hash": "f2ef1c21a68ea7c5a541508390f46471cdee671318df6a3c2c7028ce4c1d32ff",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:wrongDate:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "wrongDate",
+    "variant": 0,
+    "text": "மன்னிக்கவும். எந்தத் தேதி?",
+    "hash": "e4abea88c2f2d5578ed64861777dbabd46d0367fd87362e00d2bb2fa3f3c1891",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:acknowledgement:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "acknowledgement",
+    "variant": 0,
     "text": "சரி.",
-    "hash": "94b6c2a3804120261f985cf3e464f2b191df587820f7bc5f9aef219ea6c0d86c"
+    "hash": "98d578dd14484bd0b005eab1cefbf15570976a7ccdb07965e70949fc950ead1d",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:acknowledgement:1": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "acknowledgement",
+    "variant": 1,
+    "text": "புரிந்தது.",
+    "hash": "dd68e9225e03125c794d82438e3f937be2b73145978001a69f36a33c32802f46",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:acknowledgement:2": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "acknowledgement",
+    "variant": 2,
+    "text": "ஒரு நிமிடம்.",
+    "hash": "ba3c4b9a1c175ac34b2c2f6142392f3e0cf8a404338d10323df66ab216bee41f",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askPassengerCategories:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askPassengerCategories",
+    "variant": 0,
+    "text": "எத்தனை பெரியவர்கள், குழந்தைகள், கைக்குழந்தைகள்?",
+    "hash": "5ae9965f87cf85dc7f1af273280ca7f05c0b522f24e4675807d54099ada699a3",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askPassengerCategories:1": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askPassengerCategories",
+    "variant": 1,
+    "text": "பெரியவர்கள், குழந்தைகள், கைக்குழந்தைகளின் எண்ணிக்கையைச் சொல்லுங்கள்.",
+    "hash": "56c2cbb4ae02098743faa92e9052a37453de372e710d259a06297c90ad506348",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askPassengerCategories:2": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askPassengerCategories",
+    "variant": 2,
+    "text": "எத்தனை பெரியவர்கள், எத்தனை குழந்தைகள்?",
+    "hash": "ff705b3fcc5b8179e9704e39236facbe74ba34bf6fb61d5f5dc8c28275d1e0fb",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askPassengerCategories:3": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askPassengerCategories",
+    "variant": 3,
+    "text": "வயது வகைப்படி பயணிகள் எத்தனை பேர்?",
+    "hash": "de1e6464c8522c3e01579264cefa036bd3b9f40b7b7a040e5a6a865fd10fc241",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askPassengerCategories:4": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askPassengerCategories",
+    "variant": 4,
+    "text": "எத்தனை பெரியவர்களும் குழந்தைகளும் வருகிறார்கள்?",
+    "hash": "93a129fba075bd4536d7b62494dd968c69604ef406ca9adb7d7e99e751f006c2",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askTripType:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askTripType",
+    "variant": 0,
+    "text": "ஒருவழிப் பயணமா அல்லது சென்று திரும்புவதா?",
+    "hash": "5c581cf7a3177d730e46acb56fcc853eaa19db9558886c74c089f7a1e3cd0eef",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askTripType:1": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askTripType",
+    "variant": 1,
+    "text": "திரும்பும் பயணமும் வேண்டுமா?",
+    "hash": "075e5c1db8cf96ecfdb6357bdfffd1bec493d6c07cc23da9c7ee476833d8dc97",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askTripType:2": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askTripType",
+    "variant": 2,
+    "text": "செல்வது மட்டும் தானா, திரும்பவும் வருவீர்களா?",
+    "hash": "efaceca1ac384e5225eab059b7f321a4904f5825f654f42c06dc6af3a670d3a6",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askTripType:3": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askTripType",
+    "variant": 3,
+    "text": "திரும்பும் டிக்கெட்டையும் பார்க்கவா?",
+    "hash": "d1b61e8e28c4235ced5676364154c953a11a0ef75a348095f03b03733cde3c13",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askTripType:4": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askTripType",
+    "variant": 4,
+    "text": "ஒருவழியாகச் செல்வீர்களா, திரும்பியும் வருவீர்களா?",
+    "hash": "9be5c4debd120bfed474afac89d28ebc385435f99cbd66a18a71a0609d1aa501",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askReturnDate:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askReturnDate",
+    "variant": 0,
+    "text": "எப்போது திரும்ப விரும்புகிறீர்கள்?",
+    "hash": "510a3732773911bf10109064e4824fd52d926e1f510262d8641f3c31c1077805",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askReturnDate:1": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askReturnDate",
+    "variant": 1,
+    "text": "திரும்பும் தேதி என்ன?",
+    "hash": "292979cd2a582aed16ffcfe19512ab620c8eb41f7b334b44004dc1e3a820d2e5",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askReturnDate:2": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askReturnDate",
+    "variant": 2,
+    "text": "எந்த நாளுக்குத் திரும்பும் பயணத்தைப் பார்க்கலாம்?",
+    "hash": "7e9dfccede49dfd3561c74f39e48664b648b6fed7dbacb53899769e1f630b8ec",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askReturnDate:3": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askReturnDate",
+    "variant": 3,
+    "text": "உங்கள் திரும்பும் பயணம் எப்போது?",
+    "hash": "72ec45e25f7f798bb0717a46891849df6f6b421c7c046cc0d0e362f8e25d8b52",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:askReturnDate:4": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "askReturnDate",
+    "variant": 4,
+    "text": "திரும்ப எந்த தேதி சரியாக இருக்கும்?",
+    "hash": "98ea0770d039384c44181ceb120654ffc2e9fe2e9e13385db555b6d1dce8d677",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:chooseFlight:0": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "chooseFlight",
+    "variant": 0,
+    "text": "எந்த விமானத்தைத் தேர்வு செய்கிறீர்கள்?",
+    "hash": "46b84842d4ad9a45b16b3c48f665ff732def3f6f71d9134ba796ee88f8afb35b",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:chooseFlight:1": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "chooseFlight",
+    "variant": 1,
+    "text": "எந்த விருப்பத்தைத் தேர்வு செய்யலாம்?",
+    "hash": "da064e2519eb02e13d63969618c32b5b04333df61d0ddc25d935d5ffd5a50cf1",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:chooseFlight:2": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "chooseFlight",
+    "variant": 2,
+    "text": "முதல், இரண்டாவது அல்லது மூன்றாவது விமானமா?",
+    "hash": "47ed2c0b0ba1117c0b772084eedd5cc4898d848dfa88b9d277682e0441921a00",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:chooseFlight:3": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "chooseFlight",
+    "variant": 3,
+    "text": "விமான நிறுவனம் அல்லது விருப்ப எண்ணைச் சொல்லுங்கள்.",
+    "hash": "a9e6204b06d509a420c40f212e6f300fd3ba2336e382959d8dfb7617216076e1",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
+  },
+  "ta:chooseFlight:4": {
+    "lang": "ta",
+    "languageCode": "ta-IN",
+    "key": "chooseFlight",
+    "variant": 4,
+    "text": "எந்த விமானம் உங்களுக்கு ஏற்றது?",
+    "hash": "e2688061e38498f15a43985100609232820ec6e89e9b332dfd31025fd6f50de3",
+    "model": "bulbul:v3",
+    "speaker": "priya",
+    "pace": 1
   }
 }

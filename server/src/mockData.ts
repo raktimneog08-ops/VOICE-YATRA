@@ -1,4 +1,6 @@
-export const stations = [
+import { TEST_PLACE_ALIASES } from './testRoutes.js';
+
+const baseStations = [
   { name: 'Howrah', code: 'HWH', aliases: ['Howrah', 'Haora', 'হাওড়া', 'हावड़ा', 'ஹவுரா', 'హౌరా'] },
   { name: 'Kolkata', code: 'KOAA', aliases: ['Kolkata', 'Calcutta', 'কলকাতা', 'कोलकाता', 'கொல்கத்தா', 'కోల్‌కతా'] },
   { name: 'New Delhi', code: 'NDLS', aliases: ['New Delhi', 'Delhi', 'नई दिल्ली', 'दिल्ली', 'নয়াদিল্লি', 'দিল্লি', 'புது தில்லி', 'டெல்லி', 'న్యూ ఢిల్లీ', 'ఢిల్లీ'] },
@@ -10,6 +12,57 @@ export const stations = [
   { name: 'Guwahati', code: 'GHY', aliases: ['Guwahati', 'Gauhati', 'गुवाहाटी', 'গুয়াহাটি', 'குவஹாத்தி', 'గౌహతి'] },
   { name: 'Secunderabad', code: 'SC', aliases: ['Secunderabad', 'Hyderabad', 'सिकंदराबाद', 'हैदराबाद', 'செகந்திராபாத்', 'హైదరాబాద్', 'సికింద్రాబాద్'] }
 ];
+
+export const stations = [...baseStations, ...TEST_PLACE_ALIASES];
+
+const stationCityGroups: Record<string, string> = {
+  HWH: 'Kolkata', KOAA: 'Kolkata', NDLS: 'Delhi', MAS: 'Chennai', CSMT: 'Mumbai',
+  PNBE: 'Patna', SBC: 'Bengaluru', NJP: 'Siliguri', GHY: 'Guwahati', SC: 'Hyderabad',
+  JP: 'Rajasthan', GGR: 'Gagargaon', GOA: 'Goa', PUNE: 'Pune',
+  ADI: 'Ahmedabad', ST: 'Surat', LKO: 'Lucknow', BSB: 'Varanasi', ERS: 'Kochi', TVC: 'Thiruvananthapuram'
+};
+
+export function sameStationOrCity(firstCode?: string, secondCode?: string): boolean {
+  if (!firstCode || !secondCode) return false;
+  if (firstCode === secondCode) return true;
+  return Boolean(stationCityGroups[firstCode] && stationCityGroups[firstCode] === stationCityGroups[secondCode]);
+}
+
+const localizedStationNames: Record<string, Record<'en' | 'hi' | 'bn' | 'ta' | 'te', string>> = {
+  HWH: { en: 'Howrah', hi: 'हावड़ा', bn: 'হাওড়া', ta: 'ஹௌரா', te: 'హౌరా' },
+  KOAA: { en: 'Kolkata', hi: 'कोलकाता', bn: 'কলকাতা', ta: 'கொல்கத்தা', te: 'కోల్‌కతా' },
+  NDLS: { en: 'New Delhi', hi: 'नई दिल्ली', bn: 'নয়াদিল্লি', ta: 'புது தில்லி', te: 'న్యూ ఢిల్లీ' },
+  MAS: { en: 'Chennai', hi: 'चेन्नई', bn: 'சென்னை', ta: 'சென்னை', te: 'చెన్నై' },
+  CSMT: { en: 'Mumbai', hi: 'मुंबई', bn: 'মুম্বই', ta: 'மும்பை', te: 'ముంబై' },
+  PNBE: { en: 'Patna', hi: 'पटना', bn: 'পাটনা', ta: 'பாட்னா', te: 'పాట్నా' },
+  SBC: { en: 'Bengaluru', hi: 'बेंगलुरु', bn: 'বেঙ্গালুরু', ta: 'பெங்களூரு', te: 'బెంగళూరు' },
+  NJP: { en: 'New Jalpaiguri', hi: 'न्यू जलपाईगुड़ी', bn: 'নিউ জলপাইগুড়ি', ta: 'நியூ ஜல்பைகுரி', te: 'న్యూ జల్పైగురి' },
+  GHY: { en: 'Guwahati', hi: 'गुवाहाटी', bn: 'গুয়াহাটি', ta: 'குவஹாத்தி', te: 'గౌহతి' },
+  SC: { en: 'Secunderabad', hi: 'सिकंदराबाद', bn: 'সেকেন্দ্রাবাদ', ta: 'செகந்திராபாத்', te: 'సికింద్రాబాద్' },
+  JP: { en: 'Rajasthan', hi: 'राजस्थान', bn: 'রাজস্থান', ta: 'ராஜஸ்தான்', te: 'రాజస్థాన్' },
+  GGR: { en: 'Gagargaon', hi: 'गगरगाँव', bn: 'গগরগাঁও', ta: 'ககர்காவ்', te: 'గగర్‌గావ్' },
+  GOA: { en: 'Goa', hi: 'गोवा', bn: 'গোয়া', ta: 'கோவா', te: 'గోవా' },
+  PUNE: { en: 'Pune', hi: 'पुणे', bn: 'পুনে', ta: 'புனே', te: 'పుణె' },
+  ADI: { en: 'Ahmedabad', hi: 'अहमदाबाद', bn: 'আহমেদাবাদ', ta: 'அகமதாபாத்', te: 'అహ్మదాబాద్' },
+  ST: { en: 'Surat', hi: 'सूरत', bn: 'সুরাট', ta: 'சூரத்', te: 'సూరత్' },
+  LKO: { en: 'Lucknow', hi: 'लखनऊ', bn: 'লখনউ', ta: 'லக்னோ', te: 'లక్నో' },
+  BSB: { en: 'Varanasi', hi: 'वाराणसी', bn: 'বারাণসী', ta: 'வாரணாசி', te: 'వారణాసి' },
+  ERS: { en: 'Kochi', hi: 'कोच्चि', bn: 'কোচি', ta: 'கொச்சி', te: 'కొచ్చి' },
+  TVC: { en: 'Thiruvananthapuram', hi: 'तिरुवनंतपुरम', bn: 'তিরুবনন্তপুরম', ta: 'திருவனந்தபுரம்', te: 'తిరువనంతపురం' }
+};
+
+export function stationFromCodeOrAlias(value: string) {
+  const normalized = value.trim().toLocaleLowerCase();
+  return stations.find(item => item.code.toLocaleLowerCase() === normalized || item.name.toLocaleLowerCase() === normalized || item.aliases.some(alias => alias.toLocaleLowerCase() === normalized));
+}
+
+export function stationName(code: string): string {
+  return stations.find(item => item.code === code)?.name ?? code;
+}
+
+export function stationDisplayName(code: string, language: 'en' | 'hi' | 'bn' | 'ta' | 'te' = 'en'): string {
+  return localizedStationNames[code]?.[language] ?? stationName(code);
+}
 
 export const trains = [
   {

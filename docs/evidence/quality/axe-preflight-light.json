@@ -1,0 +1,149 @@
+{
+  "axe": {
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "aria-prohibited-attr",
+        "impact": "serious",
+        "nodes": [
+          {
+            "target": [
+              "li:nth-child(1) > span[aria-label=\"Ready\"]"
+            ],
+            "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"span\" elements with no valid role attribute.",
+            "any": []
+          },
+          {
+            "target": [
+              "li:nth-child(2) > span[aria-label=\"Ready\"]"
+            ],
+            "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"span\" elements with no valid role attribute.",
+            "any": []
+          },
+          {
+            "target": [
+              "li:nth-child(3) > span[aria-label=\"Ready\"]"
+            ],
+            "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"span\" elements with no valid role attribute.",
+            "any": []
+          },
+          {
+            "target": [
+              "li:nth-child(4) > span[aria-label=\"Needs attention\"]"
+            ],
+            "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"span\" elements with no valid role attribute.",
+            "any": []
+          },
+          {
+            "target": [
+              "li:nth-child(5) > span[aria-label=\"Needs attention\"]"
+            ],
+            "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"span\" elements with no valid role attribute.",
+            "any": []
+          },
+          {
+            "target": [
+              "li:nth-child(6) > span[aria-label=\"Ready\"]"
+            ],
+            "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"span\" elements with no valid role attribute.",
+            "any": []
+          },
+          {
+            "target": [
+              "li:nth-child(7) > span[aria-label=\"Ready\"]"
+            ],
+            "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"span\" elements with no valid role attribute.",
+            "any": []
+          },
+          {
+            "target": [
+              "li:nth-child(8) > span[aria-label=\"Ready\"]"
+            ],
+            "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"span\" elements with no valid role attribute.",
+            "any": []
+          }
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": [
+          {
+            "target": [
+              "li:nth-child(1) > span[aria-label=\"Ready\"]"
+            ],
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters",
+            "any": [
+              "Element content contains only non-text characters"
+            ]
+          },
+          {
+            "target": [
+              "li:nth-child(2) > span[aria-label=\"Ready\"]"
+            ],
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters",
+            "any": [
+              "Element content contains only non-text characters"
+            ]
+          },
+          {
+            "target": [
+              "li:nth-child(3) > span[aria-label=\"Ready\"]"
+            ],
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters",
+            "any": [
+              "Element content contains only non-text characters"
+            ]
+          },
+          {
+            "target": [
+              "li:nth-child(4) > span[aria-label=\"Needs attention\"]"
+            ],
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters",
+            "any": [
+              "Element content contains only non-text characters"
+            ]
+          },
+          {
+            "target": [
+              "li:nth-child(5) > span[aria-label=\"Needs attention\"]"
+            ],
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters",
+            "any": [
+              "Element content contains only non-text characters"
+            ]
+          },
+          {
+            "target": [
+              "li:nth-child(6) > span[aria-label=\"Ready\"]"
+            ],
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters",
+            "any": [
+              "Element content contains only non-text characters"
+            ]
+          },
+          {
+            "target": [
+              "li:nth-child(7) > span[aria-label=\"Ready\"]"
+            ],
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters",
+            "any": [
+              "Element content contains only non-text characters"
+            ]
+          },
+          {
+            "target": [
+              "li:nth-child(8) > span[aria-label=\"Ready\"]"
+            ],
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters",
+            "any": [
+              "Element content contains only non-text characters"
+            ]
+          }
+        ]
+      }
+    ],
+    "passes": 21
+  },
+  "smallText": []
+}

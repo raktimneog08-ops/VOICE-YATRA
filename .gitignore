@@ -3,6 +3,7 @@ node_modules/
 
 # Build outputs & TypeScript incremental info
 dist/
+build/
 client/dist/
 server/dist/
 *.tsbuildinfo
@@ -26,7 +27,7 @@ server/data/
 # Generated TTS audio caches
 audio-cache/
 server/audio-cache/
-client/public/audio/cache/*.mp3
+# Keep generated client prompt audio: it is the offline PWA voice cache.
 
 # Test artifacts, coverage & logs
 coverage/
@@ -39,3 +40,6 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 .agents/
+docker-compose.override.yml
+
+.pre-ui-polish/

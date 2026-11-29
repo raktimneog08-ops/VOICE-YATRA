@@ -1,0 +1,97 @@
+[
+  {
+    "scenario": "UPI success",
+    "result": "PASS",
+    "detail": "approval created the simulated ticket"
+  },
+  {
+    "scenario": "UPI decline",
+    "result": "PASS",
+    "detail": "decline stayed in checkout and exposed retry"
+  },
+  {
+    "scenario": "UPI timeout",
+    "result": "PASS",
+    "detail": "30-second approval window ended in pending state"
+  },
+  {
+    "scenario": "Card success with OTP",
+    "result": "PASS",
+    "detail": "valid Luhn card plus 123456 OTP created ticket"
+  },
+  {
+    "scenario": "Card decline",
+    "result": "PASS",
+    "detail": "decline retained a retryable checkout"
+  },
+  {
+    "scenario": "Card wrong OTP three times",
+    "result": "PASS",
+    "detail": "third wrong code locked the card path"
+  },
+  {
+    "scenario": "Expired card",
+    "result": "PASS",
+    "detail": "expiry validation blocked the payment request"
+  },
+  {
+    "scenario": "Invalid Luhn card",
+    "result": "PASS",
+    "detail": "Luhn validation blocked the payment request"
+  },
+  {
+    "scenario": "Net banking approve",
+    "result": "PASS",
+    "detail": "approved simulated bank transfer created ticket"
+  },
+  {
+    "scenario": "Net banking cancel",
+    "result": "PASS",
+    "detail": "cancel outcome stayed in checkout"
+  },
+  {
+    "scenario": "Timer expiry",
+    "result": "PASS",
+    "detail": "eight-minute checkout timer disabled the payment form"
+  },
+  {
+    "scenario": "Price change at review",
+    "result": "PASS",
+    "detail": "stale fare was rejected without booking and checkout returned to review"
+  },
+  {
+    "scenario": "Double tap",
+    "result": "PASS",
+    "detail": "two immediate clicks resulted in one payment request"
+  },
+  {
+    "scenario": "Retry after decline",
+    "result": "PASS",
+    "detail": "declined UPI attempt retried and completed once"
+  },
+  {
+    "scenario": "Cancel and return to review",
+    "result": "PASS",
+    "detail": "checkout cancellation restored the journey review state"
+  },
+  {
+    "scenario": "3-minute golden path · English",
+    "result": "PASS",
+    "detail": "language switch, interruption/resume, date range, mode switch, payment and ticket all passed"
+  },
+  {
+    "scenario": "3-minute golden path · Hindi",
+    "result": "PASS",
+    "detail": "language switch, interruption/resume, date range, mode switch, payment and ticket all passed"
+  },
+  {
+    "scenario": "3-minute golden path · Bengali",
+    "result": "PASS",
+    "detail": "language switch, interruption/resume, date range, mode switch, payment and ticket all passed"
+  },
+  {
+    "scenario": "3-minute golden path · Tamil",
+    "result": "PASS",
+    "detail": "language switch, interruption/resume, date range, mode switch, payment and ticket all passed"
+  }
+]

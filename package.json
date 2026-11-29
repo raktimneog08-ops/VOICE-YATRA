@@ -10,12 +10,18 @@
     "dev": "concurrently -k \"npm:dev:server\" \"npm:dev:client\"",
     "dev:server": "npm --workspace server run dev",
     "dev:client": "npm --workspace client run dev",
-    "build": "npm --workspace client run build && npm --workspace server run build",
+    "build": "node scripts/write-build-info.mjs && npm --workspace client run build && npm --workspace server run build",
+    "start:demo": "node scripts/start-demo.mjs",
+    "test:quality": "node tests/accessibility-audit.mjs",
+    "test:gemini:live": "node --import tsx tests/gemini-live.mjs",
     "test": "npm --workspace server test",
     "cache:audio": "npm --workspace server run cache:audio"
   },
   "devDependencies": {
+    "axe-core": "^4.14.1",
     "concurrently": "^9.1.2",
+    "lighthouse": "^13.6.0",
+    "playwright-core": "^1.65.1",
     "typescript": "^5.7.3"
   }
 }

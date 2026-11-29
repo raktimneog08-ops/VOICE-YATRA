@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: voiceyatra-demo
+    runtime: docker
+    plan: 0.5c-512mb
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeployTrigger: off
+    healthCheckPath: /api/health
+    disk:
+      name: voiceyatra-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "10000"
+      - key: DATABASE_PATH
+        value: /var/data/voiceyatra.sqlite
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: GEMINI_ENABLED
+        value: "true"
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash-lite
+      - key: GEMINI_SESSION_CALL_CAP
+        value: "12"
+      - key: STT_PROVIDER
+        value: webspeech
+      - key: TTS_PROVIDER
+        value: browser

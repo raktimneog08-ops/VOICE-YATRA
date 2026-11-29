@@ -1,0 +1,7 @@
+/** Presentation-only copy. Conversation prompts remain owned by the controller. */
+export const uiPrompts = {
+  en: { passengers: 'passengers', train: 'Train', flight: 'Flight', more: 'More', honesty: 'Demo: simulated travel data', value: 'Book trains and flights in your language.', reference: 'Prototype reference', understood: 'Your journey', select: 'Select', available: 'Available', seats: 'seats', waitlist: 'Waitlist' },
+  hi: { passengers: 'यात्री', train: 'ट्रेन', flight: 'उड़ान', more: 'और', honesty: 'डेमो: यात्रा डेटा काल्पनिक है', value: 'अपनी भाषा में ट्रेन और उड़ान बुक करें।', reference: 'परीक्षण बुकिंग नंबर', understood: 'आपकी यात्रा', select: 'चुनें', available: 'उपलब्ध', seats: 'सीटें', waitlist: 'प्रतीक्षा सूची' },
+  bn: { passengers: 'যাত্রী', train: 'ট্রেন', flight: 'বিমান', more: 'আরও', honesty: 'ডেমো: ভ্রমণের তথ্য কাল্পনিক', value: 'নিজের ভাষায় ট্রেন ও বিমান বুক করুন।', reference: 'পরীক্ষামূলক বুকিং নম্বর', understood: 'আপনার যাত্রা', select: 'বাছুন', available: 'উপলব্ধ', seats: 'আসন', waitlist: 'অপেক্ষার তালিকা' },
+  ta: { passengers: 'பயணிகள்', train: 'ரயில்', flight: 'விமானம்', more: 'மேலும்', honesty: 'டெமோ: மாதிரி பயணத் தகவல்கள்', value: 'உங்கள் மொழியில் ரயில், விமானம் முன்பதிவு செய்யுங்கள்.', reference: 'சோதனை முன்பதிவு எண்', understood: 'உங்கள் பயணம்', select: 'தேர்ந்தெடு', available: 'கிடைக்கும்', seats: 'இடங்கள்', waitlist: 'காத்திருப்புப் பட்டியல்' }
+};

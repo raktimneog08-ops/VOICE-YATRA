@@ -1,6 +1,6 @@
 import type { Language } from '../prompts.js';
 
-export const VALID_LANGUAGES = new Set<Language>(['en', 'hi', 'bn', 'ta', 'te']);
+export const VALID_LANGUAGES = new Set<Language>(['en', 'hi', 'bn', 'ta']);
 
 export class ValidationError extends Error {
   statusCode = 400;
@@ -31,11 +31,11 @@ export function requireLanguage(val: unknown, fallback: Language = 'en'): Langua
     return fallback;
   }
   if (typeof val !== 'string') {
-    throw new ValidationError('language must be a valid language code (en, hi, bn, ta, te)');
+    throw new ValidationError('language must be a valid language code (en, hi, bn, ta)');
   }
   const normalized = val.trim().toLowerCase() as Language;
   if (!VALID_LANGUAGES.has(normalized)) {
-    throw new ValidationError('language must be one of: en, hi, bn, ta, te');
+    throw new ValidationError('language must be one of: en, hi, bn, ta');
   }
   return normalized;
 }

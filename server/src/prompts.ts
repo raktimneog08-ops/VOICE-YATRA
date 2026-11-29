@@ -39,6 +39,14 @@ export const examplePhrases: Record<Language, [string, string, string]> = {
 // Spoken text written separately with natural contractions and conversational touches (<20 words)
 export const spokenPrompts: Record<Language, Record<string, string | string[]>> = {
   en: {
+    recoveryPromptAlt: "I'm still with you. Try a nearby date, class, or travel mode.",
+    turnUnavailable: 'The connection stopped responding. Please reconnect before continuing.',
+    replyAgain: 'I’m here to help. Say that once more, or tap one of the choices.',
+    emptyNoRoute: 'I don’t have direct {mode} from {source} to {destination} in this demo. Try another route or travel mode.',
+    emptyClass: 'That class isn’t listed for {mode} from {source} to {destination}. Try another class or travel mode.',
+    emptySoldOut: 'No {class} seats from {source} to {destination} on {date}. Try another date or class.',
+    emptyWindow: 'Train booking for {date} isn’t open yet. Try a later date or set an alert.',
+    recoveryPrompt: 'Try a nearby date, another class, or switch between trains and flights.',
     greeting: "Namaste! I'm VoiceYatra. I can book trains, flights, or check delays. Where shall we go?",
     askBookingType: 'Would you like to book a train ticket or a flight ticket?',
     askPassengerCount: 'How many passengers will be travelling?',
@@ -95,6 +103,14 @@ export const spokenPrompts: Record<Language, Record<string, string | string[]>> 
   },
 
   hi: {
+    recoveryPromptAlt: 'मैं यहीं हूँ। पास की तारीख, दूसरी क्लास या यात्रा का साधन चुनें।',
+    turnUnavailable: 'कनेक्शन से जवाब नहीं आया। आगे बढ़ने से पहले फिर से जुड़ें।',
+    replyAgain: 'मैं मदद के लिए यहीं हूँ। फिर से कहें या कोई विकल्प दबाएँ।',
+    emptyNoRoute: 'इस डेमो में {source} से {destination} तक सीधी {mode} नहीं है। दूसरा रास्ता या यात्रा का साधन चुनें।',
+    emptyClass: '{source} से {destination} की {mode} में यह क्लास नहीं है। दूसरी क्लास या साधन चुनें।',
+    emptySoldOut: '{date} को {source} से {destination} तक {class} सीटें नहीं हैं। दूसरी तारीख या क्लास चुनें।',
+    emptyWindow: '{date} की ट्रेन बुकिंग अभी नहीं खुली है। बाद की तारीख चुनें या अलर्ट लगाएँ।',
+    recoveryPrompt: 'पास की तारीख, दूसरी क्लास या ट्रेन और फ्लाइट में से चुनें।',
     greeting: 'नमस्ते! मैं वॉइस यात्रा हूँ। ट्रेन, फ्लाइट बुक कर सकता हूँ। कहाँ चलेंगे?',
     askBookingType: 'क्या आप ट्रेन टिकट बुक करना चाहते हैं या फ्लाइट टिकट?',
     askPassengerCount: 'कितने यात्री यात्रा करेंगे?',
@@ -151,6 +167,14 @@ export const spokenPrompts: Record<Language, Record<string, string | string[]>> 
   },
 
   bn: {
+    recoveryPromptAlt: 'আমি শুনছি। কাছের তারিখ, অন্য ক্লাস বা যাতায়াত বেছে নিন।',
+    turnUnavailable: 'সংযোগ থেকে উত্তর আসেনি। এগোনোর আগে আবার সংযোগ করুন।',
+    replyAgain: 'আমি সাহায্য করতে আছি। আবার বলুন বা একটি বিকল্প চাপুন।',
+    emptyNoRoute: 'এই ডেমোতে {source} থেকে {destination} সরাসরি {mode} নেই। অন্য পথ বা যাতায়াত বেছে নিন।',
+    emptyClass: '{source} থেকে {destination} {mode}-এ এই ক্লাস নেই। অন্য ক্লাস বা যাতায়াত বেছে নিন।',
+    emptySoldOut: '{date} তারিখে {source} থেকে {destination} {class} আসন নেই। অন্য তারিখ বা ক্লাস দেখুন।',
+    emptyWindow: '{date} তারিখের ট্রেন বুকিং এখনও খোলেনি। পরের তারিখ নিন বা অ্যালার্ট দিন।',
+    recoveryPrompt: 'কাছের তারিখ, অন্য ক্লাস, বা ট্রেন-বিমানের মধ্যে বেছে নিন।',
     greeting: 'নমস্কার! আমি ভয়েসযাত্রা। ট্রেন ও ফ্লাইট বুক করতে পারি। কোথায় যেতে চান?',
     askBookingType: 'আপনি কি ট্রেনের টিকিট বুক করতে চান নাকি বিমানের?',
     askPassengerCount: 'কতজন যাত্রী ভ্রমণ করবেন?',
@@ -207,6 +231,14 @@ export const spokenPrompts: Record<Language, Record<string, string | string[]>> 
   },
 
   ta: {
+    recoveryPromptAlt: 'நான் கேட்கிறேன். அருகிலுள்ள தேதி, வேறு வகுப்பு அல்லது பயணத்தைத் தேர்ந்தெடுங்கள்.',
+    turnUnavailable: 'இணைப்பிலிருந்து பதில் வரவில்லை. தொடர்வதற்கு முன் மீண்டும் இணையுங்கள்.',
+    replyAgain: 'உதவ நான் இருக்கிறேன். மீண்டும் சொல்லுங்கள் அல்லது ஒரு விருப்பத்தைத் தேர்ந்தெடுங்கள்.',
+    emptyNoRoute: 'இந்த டெமோவில் {source} முதல் {destination} வரை நேரடி {mode} இல்லை. வேறு வழி அல்லது பயணத்தைத் தேர்ந்தெடுங்கள்.',
+    emptyClass: '{source} முதல் {destination} {mode}-இல் இந்த வகுப்பு இல்லை. வேறு வகுப்பு அல்லது பயணத்தைத் தேர்ந்தெடுங்கள்.',
+    emptySoldOut: '{date} அன்று {source} முதல் {destination} வரை {class} இருக்கைகள் இல்லை. வேறு தேதி அல்லது வகுப்பைத் தேர்ந்தெடுங்கள்.',
+    emptyWindow: '{date}க்கான ரயில் முன்பதிவு இன்னும் திறக்கவில்லை. பின்னர் தேதியைத் தேர்ந்தெடுக்கவும் அல்லது நினைவூட்டலை அமைக்கவும்.',
+    recoveryPrompt: 'அருகிலுள்ள தேதி, வேறு வகுப்பு, அல்லது ரயில்/விமானத்தைத் தேர்ந்தெடுங்கள்.',
     greeting: 'வணக்கம்! நான் வாய்ஸ்யாத்ரா. ரயில், விமானம் முன்பதிவு செய்ய உதவவா? எங்கே செல்லலாம்?',
     askBookingType: 'ரயில் டிக்கெட் புக் செய்ய விரும்புகிறீர்களா அல்லது விமான டிக்கெட்டா?',
     askPassengerCount: 'எத்தனை பயணிகள் பயணம் செய்வார்கள்?',
@@ -263,6 +295,13 @@ export const spokenPrompts: Record<Language, Record<string, string | string[]>> 
   },
 
   te: {
+    recoveryPromptAlt: 'నేను వింటున్నాను. దగ్గరి తేదీ, మరో తరగతి లేదా ప్రయాణాన్ని ఎంచుకోండి.',
+    replyAgain: 'సహాయం చేయడానికి ఉన్నాను. మళ్లీ చెప్పండి లేదా ఒక ఎంపికను నొక్కండి.',
+    emptyNoRoute: 'ఈ డెమోలో {source} నుంచి {destination} వరకు నేరుగా {mode} లేదు. మరో మార్గం లేదా ప్రయాణాన్ని ఎంచుకోండి.',
+    emptyClass: '{source} నుంచి {destination} {mode}లో ఈ తరగతి లేదు. మరో తరగతి లేదా ప్రయాణాన్ని ఎంచుకోండి.',
+    emptySoldOut: '{date}న {source} నుంచి {destination} వరకు {class} సీట్లు లేవు. మరో తేదీ లేదా తరగతిని ఎంచుకోండి.',
+    emptyWindow: '{date}కి రైలు బుకింగ్ ఇంకా ప్రారంభం కాలేదు. తర్వాతి తేదీ ఎంచుకోండి లేదా అలర్ట్ పెట్టండి.',
+    recoveryPrompt: 'దగ్గరి తేదీ, మరో తరగతి, లేదా రైలు/విమానాన్ని ఎంచుకోండి.',
     greeting: 'నమస్కారం! నేను వాయిస్ యాత్రను. రైలు లేదా విమాన టికెట్లు బుక్ చేయగలను. ఎక్కడికి వెళ్లాలి?',
     askBookingType: 'మీరు రైలు టికెట్ బుక్ చేయాలనుకుంటున్నారా లేదా విమాన టికెట్ బుక్ చేయాలనుకుంటున్నారా?',
     askPassengerCount: 'ఎంతమంది ప్రయాణికులు ప్రయాణిస్తారు?',
@@ -319,6 +358,87 @@ export const spokenPrompts: Record<Language, Record<string, string | string[]>> 
   }
 };
 
+// Short, hand-written alternatives keep common prompts conversational while
+// leaving the deterministic controller's on-screen text and decisions intact.
+const conversationalVariants: Partial<Record<Language, Record<string, string[]>>> = {
+  en: {
+    askBookingType: ['Would you like a train or a flight?', 'Are you booking a train or flying?', 'Which would you prefer, train or flight?', 'How would you like to travel: by train or plane?', 'Shall I look for a train or a flight?'],
+    askSource: ['Where will you start your journey?', 'Which station or city are you leaving from?', 'Where are you travelling from?', 'What is your starting city?', 'Where will you be setting off from?'],
+    askDestination: ['Where would you like to travel to?', 'Which city are you heading to?', 'What is your destination?', 'Where should I look for your trip?', 'Which place would you like to reach?'],
+    askDate: ['When would you like to travel?', 'What date should I check?', 'Which day are you planning to leave?', 'When are you thinking of going?', 'What travel date works for you?'],
+    askClassTrain: ['Would you like Sleeper or AC?', 'Which train class should I check: Sleeper or AC?', 'Do you prefer Sleeper or an AC class?', 'Should I look for Sleeper or AC seats?', 'Which sounds better, Sleeper or AC?'],
+    askClassFlight: ['Would you like Economy or Business?', 'Which cabin do you prefer, Economy or Business?', 'Should I look for Economy or Business?', 'Would Economy or Business suit you?', 'Which cabin should I check, Economy or Business?'],
+    askPassengerCount: ['How many people are travelling?', 'How many passengers should I include?', 'How many seats do you need?', 'How many travellers are in your group?', 'How many people should I book for?'],
+    askPassengerCategories: ['How many adults, children and infants?', 'Please tell me the number of adults, children and infants.', 'How many adults and children are travelling?', 'What are the adult, child and infant counts?', 'How many travellers in each age group?'],
+    askTripType: ['Is this one way or a round trip?', 'Will you return on another date?', 'Are you travelling one way or coming back too?', 'Should I book only the onward trip or a return?', 'Do you need a return journey?'],
+    askReturnDate: ['When would you like to return?', 'What date will you come back?', 'Which day should I check for your return?', 'When is your return journey?', 'What is the return travel date?'],
+    chooseTrain: ['Which train would you like?', 'Which option should I select?', 'Would you prefer the first, second or third train?', 'Tell me the train name or option number.', 'Which train works for you?'],
+    chooseFlight: ['Which flight would you like?', 'Which option should I select?', 'Would you prefer the first, second or third flight?', 'Tell me the airline or option number.', 'Which flight works for you?'],
+    askName: ['What is the passenger’s full name?', 'Please tell me the traveller’s name.', 'What name should I enter?', 'May I have the passenger’s full name?', 'Who is travelling? Please say their full name.'],
+    askAge: ['How old is the passenger?', 'What is the traveller’s age?', 'Please tell me the passenger’s age.', 'What age should I enter?', 'How many years old is the passenger?'],
+    askGender: ['What is the passenger’s gender?', 'Please tell me the traveller’s gender.', 'Which gender should I enter for the passenger?', 'How should I record the passenger’s gender?', 'What gender should I select?']
+  },
+  hi: {
+    askBookingType: ['ट्रेन से जाना है या हवाई जहाज़ से?', 'आप ट्रेन बुक करेंगे या फ्लाइट?', 'ट्रेन चाहिए या फ्लाइट?', 'आप ट्रेन से सफ़र करेंगे या विमान से?', 'ट्रेन देखूँ या फ्लाइट?'],
+    askSource: ['आपकी यात्रा कहाँ से शुरू होगी?', 'आप किस शहर या स्टेशन से निकलेंगे?', 'आप कहाँ से चलेंगे?', 'आपका शुरुआती शहर कौन सा है?', 'आप कहाँ से रवाना होंगे?'],
+    askDestination: ['आप किस शहर जाना चाहते हैं?', 'आपकी मंज़िल क्या है?', 'कहाँ जाना है?', 'आप कहाँ पहुँचना चाहेंगे?', 'किस शहर के लिए देखूँ?'],
+    askDate: ['आप कब जाना चाहेंगे?', 'किस तारीख़ की यात्रा देखूँ?', 'आप किस दिन निकलेंगे?', 'आपकी यात्रा की तारीख़ क्या है?', 'कब का टिकट देखना है?'],
+    askClassTrain: ['स्लीपर चाहिए या एसी?', 'ट्रेन में कौन सी क्लास देखूँ, स्लीपर या एसी?', 'आप स्लीपर लेंगे या एसी?', 'स्लीपर सीट देखूँ या एसी?', 'कौन सी क्लास पसंद है, स्लीपर या एसी?'],
+    askClassFlight: ['इकोनॉमी चाहिए या बिज़नेस?', 'आप कौन सी कैबिन पसंद करेंगे, इकोनॉमी या बिज़नेस?', 'इकोनॉमी देखूँ या बिज़नेस?', 'फ्लाइट में इकोनॉमी लेंगे या बिज़नेस?', 'कौन सी कैबिन देखूँ, इकोनॉमी या बिज़नेस?'],
+    askPassengerCount: ['कितने लोग यात्रा करेंगे?', 'कितने यात्रियों के लिए टिकट देखूँ?', 'आपके साथ कितने यात्री हैं?', 'कितनी सीटें चाहिए?', 'कितने लोगों की बुकिंग करनी है?'],
+    askPassengerCategories: ['कितने वयस्क, बच्चे और शिशु हैं?', 'वयस्कों, बच्चों और शिशुओं की संख्या बताइए।', 'कितने बड़े और कितने बच्चे यात्रा करेंगे?', 'हर उम्र के यात्रियों की संख्या क्या है?', 'कितने वयस्क और बच्चे साथ जा रहे हैं?'],
+    askTripType: ['एक तरफ़ की यात्रा है या आना-जाना?', 'क्या वापसी की यात्रा भी चाहिए?', 'सिर्फ़ जाना है या लौटना भी है?', 'क्या वापसी का टिकट भी देखूँ?', 'आप एक तरफ़ जाएंगे या वापस भी आएंगे?'],
+    askReturnDate: ['आप कब लौटना चाहेंगे?', 'वापसी की तारीख़ क्या होगी?', 'किस दिन की वापसी देखूँ?', 'आपकी लौटने की यात्रा कब है?', 'वापसी के लिए कौन सी तारीख़ ठीक है?'],
+    chooseTrain: ['आप कौन सी ट्रेन चुनेंगे?', 'कौन सा विकल्प चुनूँ?', 'पहली, दूसरी या तीसरी ट्रेन पसंद है?', 'ट्रेन का नाम या विकल्प संख्या बताइए।', 'कौन सी ट्रेन आपके लिए ठीक है?'],
+    chooseFlight: ['आप कौन सी फ्लाइट चुनेंगे?', 'कौन सा विकल्प चुनूँ?', 'पहली, दूसरी या तीसरी फ्लाइट पसंद है?', 'एयरलाइन या विकल्प संख्या बताइए।', 'कौन सी फ्लाइट आपके लिए ठीक है?'],
+    askName: ['यात्री का पूरा नाम क्या है?', 'यात्रा करने वाले का नाम बताइए।', 'कौन सा नाम दर्ज करूँ?', 'यात्री का पूरा नाम बता देंगे?', 'कौन यात्रा करेगा? पूरा नाम बताइए।'],
+    askAge: ['यात्री की उम्र कितनी है?', 'यात्रा करने वाले की आयु बताइए।', 'कौन सी उम्र दर्ज करूँ?', 'यात्री कितने साल के हैं?', 'यात्री की उम्र क्या लिखूँ?'],
+    askGender: ['यात्री का लिंग क्या है?', 'यात्रा करने वाले का लिंग बताइए।', 'यात्री के लिए कौन सा लिंग दर्ज करूँ?', 'यात्री का लिंग कैसे दर्ज करूँ?', 'कौन सा लिंग चुनूँ?']
+  },
+  bn: {
+    askBookingType: ['ট্রেনে যাবেন, নাকি বিমানে?', 'ট্রেন বুক করবেন, নাকি ফ্লাইট?', 'কোনটি চাই, ট্রেন না বিমান?', 'রেলে যাবেন, নাকি উড়োজাহাজে?', 'ট্রেনের টিকিট দেখব, না ফ্লাইট?'],
+    askSource: ['আপনার যাত্রা কোথা থেকে শুরু হবে?', 'কোন শহর বা স্টেশন থেকে রওনা দেবেন?', 'কোথা থেকে যাবেন?', 'আপনি কোন শহর থেকে যাত্রা করবেন?', 'কোথা থেকে রওনা হতে চান?'],
+    askDestination: ['কোন শহরে যেতে চান?', 'আপনার গন্তব্য কোথায়?', 'কোথায় যাবেন?', 'কোন শহরে পৌঁছাতে চান?', 'কোথায় যাওয়ার টিকিট দেখব?'],
+    askDate: ['কবে যেতে চান?', 'কোন তারিখের যাত্রা দেখব?', 'কোন দিন রওনা দেবেন?', 'যাত্রার তারিখটি কী?', 'কবে রওনা হতে চান?'],
+    askClassTrain: ['স্লিপার নাকি এসি চান?', 'ট্রেনে কোন ক্লাস দেখব, স্লিপার না এসি?', 'আপনি স্লিপার নেবেন, না এসি?', 'স্লিপার দেখব, নাকি এসি?', 'কোন ক্লাসে যেতে চান, স্লিপার না এসি?'],
+    askClassFlight: ['ইকোনমি নাকি বিজনেস চান?', 'কোন কেবিন পছন্দ, ইকোনমি না বিজনেস?', 'ইকোনমি দেখব, নাকি বিজনেস?', 'ফ্লাইটে ইকোনমি নেবেন, না বিজনেস?', 'কোন কেবিন দেখব, ইকোনমি না বিজনেস?'],
+    askPassengerCount: ['কতজন ভ্রমণ করবেন?', 'কতজন যাত্রীর টিকিট দেখব?', 'আপনার সঙ্গে কতজন আছেন?', 'কতটি আসন লাগবে?', 'কতজনের বুকিং করব?'],
+    askPassengerCategories: ['কতজন প্রাপ্তবয়স্ক, শিশু ও নবজাতক?', 'প্রাপ্তবয়স্ক, শিশু ও নবজাতকের সংখ্যা বলুন।', 'কতজন বড় আর কতজন শিশু যাবেন?', 'বয়স অনুযায়ী যাত্রীর সংখ্যা কত?', 'কতজন প্রাপ্তবয়স্ক ও শিশু যাচ্ছেন?'],
+    askTripType: ['একমুখী যাত্রা, নাকি যাওয়া-আসা?', 'ফেরার যাত্রাও কি লাগবে?', 'শুধু যাবেন, নাকি ফিরেও আসবেন?', 'ফেরার টিকিটও কি দেখব?', 'আপনি একদিকে যাবেন, নাকি ফিরবেনও?'],
+    askReturnDate: ['কবে ফিরতে চান?', 'ফেরার তারিখ কী?', 'কোন দিনের ফেরার যাত্রা দেখব?', 'আপনার ফেরার যাত্রা কবে?', 'ফেরার জন্য কোন তারিখ ঠিক?'],
+    chooseTrain: ['কোন ট্রেনটি নেবেন?', 'কোন বিকল্পটি বেছে নেব?', 'প্রথম, দ্বিতীয় না তৃতীয় ট্রেনটি চান?', 'ট্রেনের নাম বা বিকল্প নম্বর বলুন।', 'কোন ট্রেনটি আপনার সুবিধা?'],
+    chooseFlight: ['কোন ফ্লাইটটি নেবেন?', 'কোন বিকল্পটি বেছে নেব?', 'প্রথম, দ্বিতীয় না তৃতীয় ফ্লাইটটি চান?', 'এয়ারলাইন বা বিকল্প নম্বর বলুন।', 'কোন ফ্লাইটটি আপনার সুবিধা?'],
+    askName: ['যাত্রীর পুরো নাম কী?', 'যিনি ভ্রমণ করবেন তাঁর নাম বলুন।', 'কোন নামটি লিখব?', 'যাত্রীর পুরো নাম বলবেন?', 'কে ভ্রমণ করবেন? পুরো নাম বলুন।'],
+    askAge: ['যাত্রীর বয়স কত?', 'ভ্রমণকারীর বয়স বলুন।', 'কোন বয়সটি লিখব?', 'যাত্রীর বয়স কত বছর?', 'যাত্রীর বয়স কী লিখব?'],
+    askGender: ['যাত্রীর লিঙ্গ কী?', 'ভ্রমণকারীর লিঙ্গ বলুন।', 'যাত্রীর জন্য কোন লিঙ্গটি লিখব?', 'যাত্রীর লিঙ্গ কীভাবে নথিভুক্ত করব?', 'কোন লিঙ্গটি বেছে নেব?']
+  },
+  ta: {
+    askBookingType: ['ரயிலில் செல்லவா, விமானத்தில் செல்லவா?', 'ரயில் பதிவு வேண்டுமா, விமானமா?', 'ரயிலா, விமானமா?', 'ரயிலில் பயணம் செய்யவா, பறந்து செல்லவா?', 'ரயில் டிக்கெட் பார்க்கவா, விமானமா?'],
+    askSource: ['உங்கள் பயணம் எங்கிருந்து தொடங்கும்?', 'எந்த நகரம் அல்லது நிலையத்திலிருந்து புறப்படுவீர்கள்?', 'எங்கிருந்து செல்லப் போகிறீர்கள்?', 'எந்த ஊரிலிருந்து பயணம் தொடங்கும்?', 'எங்கிருந்து புறப்படுவீர்கள்?'],
+    askDestination: ['எந்த நகரத்திற்குச் செல்ல விரும்புகிறீர்கள்?', 'உங்கள் சேருமிடம் எது?', 'எங்கே செல்ல வேண்டும்?', 'எந்த ஊரை அடைய விரும்புகிறீர்கள்?', 'எந்த நகரத்திற்கான பயணத்தைப் பார்க்கலாம்?'],
+    askDate: ['எப்போது பயணம் செய்ய விரும்புகிறீர்கள்?', 'எந்த தேதியைப் பார்க்கலாம்?', 'எந்த நாளில் புறப்படுவீர்கள்?', 'உங்கள் பயணத் தேதி என்ன?', 'எப்போது புறப்பட நினைக்கிறீர்கள்?'],
+    askClassTrain: ['ஸ்லீப்பரா, ஏ.சி.யா?', 'ரயிலில் எந்த வகுப்பு பார்க்கலாம், ஸ்லீப்பரா அல்லது ஏ.சி.யா?', 'ஸ்லீப்பர் வேண்டுமா, ஏ.சி. வேண்டுமா?', 'ஸ்லீப்பர் இருக்கையா, ஏ.சி.யா?', 'எந்த வகுப்பு விருப்பம், ஸ்லீப்பரா அல்லது ஏ.சி.யா?'],
+    askClassFlight: ['எகானமியா, பிசினஸா?', 'எந்த கேபின் விருப்பம், எகானமியா அல்லது பிசினஸா?', 'எகானமி பார்க்கவா, பிசினஸா?', 'விமானத்தில் எகானமி வேண்டுமா, பிசினஸா?', 'எந்த கேபினைப் பார்க்கலாம், எகானமியா அல்லது பிசினஸா?'],
+    askPassengerCount: ['எத்தனை பேர் பயணம் செய்கிறீர்கள்?', 'எத்தனை பயணிகளுக்குப் பார்க்கலாம்?', 'உங்களுடன் எத்தனை பேர் வருகிறார்கள்?', 'எத்தனை இருக்கைகள் வேண்டும்?', 'எத்தனை பேருக்கு பதிவு செய்ய வேண்டும்?'],
+    askPassengerCategories: ['எத்தனை பெரியவர்கள், குழந்தைகள், கைக்குழந்தைகள்?', 'பெரியவர்கள், குழந்தைகள், கைக்குழந்தைகளின் எண்ணிக்கையைச் சொல்லுங்கள்.', 'எத்தனை பெரியவர்கள், எத்தனை குழந்தைகள்?', 'வயது வகைப்படி பயணிகள் எத்தனை பேர்?', 'எத்தனை பெரியவர்களும் குழந்தைகளும் வருகிறார்கள்?'],
+    askTripType: ['ஒருவழிப் பயணமா அல்லது சென்று திரும்புவதா?', 'திரும்பும் பயணமும் வேண்டுமா?', 'செல்வது மட்டும் தானா, திரும்பவும் வருவீர்களா?', 'திரும்பும் டிக்கெட்டையும் பார்க்கவா?', 'ஒருவழியாகச் செல்வீர்களா, திரும்பியும் வருவீர்களா?'],
+    askReturnDate: ['எப்போது திரும்ப விரும்புகிறீர்கள்?', 'திரும்பும் தேதி என்ன?', 'எந்த நாளுக்குத் திரும்பும் பயணத்தைப் பார்க்கலாம்?', 'உங்கள் திரும்பும் பயணம் எப்போது?', 'திரும்ப எந்த தேதி சரியாக இருக்கும்?'],
+    chooseTrain: ['எந்த ரயிலைத் தேர்வு செய்கிறீர்கள்?', 'எந்த விருப்பத்தைத் தேர்வு செய்யலாம்?', 'முதல், இரண்டாவது அல்லது மூன்றாவது ரயிலா?', 'ரயில் பெயர் அல்லது விருப்ப எண்ணைச் சொல்லுங்கள்.', 'எந்த ரயில் உங்களுக்கு ஏற்றது?'],
+    chooseFlight: ['எந்த விமானத்தைத் தேர்வு செய்கிறீர்கள்?', 'எந்த விருப்பத்தைத் தேர்வு செய்யலாம்?', 'முதல், இரண்டாவது அல்லது மூன்றாவது விமானமா?', 'விமான நிறுவனம் அல்லது விருப்ப எண்ணைச் சொல்லுங்கள்.', 'எந்த விமானம் உங்களுக்கு ஏற்றது?'],
+    askName: ['பயணியின் முழுப் பெயர் என்ன?', 'பயணம் செய்பவரின் பெயரைச் சொல்லுங்கள்.', 'எந்தப் பெயரை உள்ளிடலாம்?', 'பயணியின் முழுப் பெயரைச் சொல்ல முடியுமா?', 'யார் பயணம் செய்கிறார்கள்? முழுப் பெயரைச் சொல்லுங்கள்.'],
+    askAge: ['பயணியின் வயது என்ன?', 'பயணம் செய்பவரின் வயதைச் சொல்லுங்கள்.', 'எந்த வயதை உள்ளிடலாம்?', 'பயணிக்கு எத்தனை வயது?', 'பயணியின் வயதை எப்படிப் பதிவு செய்யலாம்?'],
+    askGender: ['பயணியின் பாலினம் என்ன?', 'பயணம் செய்பவரின் பாலினத்தைச் சொல்லுங்கள்.', 'பயணிக்கு எந்தப் பாலினத்தைப் பதிவு செய்யலாம்?', 'பயணியின் பாலினத்தை எப்படிப் பதிவு செய்யலாம்?', 'எந்தப் பாலினத்தைத் தேர்வு செய்யலாம்?']
+  },
+  te: {
+    askBookingType: ['రైలులో వెళ్లాలా, విమానంలో వెళ్లాలా?', 'రైలు టికెట్ కావాలా, విమానమా?', 'రైలా, విమానమా?'],
+    askSource: ['మీ ప్రయాణం ఎక్కడి నుంచి మొదలవుతుంది?', 'ఏ నగరం లేదా స్టేషన్ నుంచి బయలుదేరుతారు?', 'ఎక్కడి నుంచి వెళ్తారు?'],
+    askDestination: ['ఏ నగరానికి వెళ్లాలనుకుంటున్నారు?', 'మీ గమ్యం ఎక్కడ?', 'ఎక్కడికి వెళ్లాలి?'],
+    askDate: ['ఎప్పుడు ప్రయాణించాలనుకుంటున్నారు?', 'ఏ తేదీ చూడాలి?', 'ఏ రోజు బయలుదేరుతారు?'],
+    askClassTrain: ['స్లీపరా, ఏసీనా?', 'రైలులో ఏ క్లాస్ చూడాలి, స్లీపరా లేదా ఏసీనా?', 'స్లీపర్ కావాలా, ఏసీ కావాలా?'],
+    askClassFlight: ['ఎకానమీనా, బిజినెస్‌నా?', 'ఏ క్యాబిన్ కావాలి, ఎకానమీనా లేదా బిజినెస్‌నా?', 'ఎకానమీ చూడాలా, బిజినెస్‌నా?']
+  }
+};
+
 export const prompts: Record<Language, Record<string, string>> = {
   en: {
     welcome: 'Your journey, in your words.',
@@ -358,6 +478,7 @@ export const prompts: Record<Language, Record<string, string>> = {
     languageName: 'English',
 
     options: 'Choose an option',
+    nextDay: 'next day',
     confirm: 'Confirm and book',
     edit: 'Edit',
     copy: 'Copy PNR',
@@ -388,6 +509,7 @@ export const prompts: Record<Language, Record<string, string>> = {
     paymentPrompt: 'Total fare is {fare} rupees. Please confirm payment via UPI or card.',
     paymentSuccess: 'Payment verified! Your ticket is confirmed. PNR: {pnr}.',
     paymentFailed: 'Payment failed. Would you like to retry?',
+    paymentDataOnScreen: 'Enter payment details on screen. Never say card or account details aloud.',
     correctionConfirm: 'Updated {field} to {value}.',
     route: '{source} to {destination}, {date}. Correct?',
     askSource: 'Where are you starting from?',
@@ -464,6 +586,7 @@ export const prompts: Record<Language, Record<string, string>> = {
     languageName: 'हिन्दी',
 
     options: 'विकल्प चुनें',
+    nextDay: 'अगले दिन',
     confirm: 'पुष्टि करें और बुक करें',
     edit: 'बदलें',
     copy: 'पीएनआर कॉपी करें',
@@ -494,6 +617,7 @@ export const prompts: Record<Language, Record<string, string>> = {
     paymentPrompt: 'कुल किराया {fare} रुपये है। यूपीआई या कार्ड से भुगतान करें।',
     paymentSuccess: 'भुगतान सफल रहा! आपकी टिकट बुक हो गई। पीएनआर: {pnr}',
     paymentFailed: 'भुगतान विफल रहा। क्या पुनः प्रयास करेंगे?',
+    paymentDataOnScreen: 'भुगतान का विवरण स्क्रीन पर भरें। कार्ड या खाते का विवरण बोलकर न बताएं।',
     correctionConfirm: '{field} बदलकर {value} कर दिया गया है।',
     route: '{source} से {destination}, {date}। सही है ना?',
     askSource: 'आप कहाँ से यात्रा शुरू करेंगे?',
@@ -570,6 +694,7 @@ export const prompts: Record<Language, Record<string, string>> = {
     languageName: 'বাংলা',
 
     options: 'বিকল্প বেছে নিন',
+    nextDay: 'পরের দিন',
     confirm: 'নিশ্চিত করুন ও বুক করুন',
     edit: 'পরিবর্তন করুন',
     copy: 'পিএনআর কপি করুন',
@@ -600,6 +725,7 @@ export const prompts: Record<Language, Record<string, string>> = {
     paymentPrompt: 'মোট ভাড়া {fare} টাকা। ইউপিআই বা কার্ড দিয়ে পেমেন্ট করুন।',
     paymentSuccess: 'পেমেন্ট সফল হয়েছে! টিকিট বুকিং সম্পন্ন। পিএনআর: {pnr}',
     paymentFailed: 'পেমেন্ট করা যায়নি। আবার চেষ্টা করবেন?',
+    paymentDataOnScreen: 'পেমেন্টের তথ্য স্ক্রিনে লিখুন। কার্ড বা অ্যাকাউন্টের তথ্য মুখে বলবেন না।',
     correctionConfirm: '{field} পরিবর্তন করে {value} করা হয়েছে।',
     route: '{source} থেকে {destination}, {date}। ঠিক তো?',
     askSource: 'কোথা থেকে যাত্রা শুরু করবেন?',
@@ -676,6 +802,7 @@ export const prompts: Record<Language, Record<string, string>> = {
     languageName: 'தமிழ்',
 
     options: 'விருப்பத்தைத் தேர்வு செய்க',
+    nextDay: 'அடுத்த நாள்',
     confirm: 'உறுதி செய்து முன்பதிவு செய்',
     edit: 'திருத்து',
     copy: 'PNR நகலெடு',
@@ -706,6 +833,7 @@ export const prompts: Record<Language, Record<string, string>> = {
     paymentPrompt: 'மொத்த கட்டணம் {fare} ரூபாய். UPI அல்லது கார்டு மூலம் செலுத்தவும்.',
     paymentSuccess: 'கட்டணம் செலுத்தப்பட்டது! டிக்கெட் உறுதியானது. PNR: {pnr}',
     paymentFailed: 'கட்டணம் செலுத்த முடியவில்லை. மீண்டும் முயற்சிக்கவா?',
+    paymentDataOnScreen: 'கட்டண விவரங்களைத் திரையில் உள்ளிடுங்கள். அட்டை அல்லது கணக்கு விவரங்களைச் சொல்ல வேண்டாம்.',
     correctionConfirm: '{field} {value} என மாற்றப்பட்டது.',
     route: '{source} முதல் {destination}, {date}. சரியா?',
     askSource: 'எங்கிருந்து புறப்படுகிறீர்கள்?',
@@ -782,6 +910,7 @@ export const prompts: Record<Language, Record<string, string>> = {
     languageName: 'తెలుగు',
 
     options: 'ఎంపికను ఎంచుకోండి',
+    nextDay: 'మరుసటి రోజు',
     confirm: 'ధృవీకరించి బుక్ చేయండి',
     edit: 'మార్చు',
     copy: 'PNR కాపీ చేయండి',
@@ -812,6 +941,7 @@ export const prompts: Record<Language, Record<string, string>> = {
     paymentPrompt: 'మొత్తం ఛార్జీ {fare} రూపాయలు. UPI లేదా కార్డు ద్వారా చెల్లించండి.',
     paymentSuccess: 'చెల్లింపు పూర్తయింది! టికెట్ ధృవీకరించబడింది. PNR: {pnr}',
     paymentFailed: 'చెల్లింపు విఫలమైంది. మళ్ళీ ప్రయత్నించాలా?',
+    paymentDataOnScreen: 'చెల్లింపు వివరాలను స్క్రీన్‌పై నమోదు చేయండి. కార్డ్ లేదా ఖాతా వివరాలు చెప్పవద్దు.',
     correctionConfirm: '{field} {value} గా మార్చబడింది.',
     route: '{source} నుండి {destination}, {date}. సరియైనదేనా?',
     askSource: 'మీరు ఎక్కడి నుండి బయలుదేరాలనుకుంటున్నారు?',
@@ -848,6 +978,154 @@ export const prompts: Record<Language, Record<string, string>> = {
     sttFallback: 'వాయిస్ గుర్తింపు అందుబాటులో లేదు. కింద టైప్ చేయండి.',
     wrongDate: 'క్షమించండి. ఏ తేదీన ప్రయాణించాలి?',
     fareBadge: 'డెమో: సిమ్యులేటెడ్ ప్రయాణ డేటా'
+  }
+};
+
+const dialogRecoveryPrompts: Partial<Record<Language, Record<string, string>>> = {
+  en: {
+    recoveryPromptAlt: "I'm still with you. Try a nearby date, class, or travel mode.",
+    replyAgain: 'I’m here to help. Say that once more, or tap one of the choices.',
+    dateRangePrompt: 'I’ll check {start} through {end}. Which day works for you?',
+    originAck: 'Got it, {facts}.', originRetry: 'Where will you be leaving from? For example, Kolkata or Mumbai.',
+    originChips: 'Which city should I use as your starting point? Choose one below.', originDefault: 'Shall I use {station}?',
+    originRange: 'Got it, {range}. I’ll check {range} once I know where you’re leaving from. Choose an origin below.',
+    switchTrainAck: 'Sure, trains it is.', switchFlightAck: 'Sure, flights it is.', switchConfirmQuestion: 'Is that correct?',
+    languageSwitched: 'Okay, I’ll speak in English now.', dateRangeResults: 'Got it, {start} to {end}. I found the day-by-day options.',
+    emptyNoRoute: 'I don’t have direct {mode} from {source} to {destination} in this demo. Try another route or travel mode.',
+    emptyClass: 'That class isn’t listed for {mode} from {source} to {destination}. Try another class or travel mode.',
+    emptySoldOut: 'No {class} seats from {source} to {destination} on {date}. Try another date or class.',
+    emptyWindow: 'Train booking for {date} isn’t open yet. Try a later date or set an alert.',
+    recoveryPrompt: 'Try a nearby date, another class, or switch between trains and flights.',
+    routeSameOrigin: "You're already going to {station}. Where are you leaving from?",
+    routeSameDestination: "You're already leaving from {station}. Where would you like to go?",
+    routeSameStation: 'Your start and destination are both {station}. Choose a different starting station.',
+    switchToFlightClass: 'Okay, switching to flights. {source} to {destination}, {date}, {passengers} passenger. Which cabin: Economy or Business?',
+    switchToTrainClass: 'Okay, switching to trains. {source} to {destination}, {date}, {passengers} passenger. Which class: Sleeper or AC?',
+    incompleteMode: 'I only caught “{heard}”. Train or flight?',
+    askModeAgain: 'I noted {source} to {destination}. Please choose train or flight.', askModeChoices: 'Choose one: train or flight. You can tap a choice.', askModeStartOver: 'Train or flight? Tap one, or say go back or start over.', askModeStartOver2: 'I still need the travel type: train or flight. Tap one, go back, or start over.',
+    passengerCountOnly: 'Just you, or more people? For example: one, two, or three people.',
+    passengerCountRetry: 'How many people? For example: one, two, or three.',
+    passengerCountChoices: 'Choose one of these: one, two, or three people.',
+    passengerCountDefault: 'Shall I choose one passenger? Say yes or tap a choice. You can go back or start over.'
+    ,classRetry: 'Which class would you like? For example: Sleeper or AC.',
+    classChoices: 'Choose one: Sleeper, 3AC, 2AC, or 1AC.',
+    classDefault: 'Shall I choose Sleeper? Say yes or tap a choice. You can go back or start over.',
+    classRetryFlight: 'Which cabin would you like? For example: Economy or Business.', classChoicesFlight: 'Choose one cabin: Economy or Business.', classDefaultFlight: 'Shall I choose Economy? Say yes or tap a choice. You can go back or start over.', incompleteClass: 'I only caught “{heard}”. Please finish your choice: Economy or Business.'
+  },
+  hi: {
+    recoveryPromptAlt: 'मैं यहीं हूँ। पास की तारीख, दूसरी क्लास या यात्रा का साधन चुनें।',
+    replyAgain: 'मैं मदद के लिए यहीं हूँ। फिर से कहें या कोई विकल्प दबाएँ।',
+    dateRangePrompt: 'मैं {start} से {end} तक देखता हूँ। कौन-सा दिन ठीक रहेगा?',
+    originAck: 'समझ गया, {facts}।', originRetry: 'आप कहाँ से निकलेंगे? जैसे, कोलकाता या मुंबई।',
+    originChips: 'शुरुआती शहर कौन-सा रखें? नीचे से चुनें।', originDefault: 'क्या {station} से शुरू करूँ?',
+    originRange: 'समझ गया, {range}। कहाँ से निकलेंगे, यह बताते ही मैं {range} की जाँच करूँगा। नीचे से शहर चुनें।',
+    switchTrainAck: 'ज़रूर, अब ट्रेन देखते हैं।', switchFlightAck: 'ज़रूर, अब फ्लाइट देखते हैं।', switchConfirmQuestion: 'क्या यह सही है?',
+    languageSwitched: 'ठीक है, अब मैं हिंदी में बात करूँगा।', dateRangeResults: 'समझ गया, {start} से {end} तक। हर दिन के विकल्प मिल गए हैं।',
+    emptyNoRoute: 'इस डेमो में {source} से {destination} तक सीधी {mode} नहीं है। दूसरा रास्ता या यात्रा का साधन चुनें।',
+    emptyClass: '{source} से {destination} की {mode} में यह क्लास नहीं है। दूसरी क्लास या साधन चुनें।',
+    emptySoldOut: '{date} को {source} से {destination} तक {class} सीटें नहीं हैं। दूसरी तारीख या क्लास चुनें।',
+    emptyWindow: '{date} की ट्रेन बुकिंग अभी नहीं खुली है। बाद की तारीख चुनें या अलर्ट लगाएँ।',
+    recoveryPrompt: 'पास की तारीख, दूसरी क्लास या ट्रेन और फ्लाइट में से चुनें।',
+    routeSameOrigin: 'आप {station} जा रहे हैं। आप कहाँ से निकलेंगे?',
+    routeSameDestination: 'आप {station} से निकल रहे हैं। कहाँ जाना है?',
+    routeSameStation: 'शुरुआत और मंज़िल दोनों {station} हैं। कृपया अलग शुरुआती स्टेशन चुनें।',
+    switchToFlightClass: 'ठीक है, अब उड़ानें देखते हैं। {source} से {destination}, {date}, {passengers} यात्री। इकोनॉमी या बिज़नेस?',
+    switchToTrainClass: 'ठीक है, अब ट्रेन देखते हैं। {source} से {destination}, {date}, {passengers} यात्री। स्लीपर या एसी?',
+    incompleteMode: 'मैंने सिर्फ़ “{heard}” सुना। ट्रेन या फ्लाइट?',
+    askModeAgain: 'मैंने {source} से {destination} नोट किया। ट्रेन या फ्लाइट चुनें।', askModeChoices: 'एक चुनें: ट्रेन या फ्लाइट। विकल्प दबा सकते हैं।', askModeStartOver: 'ट्रेन या फ्लाइट? विकल्प दबाएँ, पीछे जाएँ या फिर से शुरू करें।', askModeStartOver2: 'यात्रा का प्रकार चुनें: ट्रेन या फ्लाइट। विकल्प दबाएँ, पीछे जाएँ या फिर से शुरू करें।',
+    passengerCountOnly: 'सिर्फ़ आप या और लोग भी? जैसे: एक, दो या तीन यात्री।',
+    passengerCountRetry: 'कितने लोग? जैसे: एक, दो या तीन यात्री।',
+    passengerCountChoices: 'इनमें से चुनें: एक, दो या तीन यात्री।',
+    passengerCountDefault: 'क्या एक यात्री चुनूँ? हाँ कहें या विकल्प दबाएँ। पीछे जाएँ या फिर से शुरू करें।'
+    ,classRetry: 'कौन-सी क्लास चाहिए? जैसे: स्लीपर या एसी।',
+    classChoices: 'चुनें: स्लीपर, 3 एसी, 2 एसी या 1 एसी।',
+    classDefault: 'क्या स्लीपर चुनूँ? हाँ कहें या विकल्प दबाएँ। पीछे जाएँ या फिर से शुरू करें।',
+    classRetryFlight: 'कौन-सी केबिन चाहिए? जैसे: इकोनॉमी या बिज़नेस।', classChoicesFlight: 'एक चुनें: इकोनॉमी या बिज़नेस।', classDefaultFlight: 'क्या इकोनॉमी चुनूँ? हाँ कहें या विकल्प दबाएँ। पीछे जाएँ या फिर से शुरू करें।', incompleteClass: 'मैंने सिर्फ़ “{heard}” सुना। इकोनॉमी या बिज़नेस में से चुनें।'
+  },
+  bn: {
+    recoveryPromptAlt: 'আমি শুনছি। কাছের তারিখ, অন্য ক্লাস বা যাতায়াত বেছে নিন।',
+    replyAgain: 'আমি সাহায্য করতে আছি। আবার বলুন বা একটি বিকল্প চাপুন।',
+    dateRangePrompt: 'আমি {start} থেকে {end} পর্যন্ত দেখছি। কোন দিনটি আপনার জন্য ঠিক?',
+    originAck: 'বুঝেছি, {facts}।', originRetry: 'আপনি কোথা থেকে রওনা দেবেন? যেমন, কলকাতা বা মুম্বই।',
+    originChips: 'শুরুর শহর কোনটি হবে? নিচে একটি বেছে নিন।', originDefault: '{station} থেকে শুরু করব?',
+    originRange: 'বুঝেছি, {range}। কোথা থেকে যাবেন জানালে {range} খুঁজব। নিচে শুরুর শহর বেছে নিন।',
+    switchTrainAck: 'ঠিক আছে, ট্রেনই দেখছি।', switchFlightAck: 'ঠিক আছে, বিমান দেখছি।', switchConfirmQuestion: 'এটা কি ঠিক?',
+    languageSwitched: 'ঠিক আছে, এবার বাংলায় বলব।', dateRangeResults: 'বুঝেছি, {start} থেকে {end} পর্যন্ত। প্রতিদিনের বিকল্প পেয়েছি।',
+    emptyNoRoute: 'এই ডেমোতে {source} থেকে {destination} সরাসরি {mode} নেই। অন্য পথ বা যাতায়াত বেছে নিন।',
+    emptyClass: '{source} থেকে {destination} {mode}-এ এই ক্লাস নেই। অন্য ক্লাস বা যাতায়াত বেছে নিন।',
+    emptySoldOut: '{date} তারিখে {source} থেকে {destination} {class} আসন নেই। অন্য তারিখ বা ক্লাস দেখুন।',
+    emptyWindow: '{date} তারিখের ট্রেন বুকিং এখনও খোলেনি। পরের তারিখ নিন বা অ্যালার্ট দিন।',
+    recoveryPrompt: 'কাছের তারিখ, অন্য ক্লাস, বা ট্রেন-বিমানের মধ্যে বেছে নিন।',
+    routeSameOrigin: 'আপনি {station} যাচ্ছেন। কোথা থেকে রওনা দেবেন?',
+    routeSameDestination: 'আপনি {station} থেকে রওনা দিচ্ছেন। কোথায় যাবেন?',
+    routeSameStation: 'শুরু ও গন্তব্য দুটোই {station}। অন্য একটি শুরুর স্টেশন বেছে নিন।',
+    switchToFlightClass: 'ঠিক আছে, এবার বিমান দেখি। {source} থেকে {destination}, {date}, {passengers} জন। ইকোনমি না বিজনেস?',
+    switchToTrainClass: 'ঠিক আছে, এবার ট্রেন দেখি। {source} থেকে {destination}, {date}, {passengers} জন। স্লিপার না এসি?',
+    incompleteMode: 'আমি শুধু “{heard}” শুনেছি। ট্রেন না বিমান?',
+    askModeAgain: '{source} থেকে {destination} বুঝেছি। ট্রেন না বিমান বেছে নিন।', askModeChoices: 'একটি বেছে নিন: ট্রেন বা বিমান। বিকল্প চাপতে পারেন।', askModeStartOver: 'ট্রেন না বিমান? বিকল্প চাপুন, পিছনে যান বা আবার শুরু করুন।', askModeStartOver2: 'যাত্রার ধরন দরকার: ট্রেন বা বিমান। বিকল্প চাপুন, পিছনে যান বা আবার শুরু করুন।',
+    passengerCountOnly: 'শুধু আপনি, নাকি আরও কেউ? যেমন: এক, দুই বা তিনজন।',
+    passengerCountRetry: 'কতজন? যেমন: এক, দুই বা তিনজন।',
+    passengerCountChoices: 'বেছে নিন: এক, দুই বা তিনজন।',
+    passengerCountDefault: 'একজন বেছে নেব? হ্যাঁ বলুন বা বিকল্প চাপুন। পিছনে যান বা আবার শুরু করুন।'
+    ,classRetry: 'কোন ক্লাস চান? যেমন: স্লিপার বা এসি।',
+    classChoices: 'বেছে নিন: স্লিপার, 3AC, 2AC বা 1AC।',
+    classDefault: 'স্লিপার বেছে নেব? হ্যাঁ বলুন বা বিকল্প চাপুন। পিছনে যান বা আবার শুরু করুন।',
+    classRetryFlight: 'কোন কেবিন চান? যেমন: ইকোনমি বা বিজনেস।', classChoicesFlight: 'বেছে নিন: ইকোনমি বা বিজনেস।', classDefaultFlight: 'ইকোনমি বেছে নেব? হ্যাঁ বলুন বা বিকল্প চাপুন। পিছনে যান বা আবার শুরু করুন।', incompleteClass: 'আমি শুধু “{heard}” শুনেছি। ইকোনমি বা বিজনেস বলুন।'
+  },
+  ta: {
+    recoveryPromptAlt: 'நான் கேட்கிறேன். அருகிலுள்ள தேதி, வேறு வகுப்பு அல்லது பயணத்தைத் தேர்ந்தெடுங்கள்.',
+    replyAgain: 'உதவ நான் இருக்கிறேன். மீண்டும் சொல்லுங்கள் அல்லது ஒரு விருப்பத்தைத் தேர்ந்தெடுங்கள்.',
+    dateRangePrompt: '{start} முதல் {end} வரை பார்க்கிறேன். எந்த நாள் உங்களுக்கு ஏற்றது?',
+    originAck: 'சரி, {facts}.', originRetry: 'எங்கிருந்து புறப்படுவீர்கள்? உதாரணம், கொல்கத்தா அல்லது மும்பை.',
+    originChips: 'தொடங்கும் நகரத்தைத் தேர்ந்தெடுங்கள். கீழே ஒன்றைத் தட்டுங்கள்.', originDefault: '{station}லிருந்து தொடங்கலாமா?',
+    originRange: 'சரி, {range}. புறப்படும் இடத்தைச் சொன்னதும் {range} தேதிகளைப் பார்ப்பேன். கீழே நகரத்தைத் தேர்ந்தெடுங்கள்.',
+    switchTrainAck: 'சரி, ரயில்களைப் பார்க்கலாம்.', switchFlightAck: 'சரி, விமானங்களைப் பார்க்கலாம்.', switchConfirmQuestion: 'இது சரிதானா?',
+    languageSwitched: 'சரி, இனி தமிழில் பேசுகிறேன்.', dateRangeResults: 'சரி, {start} முதல் {end} வரை. ஒவ்வொரு நாளுக்குமான தேர்வுகள் கிடைத்துள்ளன.',
+    emptyNoRoute: 'இந்த டெமோவில் {source} முதல் {destination} வரை நேரடி {mode} இல்லை. வேறு வழி அல்லது பயணத்தைத் தேர்ந்தெடுங்கள்.',
+    emptyClass: '{source} முதல் {destination} {mode}-இல் இந்த வகுப்பு இல்லை. வேறு வகுப்பு அல்லது பயணத்தைத் தேர்ந்தெடுங்கள்.',
+    emptySoldOut: '{date} அன்று {source} முதல் {destination} வரை {class} இருக்கைகள் இல்லை. வேறு தேதி அல்லது வகுப்பைத் தேர்ந்தெடுங்கள்.',
+    emptyWindow: '{date}க்கான ரயில் முன்பதிவு இன்னும் திறக்கவில்லை. பின்னர் தேதியைத் தேர்ந்தெடுக்கவும் அல்லது நினைவூட்டலை அமைக்கவும்.',
+    recoveryPrompt: 'அருகிலுள்ள தேதி, வேறு வகுப்பு, அல்லது ரயில்/விமானத்தைத் தேர்ந்தெடுங்கள்.',
+    routeSameOrigin: 'நீங்கள் {station} செல்கிறீர்கள். எங்கிருந்து புறப்படுவீர்கள்?',
+    routeSameDestination: 'நீங்கள் {station} இலிருந்து புறப்படுகிறீர்கள். எங்கு செல்ல விரும்புகிறீர்கள்?',
+    routeSameStation: 'தொடக்கமும் சேருமிடமும் {station} ஆக உள்ளன. வேறு தொடக்க நிலையத்தைத் தேர்ந்தெடுங்கள்.',
+    switchToFlightClass: 'சரி, விமானங்களுக்கு மாறுகிறேன். {source} முதல் {destination}, {date}, {passengers} பயணி. எகானமி அல்லது பிசினஸ்?',
+    switchToTrainClass: 'சரி, ரயில்களுக்கு மாறுகிறேன். {source} முதல் {destination}, {date}, {passengers} பயணி. ஸ்லீப்பர் அல்லது ஏசி?',
+    incompleteMode: '“{heard}” மட்டும் கேட்டது. ரயிலா விமானமா?',
+    askModeAgain: '{source} முதல் {destination} என்று புரிந்தது. ரயிலா விமானமா தேர்வு செய்யுங்கள்.', askModeChoices: 'ஒன்றைத் தேர்வு செய்யுங்கள்: ரயில் அல்லது விமானம். தேர்வைத் தட்டலாம்.', askModeStartOver: 'ரயிலா விமானமா? தேர்வைத் தட்டுங்கள், பின்னால் செல்லுங்கள் அல்லது புதிதாகத் தொடங்குங்கள்.', askModeStartOver2: 'பயண வகையைத் தேர்வு செய்யுங்கள்: ரயில் அல்லது விமானம். பின்னால் செல்லலாம் அல்லது புதிதாகத் தொடங்கலாம்.',
+    passengerCountOnly: 'நீங்கள் மட்டும் தானா, வேறு யாராவது உள்ளார்களா? ஒன்று, இரண்டு அல்லது மூன்று என்று சொல்லுங்கள்.',
+    passengerCountRetry: 'எத்தனை பேர்? உதாரணம்: ஒன்று, இரண்டு அல்லது மூன்று.',
+    passengerCountChoices: 'ஒன்று, இரண்டு அல்லது மூன்றில் ஒன்றைத் தேர்வு செய்யுங்கள்.',
+    passengerCountDefault: 'ஒரு பயணியைத் தேர்வு செய்யவா? ஆம் சொல்லுங்கள் அல்லது தேர்வைத் தட்டுங்கள். பின்னால் செல்லலாம் அல்லது புதிதாகத் தொடங்கலாம்.'
+    ,classRetry: 'எந்த வகுப்பு வேண்டும்? உதாரணம்: ஸ்லீப்பர் அல்லது ஏசி.',
+    classChoices: 'ஒன்றைத் தேர்வு செய்யுங்கள்: ஸ்லீப்பர், 3AC, 2AC அல்லது 1AC.',
+    classDefault: 'ஸ்லீப்பரைத் தேர்வு செய்யவா? ஆம் சொல்லுங்கள் அல்லது தேர்வைத் தட்டுங்கள். பின்னால் செல்லலாம் அல்லது புதிதாகத் தொடங்கலாம்.',
+    classRetryFlight: 'எந்த கேபின் வேண்டும்? உதாரணம்: எகானமி அல்லது பிசினஸ்.', classChoicesFlight: 'ஒன்றைத் தேர்வு செய்யுங்கள்: எகானமி அல்லது பிசினஸ்.', classDefaultFlight: 'எகானமியைத் தேர்வு செய்யவா? ஆம் சொல்லுங்கள் அல்லது தேர்வைத் தட்டுங்கள். பின்னால் செல்லலாம் அல்லது புதிதாகத் தொடங்கலாம்.', incompleteClass: '“{heard}” மட்டும் கேட்டது. எகானமி அல்லது பிசினஸ் என்று சொல்லுங்கள்.'
+  },
+  te: {
+    recoveryPromptAlt: 'నేను వింటున్నాను. దగ్గరి తేదీ, మరో తరగతి లేదా ప్రయాణాన్ని ఎంచుకోండి.',
+    replyAgain: 'సహాయం చేయడానికి ఉన్నాను. మళ్లీ చెప్పండి లేదా ఒక ఎంపికను నొక్కండి.',
+    dateRangePrompt: '{start} నుంచి {end} వరకు చూస్తాను. మీకు ఏ రోజు సరిపోతుంది?',
+    emptyNoRoute: 'ఈ డెమోలో {source} నుంచి {destination} వరకు నేరుగా {mode} లేదు. మరో మార్గం లేదా ప్రయాణాన్ని ఎంచుకోండి.',
+    emptyClass: '{source} నుంచి {destination} {mode}లో ఈ తరగతి లేదు. మరో తరగతి లేదా ప్రయాణాన్ని ఎంచుకోండి.',
+    emptySoldOut: '{date}న {source} నుంచి {destination} వరకు {class} సీట్లు లేవు. మరో తేదీ లేదా తరగతిని ఎంచుకోండి.',
+    emptyWindow: '{date}కి రైలు బుకింగ్ ఇంకా ప్రారంభం కాలేదు. తర్వాతి తేదీ ఎంచుకోండి లేదా అలర్ట్ పెట్టండి.',
+    recoveryPrompt: 'దగ్గరి తేదీ, మరో తరగతి, లేదా రైలు/విమానాన్ని ఎంచుకోండి.',
+    routeSameOrigin: 'మీరు {station} వెళ్తున్నారు. ఎక్కడి నుంచి బయలుదేరుతారు?',
+    routeSameDestination: 'మీరు {station} నుంచి బయలుదేరుతున్నారు. ఎక్కడికి వెళ్లాలి?',
+    routeSameStation: 'ప్రారంభం, గమ్యం రెండూ {station}. వేరే ప్రారంభ స్టేషన్‌ను ఎంచుకోండి.',
+    switchToFlightClass: 'సరే, విమానాలకు మారుతున్నాను. {source} నుంచి {destination}, {date}, {passengers} ప్రయాణికుడు. ఎకానమీ లేదా బిజినెస్?',
+    switchToTrainClass: 'సరే, రైళ్లకు మారుతున్నాను. {source} నుంచి {destination}, {date}, {passengers} ప్రయాణికుడు. స్లీపర్ లేదా ఏసీ?',
+    incompleteMode: '“{heard}” మాత్రమే విన్నాను. రైలా లేదా విమానమా?',
+    askModeAgain: '{source} నుంచి {destination} అని గుర్తించాను. రైలు లేదా విమానం ఎంచుకోండి.', askModeChoices: 'ఎంచుకోండి: రైలు లేదా విమానం. ఎంపికను నొక్కవచ్చు.', askModeStartOver: 'రైలా లేదా విమానమా? వెనక్కి వెళ్లండి లేదా మొదలుపెట్టండి.', askModeStartOver2: 'ప్రయాణ రకాన్ని ఎంచుకోండి: రైలు లేదా విమానం. వెనక్కి వెళ్లండి లేదా మొదలుపెట్టండి.',
+    passengerCountOnly: 'మీరు ఒక్కరేనా, లేక మరెవరైనా ఉన్నారా? ఒకటి, రెండు లేదా ముగ్గురు అని చెప్పండి.',
+    passengerCountRetry: 'ఎంతమంది? ఉదాహరణ: ఒకరు, ఇద్దరు లేదా ముగ్గురు.',
+    passengerCountChoices: 'ఒకటి, రెండు లేదా ముగ్గురిలో ఎంచుకోండి.',
+    passengerCountDefault: 'ఒక ప్రయాణికుడిని ఎంచుకోవాలా? అవును చెప్పండి లేదా ఎంచుకోండి. వెనక్కి వెళ్లండి లేదా మొదలుపెట్టండి.'
+    ,classRetry: 'ఏ తరగతి కావాలి? ఉదాహరణ: స్లీపర్ లేదా ఏసీ.',
+    classChoices: 'ఎంచుకోండి: స్లీపర్, 3AC, 2AC లేదా 1AC.',
+    classDefault: 'స్లీపర్ ఎంచుకోవాలా? అవును చెప్పండి లేదా ఎంచుకోండి. వెనక్కి వెళ్లండి లేదా మొదలుపెట్టండి.',
+    classRetryFlight: 'ఏ క్యాబిన్ కావాలి? ఉదాహరణ: ఎకానమీ లేదా బిజినెస్.', classChoicesFlight: 'ఎంచుకోండి: ఎకానమీ లేదా బిజినెస్.', classDefaultFlight: 'ఎకానమీ ఎంచుకోవాలా? అవును చెప్పండి లేదా ఎంచుకోండి. వెనక్కి వెళ్లండి లేదా మొదలుపెట్టండి.', incompleteClass: '“{heard}” మాత్రమే విన్నాను. ఎకానమీ లేదా బిజినెస్ చెప్పండి.'
   }
 };
 
@@ -931,26 +1209,20 @@ export const stationI18n: Record<Language, Record<string, string>> = {
 
 export function formatSpokenDate(isoOrStr: string, language: Language): string {
   if (!isoOrStr) return '';
-  const m = isoOrStr.match(/(\d{4})-(\d{2})-(\d{2})/);
-  if (m) {
-    const day = parseInt(m[3], 10);
-    const month = parseInt(m[2], 10);
-    const months: Record<Language, string[]> = {
-      hi: ['', 'जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'],
-      bn: ['', 'জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'],
-      ta: ['', 'ஜனவரி', 'பிப்ரவரி', 'மார்ச்', 'ஏப்ரல்', 'மே', 'ஜூன்', 'ஜூலை', 'ஆகஸ்ட்', 'செப்டம்பர்', 'அக்டோபர்', 'நவம்பர்', 'டிசம்பர்'],
-      te: ['', 'జనవరి', 'ఫిబ్రవరి', 'మార్చి', 'ఏప్రిల్', 'మే', 'జూన్', 'జూలై', 'ఆగస్టు', 'సెప్టెంబరు', 'అక్టోబరు', 'నవంబరు', 'డిసెంబరు'],
-      en: ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-    };
-    const monthName = months[language]?.[month] || months.en[month];
-    if (language === 'bn') {
-      const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
-      const bnDay = String(day).split('').map(d => bnDigits[parseInt(d, 10)]).join('');
-      return `${bnDay} ${monthName}`;
+  let date: Date | undefined;
+  const iso = isoOrStr.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (iso) date = new Date(Date.UTC(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3]), 12));
+  else {
+    const englishDate = isoOrStr.match(/^\s*(\d{1,2})\s+([A-Za-z]+),?\s+(\d{4})\s*$/);
+    if (englishDate) {
+      const monthDate = new Date(`${englishDate[2]} 1, 2000 UTC`);
+      if (!Number.isNaN(monthDate.getTime())) date = new Date(Date.UTC(Number(englishDate[3]), monthDate.getUTCMonth(), Number(englishDate[1]), 12));
     }
-    return `${day} ${monthName}`;
   }
-  return isoOrStr;
+  if (!date || Number.isNaN(date.getTime())) return isoOrStr;
+  return new Intl.DateTimeFormat(locale[language] ?? locale.en, {
+    day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
+  }).format(date);
 }
 
 export function say(
@@ -958,7 +1230,7 @@ export function say(
   key: string,
   values: Record<string, string | number | undefined> = {}
 ): string {
-  const candidate = prompts[language]?.[key] ?? prompts.en[key] ?? key;
+  const candidate = prompts[language]?.[key] ?? dialogRecoveryPrompts[language]?.[key] ?? prompts.en[key] ?? dialogRecoveryPrompts.en?.[key] ?? key;
   let out = candidate;
   for (const [k, v] of Object.entries(values)) {
     out = out.split(`{${k}}`).join(String(v ?? ''));
@@ -972,7 +1244,7 @@ export function saySpoken(
   values: Record<string, string | number | undefined> = {},
   variantIndex = 0
 ): string {
-  const candidate = spokenPrompts[language]?.[key] ?? prompts[language]?.[key] ?? prompts.en[key] ?? key;
+  const candidate = conversationalVariants[language]?.[key] ?? spokenPrompts[language]?.[key] ?? prompts[language]?.[key] ?? prompts.en[key] ?? key;
   let out = Array.isArray(candidate) ? candidate[variantIndex % candidate.length] : candidate;
 
   const transformedValues: Record<string, string> = {};
@@ -1004,10 +1276,35 @@ export function saySpoken(
   return out;
 }
 
-export function formatForSpeech(text: string, language: Language): string {
+export function hasConversationalVariant(language: Language, key: string): boolean {
+  return Boolean(conversationalVariants[language]?.[key]?.length);
+}
+
+export function spokenVariantCount(language: Language, key: string): number {
+  const candidate = conversationalVariants[language]?.[key] ?? spokenPrompts[language]?.[key] ?? prompts[language]?.[key] ?? prompts.en[key];
+  return Array.isArray(candidate) ? candidate.length : candidate ? 1 : 0;
+}
+
+export function spokenPromptKeys(language: Language): string[] {
+  return [...new Set([
+    ...Object.keys(spokenPrompts[language] ?? {}),
+    ...Object.keys(conversationalVariants[language] ?? {})
+  ])];
+}
+
+export function toSpoken(text: string, language: Language): string {
   if (!text) return '';
   let out = text;
   out = out.replace(/\b(\d{4}-\d{2}-\d{2})\b/g, m => formatSpokenDate(m, language));
+  out = out.replace(/\b(\d{1,2}\s+[A-Za-z]+,?\s+\d{4})\b/g, m => formatSpokenDate(m, language));
+  out = out.replace(/\b([01]?\d|2[0-3]):([0-5]\d)\b/g, (_match, rawHour: string, minute: string) => {
+    const hour = Number(rawHour);
+    const hour12 = hour % 12 || 12;
+    const period = hour < 12
+      ? language === 'hi' ? 'सुबह' : language === 'bn' ? 'সকাল' : language === 'ta' ? 'காலை' : 'AM'
+      : language === 'hi' ? 'शाम' : language === 'bn' ? 'বিকেল' : language === 'ta' ? 'மாலை' : 'PM';
+    return `${hour12}:${minute} ${period}`;
+  });
   if (language !== 'en' && stationI18n[language]) {
     for (const [enName, nativeName] of Object.entries(stationI18n[language])) {
       out = out.replace(new RegExp(`\\b${enName}\\b`, 'g'), nativeName);
@@ -1025,6 +1322,7 @@ export function formatForSpeech(text: string, language: Language): string {
     out = out.replace(/₹\s*(\d+)/g, '$1 rupees');
   }
   out = out.replace(/\b(\d{10})\b/g, m => m.split('').join(' '));
+  out = out.replace(/\b(?:HWH|KOAA|NDLS|MAS|CSMT|PNBE|SBC|DEL|BOM|CCU|MAA|BLR|PAT|GHY|NJP|SC|HYD)\b/g, code => code.split('').join(' '));
   if (language === 'hi') {
     out = out.replace(/\b3AC\b/gi, '3 ए सी').replace(/\b2AC\b/gi, '2 ए सी').replace(/\bSL\b/g, 'स्लीपर');
   } else if (language === 'bn') {
@@ -1039,3 +1337,40 @@ export function formatForSpeech(text: string, language: Language): string {
   out = out.replace(/[₹✦●•·]/g, ' ').replace(/\s+/g, ' ');
   return out.trim();
 }
+
+export function formatForSpeech(text: string, language: Language): string {
+  return toSpoken(text, language);
+}
+
+const emptySearch={en:'No {mode} for {source} to {destination} on {date}. Say “change origin” or “change destination”.',hi:'{date} को {source} से {destination} तक {mode} उपलब्ध नहीं हैं। “शुरुआत बदलें” या “मंज़िल बदलें” कहें।',bn:'{date} তারিখে {source} থেকে {destination} পর্যন্ত {mode} নেই। “শুরু বদলান” বা “গন্তব্য বদলান” বলুন।',ta:'{date} அன்று {source} முதல் {destination} வரை {mode} இல்லை. “தொடக்கத்தை மாற்று” அல்லது “சேருமிடத்தை மாற்று” என்று சொல்லுங்கள்.',te:'{date} నాడు {source} నుంచి {destination} వరకు {mode} లేవు. “ప్రారంభ స్థలాన్ని మార్చు” లేదా “గమ్యాన్ని మార్చు” అని చెప్పండి.'};
+const passengerCategoryQuestions: Record<Language, string> = {
+  en: 'How many adults, children and infants? For example, 2 adults and 1 child.',
+  hi: 'कितने वयस्क, बच्चे और शिशु हैं? जैसे, 2 वयस्क और 1 बच्चा।',
+  bn: 'কতজন প্রাপ্তবয়স্ক, শিশু ও নবজাতক? যেমন, 2 প্রাপ্তবয়স্ক ও 1 শিশু।',
+  ta: 'எத்தனை பெரியவர்கள், குழந்தைகள், சிசுக்கள்? உதாரணம், 2 பெரியவர்கள் மற்றும் 1 குழந்தை.',
+  te: 'ఎంత మంది పెద్దలు, పిల్లలు, శిశువులు? ఉదాహరణకు, 2 పెద్దలు, 1 పిల్లలు.'
+};
+for (const language of Object.keys(passengerCategoryQuestions) as Language[]) {
+  prompts[language].askPassengerCategories = passengerCategoryQuestions[language];
+}
+for(const language of Object.keys(emptySearch) as Language[]) prompts[language].emptySearch=emptySearch[language];
+
+const flightQuestions = {
+ en:['One way or round trip?','Which date will you return?','Which flight would you like?'],
+ hi:['एक तरफ या वापसी भी?','वापसी किस तारीख को है?','कौन सी उड़ान चुनेंगे?'],
+ bn:['একমুখী নাকি ফিরতি যাত্রাও আছে?','কোন তারিখে ফিরবেন?','কোন বিমানটি নেবেন?'],
+ ta:['ஒருவழி பயணமா அல்லது திரும்பவும் வேண்டுமா?','திரும்பும் தேதி என்ன?','எந்த விமானம் வேண்டும்?'],
+ te:['వన్ వే లేదా తిరుగు ప్రయాణమా?','తిరుగు తేదీ ఏది?','ఏ విమానం కావాలి?']
+};
+for(const lang of Object.keys(flightQuestions) as Language[]){
+ const [askTripType,askReturnDate,chooseFlight]=flightQuestions[lang];
+ Object.assign(prompts[lang],{askTripType,askReturnDate,chooseFlight});
+}
+
+export const searchMessages = {
+  en: ['Seats are available.', 'I found available seats.'],
+  hi: ['सीटें उपलब्ध हैं।', 'मुझे उपलब्ध सीटें मिलीं।'],
+  bn: ['আসন পাওয়া যাচ্ছে।', 'আমি খালি আসন পেয়েছি।'],
+  ta: ['இடங்கள் உள்ளன.', 'காலியான இடங்களைக் கண்டேன்.'],
+  te: ['సీట్లు అందుబాటులో ఉన్నాయి.', 'ఖాళీ సీట్లు దొరికాయి.']
+} satisfies Record<Language, string[]>;

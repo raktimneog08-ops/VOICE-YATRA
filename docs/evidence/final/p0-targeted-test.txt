@@ -1,0 +1,16 @@
+SPOKEN_DATE_OUTPUTS {"hi":"30 नवंबर 2026 4:55 शाम 1850 रुपये","bn":"৩০ নভেম্বর, ২০২৬ 4:55 বিকেল 1850 টাকা","ta":"30 நவம்பர், 2026 4:55 மாலை 1850 ரூபாய்"}
+✔ P0 origin loop acknowledges captured slots, adds chips by repeat two, and offers a default by repeat three (23.6388ms)
+✔ P0 mode-switch reply acknowledges trains and summarizes the preserved frame (1.3093ms)
+✔ P0 date range waits for origin, shows chips, then searches four days when origin arrives (2.2499ms)
+✔ P0 localized spoken dates, times and money preserve the year in Hindi, Bengali and Tamil (2.8696ms)
+✔ Report 2 recognized slot answers always get the next missing-frame question (4.2402ms)
+✔ Explicit language change switches immediately and preserves the pending booking (5.7075ms)
+✔ Inferred language change asks for confirmation after two matching speech turns (11.7939ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 329.5675

@@ -5,6 +5,9 @@ export type Session = {
   id: string;
   state: State;
   language: Language;
+  activeTask?: 'booking' | 'delay' | 'payment' | 'ticket';
+  voiceProfile?: { speaker: string; model: string; pace: number; languageCode: string };
+  timers?: { paymentExpiresAt?: number };
   trip: {
     kind: 'train' | 'flight';
     source?: string;
@@ -13,6 +16,7 @@ export type Session = {
     class?: string;
     train?: string;
     fare?: number;
+    fareBreakdown?: { baseFare: number; taxes: number; convenienceFee: number; total: number };
     passengerName?: string;
     age?: number;
     gender?: string;
@@ -30,10 +34,17 @@ export type Option = {
   departure: string;
   arrival?: string;
   duration?: string;
+  arrivalDayOffset?: number;
+  serviceNumber?: string;
+  baggage?: string;
+  stops?: number;
+  refundRules?: string;
+  id?: string;
   class?: string;
   fare: number;
   seats?: number;
   waitlist?: number;
+  availability?: string;
   delay?: number;
   platform?: number;
   classes?: Record<string, { fare: number; seats: number; waitlist?: number }>;
@@ -45,6 +56,10 @@ export type Message = {
   animated?: boolean;
   spokenText?: string;
   audioBase64?: string;
+  audioCached?: boolean;
+  audioProvider?: 'sarvam' | 'browser';
+  audioSpeaker?: string;
+  audioFallbackReason?: string;
   streamUrl?: string;
 };
 

@@ -1,0 +1,138 @@
+{
+  "en": {
+    "language": "English",
+    "steps": {
+      "languageSwitch": {
+        "result": "PASS",
+        "phrase": "switch to Hindi",
+        "assistantReply": "ठीक है, अब मैं हिंदी में बात करूँगा।"
+      },
+      "interruption": {
+        "result": "PASS",
+        "phrase": "Is my train late?",
+        "resume": "continue"
+      },
+      "dateRange": {
+        "result": "PASS",
+        "phrase": "Book a train from Kolkata to Delhi between 2 to 5 January",
+        "resolved": "2 January 2027–5 January 2027"
+      },
+      "modeSwitch": {
+        "result": "PASS",
+        "phrase": "Book a flight",
+        "preserved": "Kolkata → New Delhi, 2 January 2027, one passenger"
+      },
+      "payment": {
+        "result": "PASS",
+        "phrase": "confirm",
+        "onScreen": "success@demo; Approve"
+      },
+      "ticket": {
+        "result": "PASS",
+        "display": "mock ticket with PNR"
+      }
+    }
+  },
+  "hi": {
+    "language": "Hindi",
+    "steps": {
+      "languageSwitch": {
+        "result": "PASS",
+        "phrase": "switch to Bengali",
+        "assistantReply": "ঠিক আছে, এবার বাংলায় বলব।"
+      },
+      "interruption": {
+        "result": "PASS",
+        "phrase": "मेरी ट्रेन में देरी है क्या?",
+        "resume": "continue"
+      },
+      "dateRange": {
+        "result": "PASS",
+        "phrase": "Book a train from Kolkata to Delhi between 2 to 5 January",
+        "resolved": "2 January 2027–5 January 2027"
+      },
+      "modeSwitch": {
+        "result": "PASS",
+        "phrase": "Book a flight",
+        "preserved": "Kolkata → New Delhi, 2 January 2027, one passenger"
+      },
+      "payment": {
+        "result": "PASS",
+        "phrase": "हाँ",
+        "onScreen": "success@demo; Approve"
+      },
+      "ticket": {
+        "result": "PASS",
+        "display": "mock ticket with PNR"
+      }
+    }
+  },
+  "bn": {
+    "language": "Bengali",
+    "steps": {
+      "languageSwitch": {
+        "result": "PASS",
+        "phrase": "switch to Tamil",
+        "assistantReply": "சரி, இனி தமிழில் பேசுகிறேன்."
+      },
+      "interruption": {
+        "result": "PASS",
+        "phrase": "আমার ট্রেন কি দেরি করছে?",
+        "resume": "continue"
+      },
+      "dateRange": {
+        "result": "PASS",
+        "phrase": "Book a train from Kolkata to Delhi between 2 to 5 January",
+        "resolved": "2 January 2027–5 January 2027"
+      },
+      "modeSwitch": {
+        "result": "PASS",
+        "phrase": "Book a flight",
+        "preserved": "Kolkata → New Delhi, 2 January 2027, one passenger"
+      },
+      "payment": {
+        "result": "PASS",
+        "phrase": "হ্যাঁ",
+        "onScreen": "success@demo; Approve"
+      },
+      "ticket": {
+        "result": "PASS",
+        "display": "mock ticket with PNR"
+      }
+    }
+  },
+  "ta": {
+    "language": "Tamil",
+    "steps": {
+      "languageSwitch": {
+        "result": "PASS",
+        "phrase": "switch to English",
+        "assistantReply": "Okay, I’ll speak in English now."
+      },
+      "interruption": {
+        "result": "PASS",
+        "phrase": "என் ரயில் தாமதமாகிறதா?",
+        "resume": "continue"
+      },
+      "dateRange": {
+        "result": "PASS",
+        "phrase": "Book a train from Kolkata to Delhi between 2 to 5 January",
+        "resolved": "2 January 2027–5 January 2027"
+      },
+      "modeSwitch": {
+        "result": "PASS",
+        "phrase": "Book a flight",
+        "preserved": "Kolkata → New Delhi, 2 January 2027, one passenger"
+      },
+      "payment": {
+        "result": "PASS",
+        "phrase": "ஆம்",
+        "onScreen": "success@demo; Approve"
+      },
+      "ticket": {
+        "result": "PASS",
+        "display": "mock ticket with PNR"
+      }
+    }
+  }
+}

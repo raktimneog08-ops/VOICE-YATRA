@@ -1,112 +1,114 @@
-# VoiceYatra Demo Script & Hackathon Guide
+# VoiceYatra demo
 
-VoiceYatra is an Indian voice-first train and flight booking assistant powered by **Sarvam AI** (`saaras:v4` Speech-to-Text and `bulbul:v3` Text-to-Speech). It understands Hindi, Bengali, Tamil, and Indian English with natural conversational pacing and human Indian voices.
+## Pre-demo server wake check
 
----
+Use the paid Render web service described in [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md). Paid compute does not spin down from inactivity, so no keep-alive ping is needed. About 10 minutes before judges arrive, run this PowerShell command with the deployed HTTPS URL:
 
-## 1. 60-Second Hackathon Demo Script
+```powershell
+.\scripts\smoke-render.ps1 -BaseUrl 'https://your-service.onrender.com'
+```
 
-You can demonstrate the app live by speaking naturally or tapping the **✨ 60-sec guided demo** button.
+It checks `/api/health` and `/api/version`, prints the time to the first health response, then opens `/preflight`. Confirm the build stamp, API, microphone status and offline cache. The hosted service has not been deployed from this workspace, so its deploy/restart startup time is not measured yet. If you temporarily use a Render Free instance, it may sleep after 15 idle minutes and its first wake takes about one minute; wait for the health check and preflight to finish before the demo.
 
-### Demo Steps (Hindi Scripted Path)
+## Train checkout walkthrough
 
-1. **Open App & Language Selection**
-   - Tap the **हिन्दी** chip.
-   - *Observe:* Screen immediately translates to Hindi, and Sarvam's natural Indian voice greets: *"नमस्ते! मैं वॉइस यात्रा हूँ। ट्रेन, फ्लाइट बुक कर सकता हूँ। कहाँ चलेंगे?"*
-   - Status pill displays **"Sarvam active"** with a radio wave icon.
+1. Start the app and register a test account.
+2. Type or say “Book a train from Kolkata to Delhi tomorrow.”
+3. Confirm the journey, answer “1” for the passenger count, choose “3AC”, ask to see availability and choose Rajdhani.
+4. Confirm Rajdhani, enter a sample passenger name and confirm its spelling. Enter age and gender and confirm each readback.
+5. Say or type “confirm” to open checkout. Choose a simulated authorization outcome and submit.
+6. With an approved outcome, open booking history and download the simulated receipt. Reload the page and reopen booking history to verify persistence.
+7. Ask “Is my train late?” for the simulated delay. Cancellation is available from confirmed booking history.
 
-2. **Trip Request**
-   - Tap the hero mic and speak:
-     > *"कोलकाता से नई दिल्ली 15 फरवरी को ट्रेन बुक करें"*
-   - *Observe:* Audio-reactive waveform pulses under the mic; the live transcript displays in real-time.
-   - *Assistant replies:* *"बुकिंग 16 दिसंबर को खुलेगी। क्या याद दिला दूँ?"*
+For a flight search, try “Book a one-way economy flight from Kolkata to Mumbai tomorrow for 1 adult.” Follow the prompts for any missing details.
 
-3. **Prebooking Reminder Alert**
-   - Say: *"हाँ"* or tap *"बुकिंग खुलने पर याद दिलाओ"*.
-   - *Assistant replies:* *"बिल्कुल! बुकिंग खुलने से एक घंटे पहले याद दिला दूँगा।"* An alert card appears with booking reminder time.
+The text box supports the same server conversation. Use it when audio is unavailable. The Hindi guided run starts with a trip beyond the booking window, saves an alert, changes the trip to tomorrow, and corrects the passenger name. It stops at checkout for manual authorization. After approving the simulated payment, ask “क्या मेरी ट्रेन लेट है?” to hear the delay.
 
-4. **Train Selection & Confirmation**
-   - Say: *"Rajdhani"*
-   - *Assistant replies:* *"Rajdhani Express, 3 ए सी, प्रस्थान 16:55। ठीक है?"*
-   - Say: *"हाँ"*
+## Android Chrome checklist
 
-5. **Passenger Name & Spelling Readback**
-   - Say: *"Raktim Das"*
-   - *Assistant reads back letter-by-letter:* *"मैंने R-A-K-T-I-M D-A-S सुना। सही है ना?"* with animated letters.
-   - Say: *"नहीं"*
-   - *Assistant apologises warmly:* *"माफ़ कीजिए। कृपया अपना नाम एक-एक अक्षर करके बोलें।"*
-   - Say: *"R-A-K-T-I-M D-A-S"* -> Say: *"हाँ"*
+- Open the app over HTTPS and check installation and launch from the home screen.
+- Register or sign in, check navigation and verify the text composer works.
+- Grant and deny microphone permission in separate runs. Check that typing stays available.
+- Try Hindi, Bengali and Tamil voice turns, then change language mid-session. English is also available.
+- Check selected Sarvam voice and pace across ten replies. Tap the mic during playback and verify interruption.
+- Interrupt connectivity, reconnect and resume the session.
+- Complete simulated checkout, download a receipt and reopen history after reload.
 
-6. **Age & Gender**
-   - Say: *"21"* -> Say: *"हाँ"* -> Say: *"पुरुष"* -> Say: *"हाँ"*
+These device checks require a real phone and provider access. The automated browser check uses simulated speech.
 
-7. **Final Review & Booking Confirmation**
-   - *Assistant speaks summary without raw symbols:* *"ठीक है, Kolkata से New Delhi, Rajdhani Express 3 ए सी। Raktim Das, उम्र 21। किराया 1850 रुपये। बुक करने के लिए पुष्टि कहें।"*
-   - Explicit confirmation safeguard: say *"Confirm"* or tap **Confirm and book**.
-   - *Observe:* Haptic vibration triggers; ticket card reveals PNR `4721903581` with one-tap copy and share.
+## Three-minute judge run
 
-8. **Live Barge-In Demonstration**
-   - Ask: *"क्या मेरी ट्रेन लेट है?"*
-   - As the assistant begins replying (*"एक मिनट... Rajdhani Express 25 मिनट देर से चल रही है..."*), **tap the mic or speak**.
-   - *Observe:* The assistant stops talking **instantly** (0ms dead time) and begins listening to your new instruction.
+Use a test account and the typed/demo controls if the venue is noisy. Travel inventory, fares, delays, payment outcomes and booking references are simulated. Never use a real passenger identity or payment detail.
 
----
+1. Ask for a train from Kolkata to Delhi tomorrow. Confirm the route.
+2. Review the availability card. Choose an available train and class.
+3. Enter a sample passenger name. Reject the first spelling readback, spell the name, then accept the corrected readback. Confirm the age and gender.
+4. Review the fare breakdown and select **Confirm**.
+5. Enter `success@demo`, submit, then tap **Approve** in the 30-second demo approval panel. Show the mock PNR.
+6. Ask for delay status. Show the simulated delay and platform.
 
-## 2. Exact Spoken Phrases by Language
+### Exact phrases by language
 
-### Hindi (हिन्दी)
-- **Train:** "कोलकाता से नई दिल्ली 15 दिसंबर को ट्रेन बुक करें।"
-- **Confirm:** "हाँ।" / "Rajdhani।" / "हाँ।"
-- **Name:** "Raktim Das।" / "नहीं।" / "R-A-K-T-I-M D-A-S।" / "हाँ।"
-- **Details:** "21।" / "हाँ।" / "पुरुष।" / "हाँ।" / "Confirm।"
-- **Delay:** "क्या मेरी ट्रेन लेट है?"
+Start a fresh demo session for each language. Say these phrases in order, answering the app's single follow-up questions as they appear.
 
-### Bengali (বাংলা)
-- **Train:** "কলকাতা থেকে New Delhi ১৫ ডিসেম্বর ট্রেন বুক করুন।"
-- **Confirm:** "হ্যাঁ।" / "Rajdhani।" / "হ্যাঁ।"
-- **Name:** "Raktim Das।" / "না।" / "R-A-K-T-I-M D-A-S।" / "হ্যাঁ।"
-- **Details:** "২১।" / "হ্যাঁ।" / "পুরুষ।" / "হ্যাঁ।" / "Confirm।"
-- **Delay:** "আমার ট্রেন কি লেট?"
+**English**
 
-### Tamil (தமிழ்)
-- **Train:** "கொல்கத்தாவிலிருந்து Delhiக்கு டிசம்பர் 15 அன்று ரயில் முன்பதிவு செய்யுங்கள்."
-- **Confirm:** "ஆம்." / "Rajdhani." / "ஆம்."
-- **Name:** "Raktim Das." / "இல்லை." / "R-A-K-T-I-M D-A-S." / "ஆம்."
-- **Details:** "21." / "ஆம்." / "ஆண்." / "ஆம்." / "Confirm."
-- **Delay:** "என் ரயில் தாமதமா?"
+- “Book a train from Kolkata to Delhi tomorrow.”
+- “Yes.”
+- “One passenger.” / “3AC.” / “Rajdhani.”
+- “Raktim Das.” / “No, spell it: R A K T I M, D A S.” / “Yes.”
+- “Twenty one.” / “Yes.” / “Male.” / “Yes.”
+- “Confirm.”
+- On screen: enter `success@demo`, submit and tap **Approve**.
+- “Is my train late?”
 
-### English
-- **Train:** "Book a train from Kolkata to Delhi on 15 December."
-- **Confirm:** "Yes." / "Rajdhani." / "Yes."
-- **Name:** "Raktim Das." / "No." / "R-A-K-T-I-M, D-A-S." / "Yes."
-- **Details:** "21." / "Yes." / "Male." / "Yes." / "Confirm."
-- **Delay:** "Is my train late?"
+**Hindi**
 
----
+- “कोलकाता से दिल्ली कल ट्रेन बुक करनी है।”
+- “हाँ।”
+- “एक यात्री।” / “थ्री ए सी।” / “राजधानी।”
+- “रक्तिम दास।” / “नहीं, स्पेलिंग: आर ए के टी आई एम, डी ए एस।” / “हाँ।”
+- “इक्कीस।” / “हाँ।” / “पुरुष।” / “हाँ।”
+- “पक्का करें।”
+- स्क्रीन पर `success@demo` भरें, सबमिट करें और **Approve** दबाएँ।
+- “क्या मेरी ट्रेन लेट है?”
 
-## 3. Real-Phone Checklist (Chrome on Android)
+**Bengali**
 
-- [ ] Open `https://<tunnel-or-lan-ip>:5173` on target Android phone in Chrome.
-- [ ] Verify PWA install prompt / add to Home Screen icon.
-- [ ] Grant microphone permissions upon first tap.
-- [ ] Verify Sarvam neural voice plays cleanly over phone speaker.
-- [ ] Test 1.2-second silence auto-stop and second-tap stop.
-- [ ] Test barge-in: tap the mic while assistant is speaking and confirm audio cuts out immediately.
-- [ ] Check text legibility on mobile width (all labels ≥ 16 px, body ≥ 18 px).
-- [ ] Test dark and light mode toggle for high contrast (WCAG AA).
-- [ ] Test pre-cached audio playback: confirm response audio starts in < 1 second.
+- “কলকাতা থেকে দিল্লি কাল ট্রেন বুক করতে চাই।”
+- “হ্যাঁ।”
+- “একজন যাত্রী।” / “থ্রি এ সি।” / “রাজধানী।”
+- “রক্তিম দাস।” / “না, বানান: আর এ কে টি আই এম, ডি এ এস।” / “হ্যাঁ।”
+- “একুশ।” / “হ্যাঁ।” / “পুরুষ।” / “হ্যাঁ।”
+- “নিশ্চিত করুন।”
+- স্ক্রিনে `success@demo` লিখুন, সাবমিট করুন এবং **Approve** চাপুন।
+- “আমার ট্রেন কি দেরি করছে?”
 
----
+**Tamil**
 
-## 4. Backup Plan if Venue Audio / Wi-Fi Fails
+- “கொல்கத்தாவிலிருந்து டெல்லிக்கு நாளை ரயில் பதிவு செய்யுங்கள்.”
+- “ஆம்.”
+- “ஒரு பயணி.” / “மூன்று ஏசி.” / “ராஜ்தானி.”
+- “ரக்திம் தாஸ்.” / “இல்லை, எழுத்துகள்: ஆர் ஏ கே டி ஐ எம், டி ஏ எஸ்.” / “ஆம்.”
+- “இருபத்தொன்று.” / “ஆம்.” / “ஆண்.” / “ஆம்.”
+- “உறுதிப்படுத்து.”
+- திரையில் `success@demo` உள்ளிட்டு, சமர்ப்பித்து **Approve** அழுத்தவும்.
+- “என் ரயில் தாமதமாகிறதா?”
 
-1. **Venue Noise:**
-   - Use the 3 visible **"Try saying"** example chips directly under the hero mic. Tapping any chip runs the exact conversational turn without needing microphone input.
-2. **Wi-Fi Down / Airplane Mode:**
-   - Turn on Airplane mode. The app switches automatically to **"Offline demo mode"**.
-   - Local rule-based parser handles all scripted demo phrases without hitting external APIs.
-   - Speech synthesis falls back to device-native browser voice seamlessly.
-3. **Microphone Access Denied:**
-   - The app automatically reveals the typing input box with Send button.
-4. **Reset:**
-   - Tap **"Reset demo"** anytime to clear all active sessions, stored alerts, and tickets back to the clean home state.
+### If audio fails
+
+- Tap **Demo mode** and type the same phrase; the local parser keeps the same state machine and mock inventory.
+- Use the visible choice chips for mode, class, train and confirmation.
+- If a provider is unavailable, the app should show its browser/offline status. The test payment uses the same mock outcome controls and collects no money.
+- Use **Reset demo** before restarting a stuck or contaminated run. Do not narrate provider errors as travel facts.
+
+## Real-phone acceptance checklist (Chrome on Android)
+
+- Open the deployed HTTPS URL; install from Chrome and verify the icon, splash and standalone launch.
+- At 360 px width, verify safe-area spacing, large mic reach, 44 px controls and readable text; repeat at 390 px.
+- Grant microphone access, say the exact English, Hindi, Bengali and Tamil requests above, and check the transcript script and language chip.
+- Deny microphone access and confirm typed mode remains available. Enable airplane mode and confirm reset, local mock data and typed demo still work.
+- Interrupt a spoken reply with the mic; verify the old audio stops and the new reply starts without overlap.
+- Complete a UPI approval, a decline/retry, card OTP success and a net-banking selection. Confirm the eight-minute timer and that no sensitive values appear in logs.
+- Verify ticket PNR, receipt download, history reload, alert persistence and simulated delay response.
+- Record end-of-utterance latency, cached speech latency, Lighthouse mobile scores, install behavior and any script/font clipping. Browser automation does not count as this physical-device check.

@@ -1,3 +1,5 @@
+import {searchInventory, explainInventoryMiss, buildDateAvailability} from './inventory.js';
+import { flightAirports, flightCoverageReport } from './dataGenerator.js';
 import 'dotenv/config';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -7,15 +9,16 @@ import { fileURLToPath } from 'node:url';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import cors from 'cors';
 import multer from 'multer';
-import { understand, localUnderstand } from './understanding.js';
-import { newSession, transition, type Session, type Turn } from './stateMachine.js';
+import { explainVerifiedSearch, geminiSessionStatus, phraseControllerReply, planTurn } from './agent.js';
+import { checkout } from './checkout.js';
+import { newSession, recoverFromEmptySearch, transition, type Session, type Turn } from './stateMachine.js';
 import { SarvamSttProvider, type SttProvider } from './adapters/SttProvider.js';
-import { SarvamTtsProvider, BrowserTtsProvider, SARVAM_VOICES, type TtsProvider } from './adapters/TtsProvider.js';
-import { MockTrainAdapter } from './adapters/TrainAdapter.js';
-import { MockFlightAdapter } from './adapters/FlightAdapter.js';
+import { TEST_ROUTES } from './testRoutes.js';
+import { computeExpectsUserResponse } from './stateMachine.js';
+import { SarvamTtsProvider, BrowserTtsProvider, SARVAM_VOICES, sarvamLanguageCode, type TtsProvider } from './adapters/TtsProvider.js';
 import { LocalNotifyAdapter } from './adapters/NotifyAdapter.js';
-import { vocabulary, trains, flights, stations } from './mockData.js';
-import { saySpoken, formatForSpeech, spokenPrompts, type Language } from './prompts.js';
+import { vocabulary, trains, flights, stations, stationName } from './mockData.js';
+import { say, saySpoken, hasConversationalVariant, formatForSpeech, locale, type Language } from './prompts.js';
 import {
   initDatabase,
   getBookingSessionById,
@@ -39,6 +42,60 @@ import {
 
 export const app = express();
 app.disable('x-powered-by');
+
+type RecoveryChoice = { label: string; utterance: string };
+const dateLabel = (iso: string, language: Language) => new Intl.DateTimeFormat(language === 'en' ? 'en-IN' : language, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(new Date(`${iso}T12:00:00+05:30`));
+function recoveryChoicesFor(trip: Session['trip']): RecoveryChoice[] {
+  const choices: RecoveryChoice[] = [];
+  const addDays = (iso: string, offset: number) => {
+    const value = new Date(`${iso}T12:00:00.000Z`);
+    value.setUTCDate(value.getUTCDate() + offset);
+    return value.toISOString().slice(0, 10);
+  };
+  if (trip.date) {
+    for (const offset of [-2, -1, 1, 2, 3]) {
+      const date = addDays(trip.date, offset);
+      const options = searchInventory({ ...trip, date });
+      if (!options.length) continue;
+      const dateText = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'long', timeZone: 'Asia/Kolkata' }).format(new Date(`${date}T12:00:00+05:30`));
+      choices.push({ label: `${dateText}: ${options[0].name}, ₹${options[0].fare}`, utterance: dateText });
+      if (choices.length >= 3) break;
+    }
+  }
+  const otherMode = trip.kind === 'train' ? 'flight' : 'train';
+  const modeOptions = searchInventory({ ...trip, kind: otherMode, class: undefined });
+  if (modeOptions.length) choices.push({ label: `Try ${otherMode}s: ${modeOptions[0].name}`, utterance: `book a ${otherMode}` });
+  for (const candidate of stations) {
+    if (candidate.code === trip.source || candidate.code === trip.destination) continue;
+    for (const proposed of [{ ...trip, source: candidate.code }, { ...trip, destination: candidate.code }]) {
+      const options = searchInventory(proposed);
+      if (!options.length) continue;
+      const label = `${candidate.name} route: ${options[0].name}`;
+      const utterance = `from ${stationName(proposed.source || '')} to ${stationName(proposed.destination || '')}`;
+      if (!choices.some(choice => choice.utterance === utterance)) choices.push({ label, utterance });
+      if (choices.length >= 6) return choices;
+    }
+  }
+  if (!choices.length && trip.kind === 'train') choices.push({ label: 'Set an alert for booking', utterance: 'set an alert' });
+  return choices;
+}
+
+function factsForControllerReply(result: ReturnType<typeof transition>): string[] {
+  const trip = result.session.trip;
+  const lower = result.reply.toLocaleLowerCase();
+  const candidates = [
+    trip.source ? stationName(trip.source) : '',
+    trip.destination ? stationName(trip.destination) : '',
+    trip.date ?? '',
+    trip.passengerCount ? String(trip.passengerCount) : '',
+    trip.kind
+  ];
+  return [...new Set(candidates.filter(value => value && lower.includes(value.toLocaleLowerCase())))];
+}
+
+const geminiPhrasedAct = (result: ReturnType<typeof transition>) =>
+  ['clarify', 'route-conflict', 'unavailable', 'intent-required', 'none'].includes(result.action) ||
+  ['noMatch', 'emptySearch', 'routeSameOrigin', 'routeSameDestination'].includes(result.promptKey ?? '');
 
 // Security headers
 app.use((req, res, next) => {
@@ -93,8 +150,6 @@ const upload = multer({
   limits: { fileSize: 25 * 1024 * 1024 }
 });
 
-const trainAdapter = new MockTrainAdapter();
-const flightAdapter = new MockFlightAdapter();
 const notifyAdapter = new LocalNotifyAdapter();
 
 // Initialize Speech Providers based on environment (Sarvam AI only)
@@ -105,6 +160,13 @@ const sttProvider: SttProvider = process.env.SARVAM_API_KEY
 const ttsProvider: TtsProvider = process.env.SARVAM_API_KEY
   ? new SarvamTtsProvider()
   : new BrowserTtsProvider();
+
+let sarvamSttUnavailableUntil = 0;
+let sarvamSttUnavailableReason = '';
+
+function isSarvamSttInCooldown(): boolean {
+  return Date.now() < sarvamSttUnavailableUntil;
+}
 
 function validateOptionalSpeaker(val: unknown): string | undefined {
   if (val === undefined || val === null || val === '') return undefined;
@@ -120,16 +182,71 @@ function validateOptionalSpeaker(val: unknown): string | undefined {
 
 // Auth routes
 app.use('/api/auth', authRouter);
+app.use('/api/payments',checkout);
 
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
+
+function readBuildInfo() {
+  const candidates = [
+    path.resolve(process.cwd(), 'client/dist/build-info.json'),
+    path.resolve(process.cwd(), 'client/public/build-info.json')
+  ];
+  for (const candidate of candidates) {
+    try {
+      return JSON.parse(fs.readFileSync(candidate, 'utf8')) as {
+        version: string; commit: string; builtAt: string; buildId?: string; mode?: string
+      };
+    } catch {}
+  }
+  let version = 'unknown';
+  try { version = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'package.json'), 'utf8')).version; } catch {}
+  return { version, commit: process.env.BUILD_COMMIT || 'working-tree', builtAt: 'development source', buildId: 'development', mode: 'development' };
+}
+
+app.get('/api/version', (_req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  const info = readBuildInfo();
+  res.json({ ...info, mode: process.env.NODE_ENV === 'production' ? 'production' : 'development' });
+});
+
+app.get('/api/preflight', (_req, res) => {
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+  const cacheCandidates = [
+    path.resolve('client/dist/audio/cache'),
+    path.resolve('client/public/audio/cache'),
+    path.resolve('audio-cache')
+  ];
+  const cacheDir = cacheCandidates.find(candidate => fs.existsSync(path.join(candidate, 'manifest.json')))
+    ?? cacheCandidates.find(candidate => fs.existsSync(candidate))
+    ?? cacheCandidates[0];
+  const clipCount = fs.existsSync(cacheDir)
+    ? fs.readdirSync(cacheDir).filter(name => name.endsWith('.mp3')).length
+    : 0;
+  res.json({
+    geminiConfigured: Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_MODEL && process.env.GEMINI_ENABLED !== 'false'),
+    sarvamConfigured: Boolean(process.env.SARVAM_API_KEY),
+    sttProvider: process.env.STT_PROVIDER || (process.env.SARVAM_API_KEY ? 'sarvam' : 'webspeech'),
+    ttsProvider: process.env.TTS_PROVIDER || (process.env.SARVAM_API_KEY ? 'sarvam' : 'browser'),
+    speaker: process.env.SARVAM_TTS_SPEAKER || 'priya',
+    ttsModel: process.env.SARVAM_TTS_MODEL || 'bulbul:v3',
+    cachedClipCount: clipCount,
+    cacheManifestAvailable: fs.existsSync(path.join(cacheDir, 'manifest.json')),
+    airportCount: flightAirports.length,
+    inventoryCoverage: flightCoverageReport(today, 180)
+  });
+});
 
 app.get('/api/config', optionalAuth, (req, res) => {
   const hasSarvam = Boolean(process.env.SARVAM_API_KEY);
   const offlineDemoMode = !hasSarvam;
 
-  const stt = process.env.STT_PROVIDER || (hasSarvam ? 'sarvam' : 'web-speech');
+  const configuredStt = process.env.STT_PROVIDER;
+  const stt =
+    configuredStt === 'webspeech' || isSarvamSttInCooldown()
+      ? 'web-speech'
+      : configuredStt || (hasSarvam ? 'sarvam' : 'web-speech');
   const tts = process.env.TTS_PROVIDER || (hasSarvam ? 'sarvam' : 'browser');
-  const llm = process.env.LLM_PROVIDER || (hasSarvam ? 'sarvam' : 'local');
+  const llm = process.env.GEMINI_API_KEY && process.env.GEMINI_MODEL && process.env.GEMINI_ENABLED !== 'false' ? 'gemini' : 'local';
   const voiceSettings = getVoiceSettings(req.user?.id);
 
   res.json({
@@ -142,6 +259,7 @@ app.get('/api/config', optionalAuth, (req, res) => {
     defaultPace: voiceSettings.pace,
     vocabulary,
     stations,
+    testRoutes: TEST_ROUTES,
     trains,
     flights
   });
@@ -288,13 +406,23 @@ app.post('/api/stt', requireAuth, upload.single('audio'), async (req, res, next)
       sessionLanguage = VALID_LANGUAGES.has(rawLang as Language)
         ? rawLang
         : (() => {
-            throw new ValidationError('language must be one of: en, hi, bn, ta, te, unknown');
+            throw new ValidationError('language must be one of: en, hi, bn, ta, unknown');
           })();
     }
 
     if (!process.env.SARVAM_API_KEY) {
+      safeLog.warn('STT_PROVIDER_FALLBACK', { provider: 'web-speech', language: sessionLanguage, cached: false, fallbackReason: 'SARVAM_API_KEY is not configured' });
       return res.status(503).json({
-        error: 'No server-side STT key configured. Use Web Speech fallback.',
+        error: 'Voice service key is not configured on the server.',
+        code: 'STT_NOT_CONFIGURED',
+        fallback: true
+      });
+    }
+
+    if (isSarvamSttInCooldown()) {
+      return res.status(503).json({
+        error: sarvamSttUnavailableReason || 'Sarvam speech credits exhausted; using browser speech.',
+        code: 'STT_QUOTA_EXHAUSTED',
         fallback: true
       });
     }
@@ -310,6 +438,20 @@ app.post('/api/stt', requireAuth, upload.single('audio'), async (req, res, next)
           language: sessionLanguage !== 'unknown' ? sessionLanguage : 'en',
           provider: 'sarvam',
           latencyMs: 0
+        });
+      }
+
+      if (msg.includes('status 402') || msg.includes('status 401') || msg.includes('status 403') || msg.includes('status 429')) {
+        const cooldownMs = msg.includes('status 429') ? 60_000 : 10 * 60_000;
+        sarvamSttUnavailableUntil = Date.now() + cooldownMs;
+        sarvamSttUnavailableReason = msg.includes('status 402')
+          ? 'Sarvam STT quota exhausted; falling back to browser speech.'
+          : 'Sarvam STT temporarily unavailable; falling back to browser speech.';
+        safeLog.warn('STT_PROVIDER_FALLBACK', { provider: 'web-speech', language: sessionLanguage, cached: false, fallbackReason: sarvamSttUnavailableReason });
+        return res.status(503).json({
+          error: sarvamSttUnavailableReason,
+          code: 'STT_QUOTA_EXHAUSTED',
+          fallback: true
         });
       }
 
@@ -348,9 +490,11 @@ app.post('/api/tts', requireAuth, async (req, res, next) => {
 
     try {
       const result = await ttsProvider.synthesize(text, language, { speaker, pace });
-      return res.json(result);
+      safeLog.info('TTS_CLIP_READY', { provider: result.provider, speaker, model: userVoice.model, language, languageCode: sarvamLanguageCode(language), pace, cached: result.cached, fallbackReason: null, durationMs: result.latencyMs });
+      return res.json({ ...result, model: userVoice.model, speaker, languageCode: sarvamLanguageCode(language) });
     } catch (err: unknown) {
       safeLog.error('TTS_ROUTE_ERROR', { status: 502, err });
+      safeLog.warn('TTS_CLIP_FALLBACK', { provider: 'browser', speaker: 'browser-default', language, languageCode: sarvamLanguageCode(language), pace, cached: false, fallbackReason: 'Sarvam TTS request failed' });
       return res.status(502).json({
         fallback: true,
         error: 'Sarvam TTS error'
@@ -369,6 +513,7 @@ async function handleTtsStream(
   pace: number,
   res: express.Response
 ) {
+  const startedAt = Date.now();
   if (!text?.trim()) {
     return res.status(400).json({ error: 'VALIDATION_ERROR', message: 'text required' });
   }
@@ -379,11 +524,13 @@ async function handleTtsStream(
     if (cachedBuf) {
       res.setHeader('Content-Type', 'audio/mpeg');
       res.setHeader('X-Cache', 'HIT');
+      safeLog.info('TTS_CLIP_READY', { provider: 'sarvam', speaker: chosenSpeaker, model: ttsProvider.getModel(), language, languageCode: sarvamLanguageCode(language), pace, cached: true, fallbackReason: null, durationMs: 0 });
       return res.end(cachedBuf);
     }
   }
 
   if (!process.env.SARVAM_API_KEY) {
+      safeLog.warn('TTS_CLIP_FALLBACK', { provider: 'browser', speaker: speaker || 'browser-default', model: process.env.SARVAM_TTS_MODEL || 'bulbul:v3', language, languageCode: locale[language], pace, cached: false, fallbackReason: 'SARVAM_API_KEY is not configured', durationMs: Date.now() - startedAt });
     return res.status(503).send('Sarvam key not configured');
   }
 
@@ -397,11 +544,13 @@ async function handleTtsStream(
           status: sarvamRes.status,
           error: errText
         });
+        safeLog.warn('TTS_CLIP_FALLBACK', { provider: 'browser', speaker: chosenSpeaker, model: ttsProvider.getModel(), language, languageCode: sarvamLanguageCode(language), pace, cached: false, fallbackReason: `Sarvam HTTP ${sarvamRes.status}`, durationMs: Date.now() - startedAt });
         return res.status(sarvamRes.status).json({ error: 'TTS_STREAM_ERROR', message: 'TTS stream failed' });
       }
       res.setHeader('Content-Type', 'audio/mpeg');
       res.setHeader('Transfer-Encoding', 'chunked');
       res.setHeader('X-Cache', 'MISS');
+      safeLog.info('TTS_CLIP_READY', { provider: 'sarvam', speaker: chosenSpeaker, model: ttsProvider.getModel(), language, languageCode: sarvamLanguageCode(language), pace, cached: false, fallbackReason: null, durationMs: Date.now() - startedAt });
       if (sarvamRes.body) {
         const nodeStream = Readable.fromWeb(sarvamRes.body as any);
         const chunks: Buffer[] = [];
@@ -419,6 +568,7 @@ async function handleTtsStream(
       }
     } catch (err: unknown) {
       safeLog.error('TTS_STREAM_PIPE_ERROR', { err });
+      safeLog.warn('TTS_CLIP_FALLBACK', { provider: 'browser', speaker, model: ttsProvider instanceof SarvamTtsProvider ? ttsProvider.getModel() : process.env.SARVAM_TTS_MODEL || 'bulbul:v3', language, languageCode: sarvamLanguageCode(language), pace, cached: false, fallbackReason: 'Sarvam stream request failed or timed out', durationMs: Date.now() - startedAt });
       if (!res.headersSent) res.status(502).send('Streaming error');
       else res.end();
     }
@@ -471,6 +621,7 @@ app.post('/api/turn', requireAuth, async (req, res, next) => {
 
     // Never trust req.body.session; load authoritative session from SQLite
     let active: Session;
+    let expectedVersion: number|undefined;
     if (body.sessionId !== undefined && body.sessionId !== null && body.sessionId !== '') {
       const sessionId = requireSafeId(body.sessionId, 'sessionId');
       const stored = getBookingSessionById(sessionId);
@@ -480,38 +631,51 @@ app.post('/api/turn', requireAuth, async (req, res, next) => {
       if (stored.userId !== userId) {
         return res.status(403).json({ error: 'FORBIDDEN', message: 'Access denied' });
       }
+      expectedVersion=stored.stateVersion;
       active = stored.session;
+      if (body.languageOverride === true) active.language = language;
     } else {
       active = newSession(language);
     }
 
-    let parsed: Turn;
-    try {
-      parsed = await understand(text, active.language);
-    } catch (error) {
-      safeLog.error('UNDERSTANDING_ERROR', { err: error });
-      parsed = localUnderstand(text, active.language);
-    }
-
-    const result = transition(active, text, parsed);
+    const {turn: parsed, mode: agentMode, telemetry: interpreterTelemetry} = await planTurn(active,text);
+    const result = transition(active, text, parsed, searchInventory);
 
     let extra: Record<string, unknown> = {};
-    if (result.action === 'availability') {
-      extra.options = await trainAdapter.search(
-        result.session.trip.source!,
-        result.session.trip.destination!,
-        result.session.trip.date!
-      );
+    if (result.recoveryChoices?.length) extra.recoveryChoices = result.recoveryChoices;
+    if (result.action === 'date-range-search' && result.session.trip.dateRange) {
+      const { start, end } = result.session.trip.dateRange;
+      const strip = buildDateAvailability(result.session.trip, start, end, searchInventory);
+      extra.dateAvailability = strip;
+      extra.recoveryChoices = strip.filter(day => day.available).map(day => ({ label: `${dateLabel(day.date, result.session.language)} · ${day.class} · ₹${day.cheapestFare}`, utterance: day.date }));
+      if (!strip.some(day => day.available)) {
+        result.reply = recoverFromEmptySearch(result.session, explainInventoryMiss(result.session.trip));
+        result.action = 'unavailable'; result.promptKey = 'emptySearch';
+      } else {
+        result.reply = say(result.session.language, 'dateRangeResults', { start: dateLabel(start, result.session.language), end: dateLabel(end, result.session.language) });
+        result.session.lastReply = result.reply;
+      }
     }
-    if (result.action === 'delay') {
-      extra.delay = await trainAdapter.delay(text);
+    if (['availability','select-train','flight-options','train-selected','flight-selected'].includes(result.action)) {
+      const options = searchInventory(result.session.trip);
+      extra.options = options;
+      result.session.bookingState.availableOptions = options;
+      const selected = ['train-selected','flight-selected'].includes(result.action);
+      if (!options.length || (selected && !options.some(x=>x.name===result.session.trip.train))) {
+        result.reply = recoverFromEmptySearch(result.session, explainInventoryMiss(result.session.trip));
+        result.action='unavailable';
+        result.promptKey='emptySearch';
+        extra.recoveryChoices = recoveryChoicesFor(result.session.trip);
+      }
+      if (agentMode === 'gemini' && ['availability', 'flight-options'].includes(result.action)) {
+        result.reply = await explainVerifiedSearch(result.session.language, options.length, result.reply, result.session.id);
+        result.session.lastReply = result.reply;
+      }
     }
-    if (result.action === 'flight-options') {
-      extra.options = await flightAdapter.search(
-        result.session.trip.source!,
-        result.session.trip.destination!,
-        result.session.trip.date!
-      );
+    if (result.action === 'unavailable' && !extra.recoveryChoices) {
+      result.reply = recoverFromEmptySearch(result.session, explainInventoryMiss(result.session.trip));
+      result.session.lastReply = result.reply;
+      extra.recoveryChoices = recoveryChoicesFor(result.session.trip);
     }
     if (result.action === 'alert' && result.alert) {
       const savedAlert = createAlert({
@@ -532,102 +696,69 @@ app.post('/api/turn', requireAuth, async (req, res, next) => {
     const { stateVersion } = upsertBookingSession({
       id: result.session.id,
       userId,
-      session: result.session
+      session: result.session,
+      expectedVersion
     });
 
-    // Generate natural spoken text (<20 words, no symbols, spelled PNR)
     const lang = result.session.language;
-    const t = result.session.trip;
-
-    const actionToKey: Record<string, string> = {
-      alert: 'alertDone',
-      delay: 'delay',
-      'flight-options': 'flight',
-      'flight-selected': 'askName',
-      'select-train': 'chooseTrain',
-      'train-selected': 'trainConfirm',
-      passenger: 'askName',
-      spell: 'spell',
-      'spell-correction': 'spellAgain',
-      age: 'askAge',
-      'age-confirm': 'confirmAge',
-      gender: 'askGender',
-      'gender-confirm': 'confirmGender',
-      summary: 'summary',
-      booked: 'booked',
-      language: 'languageAsk',
-      'language-confirm': 'languageAsk',
-      'not-open': 'notOpen',
-      availability: 'availability',
-      route: !t.source ? 'askSource' : !t.destination ? 'askDestination' : !t.date ? 'askDate' : 'askConfirmRoute'
-    };
-
-    const stateToKey: Record<string, string> = {
-      S1: !t.source ? 'askSource' : !t.destination ? 'askDestination' : !t.date ? 'askDate' : 'askConfirmRoute',
-      S1_CONFIRM: 'askConfirmRoute',
-      S2: 'availability',
-      S3: 'notOpen',
-      S4: 'chooseTrain',
-      S4_CONFIRM: 'trainConfirm',
-      S5_NAME: 'askName',
-      S5_NAME_CONFIRM: 'spell',
-      S5_AGE: 'askAge',
-      S5_AGE_CONFIRM: 'confirmAge',
-      S5_GENDER: 'askGender',
-      S5_GENDER_CONFIRM: 'confirmGender',
-      S6: 'summary',
-      S7: 'booked',
-      S8: 'delay',
-      S9: 'flight',
-      CANCEL_CONFIRM: 'cancelAsk'
-    };
-
-    const promptKey =
-      (result as any).promptKey ||
-      actionToKey[result.action] ||
-      (result.action !== 'none' ? stateToKey[result.session.state] : undefined);
-    let spokenReply = '';
-    if (promptKey && spokenPrompts[lang]?.[promptKey]) {
-      spokenReply = saySpoken(lang, promptKey, {
-        source: t.source,
-        destination: t.destination,
-        date: t.date,
-        passengers: t.passengerCount || 1,
-        current: (result.session.bookingState?.currentPassengerIndex || 0) + 1,
-        total: result.session.bookingState?.passengerCount || 1,
-        count: 3,
-        train: t.train || 'Rajdhani Express',
-        class: t.class || '3AC',
-        name: t.passengerName,
-        age: t.age,
-        gender: t.gender,
-        fare: t.fare || 1850,
-        pnr: t.pnr,
-        airline: t.train || 'IndiGo',
-        time: '06:10',
-        delay: 25,
-        platform: 9,
-        letters: t.passengerName?.split(/\s+/).map(w => [...w].join('-')).join(', ')
-      });
-    }
-
-    if (!spokenReply || spokenReply === promptKey || spokenReply.startsWith('S') || spokenReply.length < 5) {
-      spokenReply = formatForSpeech(result.reply, lang);
-    }
-
     const chosenSpeaker = requestedSpeaker || userVoice.selectedSpeaker || 'priya';
     const chosenPace = requestedPace ?? userVoice.pace;
-
-    const textToSpeak = spokenReply || formatForSpeech(result.reply, lang);
+    result.session.voiceProfile = { speaker: chosenSpeaker, model: userVoice.model, pace: chosenPace, languageCode: sarvamLanguageCode(lang) };
+    // Session history is capped for prompt context, so its length stops
+    // advancing and would pin repeated questions to one spoken variant.
+    // The DB session version is monotonic for the whole conversation.
+    const variantIndex = Math.max(0, stateVersion - 1);
+    let replyText = result.reply;
+    const acknowledgementPrefix = result.reply.match(/^((?:Got it\b|I noted\b|Understood\b|Okay\b|Sure\b|Found\b|समझ गया|समझा|ठीक है|ज़रूर|बिल्कुल|বুঝেছি|ঠিক আছে|অবশ্যই|சரி|புரிந்தது|நிச்சயம்)[^.!?।]*[.!?।])/iu)?.[1];
+    const acknowledgementAtStart = /^(?:Got it\b|I noted\b|Understood\b|Okay\b|Sure\b|Found\b|समझ|ठीक|ज़रूर|बिल्कुल|বুঝেছি|ঠিক|অবশ্যই|சரி|புரிந்தது|நிச்சயம்)/iu;
+    const deterministicPromptKeys = ['originRange', 'originRetry', 'originChips', 'originDefault', 'switchTrainAck', 'switchFlightAck', 'classCaptured', 'dateRangeResults', 'languageSwitched'];
+    const useGeminiPhrase = geminiPhrasedAct(result) &&
+      !deterministicPromptKeys.includes(result.promptKey ?? '') &&
+      (result.action === 'mode-switch' || !hasConversationalVariant(lang, result.promptKey ?? ''));
+    if (useGeminiPhrase) {
+      const phrased = await phraseControllerReply(lang, result.promptKey ?? result.action, factsForControllerReply(result), result.reply, result.session.id);
+      replyText = phrased.text;
+      if (phrased.quotaLimit) {
+        interpreterTelemetry.quotaLimit = true;
+        interpreterTelemetry.quotaError = phrased.quotaError;
+        interpreterTelemetry.circuitOpenUntil = phrased.circuitOpenUntil;
+        interpreterTelemetry.fallbackReason = phrased.fallbackReason ?? 'Gemini limit; local wording used';
+      }
+      if (phrased.callCapReached) interpreterTelemetry.callCapReached = true;
+    }
+    if (acknowledgementPrefix && !acknowledgementAtStart.test(replyText)) {
+      replyText = `${acknowledgementPrefix} ${replyText}`;
+    }
+    const geminiStatus = geminiSessionStatus(result.session.id);
+    if (geminiStatus.quotaLimit) {
+      interpreterTelemetry.quotaLimit = true;
+      interpreterTelemetry.circuitOpenUntil = geminiStatus.circuitOpenUntil;
+      interpreterTelemetry.model ??= geminiStatus.model;
+      interpreterTelemetry.fallbackReason ??= 'Gemini limit; local path active';
+    }
+    if (geminiStatus.callCapReached) interpreterTelemetry.callCapReached = true;
+    const displayReply = !useGeminiPhrase && !acknowledgementPrefix && result.promptKey && hasConversationalVariant(lang, result.promptKey)
+      ? saySpoken(lang, result.promptKey, {}, variantIndex)
+      : replyText;
+    const textToSpeak = formatForSpeech(displayReply, lang);
+    const spokenReply = textToSpeak;
     const streamUrl = `/api/tts/stream?text=${encodeURIComponent(textToSpeak)}&language=${lang}&speaker=${encodeURIComponent(chosenSpeaker)}&pace=${chosenPace}`;
     let audioBase64: string | undefined;
-    if (process.env.SARVAM_API_KEY) {
-      try {
-        const ttsRes = await ttsProvider.synthesize(textToSpeak, lang, { speaker: chosenSpeaker, pace: chosenPace });
-        audioBase64 = ttsRes.audioBase64;
-      } catch {
-        // Non-blocking; client will use browser voice fallback
-      }
+    let audioCached: boolean | undefined;
+    let audioProvider: 'sarvam' | 'browser';
+    let audioSpeaker: string;
+    let audioFallbackReason: string | undefined;
+    if (ttsProvider instanceof SarvamTtsProvider && process.env.SARVAM_API_KEY) {
+      audioProvider = 'sarvam';
+      audioSpeaker = ttsProvider.getSpeaker(lang, chosenSpeaker);
+      audioCached = Boolean(ttsProvider.getCachedBuffer(textToSpeak, lang, audioSpeaker, chosenPace));
+      safeLog.info('TTS_CLIP_REQUESTED', { provider: audioProvider, speaker: audioSpeaker, language: lang, languageCode: sarvamLanguageCode(lang), pace: chosenPace, cached: audioCached, fallbackReason: null });
+    } else {
+      audioProvider = 'browser';
+      audioSpeaker = 'browser-default';
+      audioCached = false;
+      audioFallbackReason = 'Sarvam TTS is not configured; browser synthesis is active';
+      safeLog.warn('TTS_CLIP_FALLBACK', { provider: audioProvider, speaker: audioSpeaker, language: lang, languageCode: locale[lang], pace: chosenPace, cached: false, fallbackReason: audioFallbackReason });
     }
 
     const knownNames: string[] = [];
@@ -646,6 +777,13 @@ app.post('/api/turn', requireAuth, async (req, res, next) => {
         language: result.session.language,
         state: result.session.state,
         confidence: parsed.confidence,
+        interpreterTelemetry: {
+          ...interpreterTelemetry,
+          extractedSlots: { ...interpreterTelemetry.extractedSlots }
+        },
+        controllerDecision: { action: result.action, promptKey: result.promptKey, state: result.session.state, mode: result.session.trip.kind,
+          source: result.session.trip.source, destination: result.session.trip.destination, date: result.session.trip.date,
+          passengers: result.session.trip.passengerCount, travelClass: result.session.trip.class },
         speaker: chosenSpeaker,
         pace: chosenPace
       },
@@ -657,6 +795,28 @@ app.post('/api/turn', requireAuth, async (req, res, next) => {
       {
         sessionId: result.session.id,
         stateVersion,
+        interpreter: interpreterTelemetry.interpreter,
+        latencyMs: interpreterTelemetry.latencyMs,
+        schemaValidated: interpreterTelemetry.schemaValidated,
+        repairRetry: interpreterTelemetry.repairRetry,
+        fallbackReason: interpreterTelemetry.fallbackReason,
+        extractedSlots: interpreterTelemetry.extractedSlots,
+        interpreterTelemetry: {
+          ...interpreterTelemetry,
+          extractedSlots: { ...interpreterTelemetry.extractedSlots }
+        },
+        controllerDecision: {
+          action: result.action,
+          promptKey: result.promptKey,
+          state: result.session.state,
+          mode: result.session.trip.kind,
+          source: result.session.trip.source,
+          destination: result.session.trip.destination,
+          date: result.session.trip.date,
+          dateRange: result.session.trip.dateRange,
+          passengers: result.session.trip.passengerCount,
+          travelClass: result.session.trip.class
+        },
         intent: parsed.intent,
         language: result.session.language,
         state: result.session.state,
@@ -667,14 +827,29 @@ app.post('/api/turn', requireAuth, async (req, res, next) => {
       knownNames
     );
 
+    const expectsUserResponse = computeExpectsUserResponse({
+      state: result.session.state,
+      action: result.action,
+      promptKey: result.promptKey
+    });
+    const micPolicy: 'auto' | 'manual' = expectsUserResponse ? 'auto' : 'manual';
+
     return res.json({
+      agentMode,
+      telemetry: interpreterTelemetry,
       session: result.session,
       sessionId: result.session.id,
       stateVersion,
-      reply: result.reply,
+      reply: displayReply,
       spokenReply,
-      streamUrl,
+      expectsUserResponse,
+      micPolicy,
+      streamUrl: audioProvider === 'browser' ? undefined : streamUrl,
       audioBase64,
+      audioCached,
+      audioProvider,
+      audioSpeaker,
+      audioFallbackReason,
       speaker: chosenSpeaker,
       pace: chosenPace,
       model: userVoice.model,
@@ -687,6 +862,20 @@ app.post('/api/turn', requireAuth, async (req, res, next) => {
     return next(err);
   }
 });
+
+// Production serves the same client build that generated /api/version.
+if (process.env.NODE_ENV === 'production') {
+  const clientDist = path.resolve(process.cwd(), 'client/dist');
+  app.use(express.static(clientDist, {
+    index: false,
+    setHeaders(res, filePath) {
+      if (filePath.endsWith('index.html') || filePath.endsWith('service-worker.js') || filePath.endsWith('build-info.json')) {
+        res.setHeader('Cache-Control', 'no-cache');
+      }
+    }
+  }));
+  app.get(/^(?!\/api(?:\/|$)).*/, (_req, res) => res.sendFile(path.join(clientDist, 'index.html')));
+}
 
 // Global error-handling middleware
 app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {

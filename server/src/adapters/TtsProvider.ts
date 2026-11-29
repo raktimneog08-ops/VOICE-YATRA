@@ -77,6 +77,8 @@ export const SARVAM_VOICES: VoiceMetadata[] = [
   { id: 'sumit', name: 'Sumit', gender: 'male', style: 'Natural & Expressive', model: 'bulbul:v3', languages: ['en-IN', 'hi-IN', 'bn-IN', 'ta-IN', 'te-IN'] }
 ];
 
+export const sarvamLanguageCode = (language: Language): string => ({ en: 'en-IN', hi: 'hi-IN', bn: 'bn-IN', ta: 'ta-IN', te: 'te-IN' })[language];
+
 export class SarvamTtsProvider implements TtsProvider {
   private apiKey: string;
   private model: string;
@@ -178,16 +180,7 @@ export class SarvamTtsProvider implements TtsProvider {
     const rawPace = options?.pace ?? this.defaultPace;
     const pace = Math.max(0.5, Math.min(2.0, Number(rawPace) || 1.0));
 
-    const bcpCode =
-      language === 'hi'
-        ? 'hi-IN'
-        : language === 'bn'
-        ? 'bn-IN'
-        : language === 'ta'
-        ? 'ta-IN'
-        : language === 'te'
-        ? 'te-IN'
-        : 'en-IN';
+    const bcpCode = sarvamLanguageCode(language);
 
     const payload = {
       text: text.slice(0, 3500),
@@ -200,25 +193,39 @@ export class SarvamTtsProvider implements TtsProvider {
       output_audio_bitrate: '128k'
     };
 
-    const abort = new AbortController();
-    const timeout = setTimeout(() => abort.abort(), 12000);
-
-    try {
-      const response = await fetch('https://api.sarvam.ai/text-to-speech/stream', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'api-subscription-key': this.apiKey
-        },
-        body: JSON.stringify(payload),
-        signal: abort.signal
-      });
-      clearTimeout(timeout);
-      return response;
-    } catch (err) {
-      clearTimeout(timeout);
-      throw err;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const timeoutMs = attempt === 0 ? 12000 : 18000;
+      const abort = new AbortController();
+      const timeout = setTimeout(() => abort.abort(), timeoutMs);
+      try {
+        const response = await fetch('https://api.sarvam.ai/text-to-speech/stream', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'api-subscription-key': this.apiKey
+          },
+          body: JSON.stringify(payload),
+          signal: abort.signal
+        });
+        clearTimeout(timeout);
+        if (response.ok || attempt === 1 || (response.status < 500 && response.status !== 429)) return response;
+        safeLog.warn('TTS_STREAM_RETRY', {
+          provider: 'sarvam', model: this.model, speaker, language,
+          languageCode: bcpCode, pace, attempt: attempt + 1, timeoutMs: 18000,
+          fallbackReason: `Sarvam HTTP ${response.status}`
+        });
+        await response.arrayBuffer().catch(() => undefined);
+      } catch (err) {
+        clearTimeout(timeout);
+        if (attempt === 1) throw err;
+        safeLog.warn('TTS_STREAM_RETRY', {
+          provider: 'sarvam', model: this.model, speaker, language,
+          languageCode: bcpCode, pace, attempt: attempt + 1, timeoutMs: 18000,
+          fallbackReason: err instanceof Error ? err.message : 'request failed'
+        });
+      }
     }
+    throw new Error('Sarvam TTS stream failed after retry');
   }
 
   async synthesize(
