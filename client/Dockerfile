@@ -5,7 +5,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 COPY client/package.json client/package.json
 COPY server/package.json server/package.json
-RUN npm ci
+RUN npm install --no-audit --no-fund
 
 COPY client ./client
 COPY server/src ./server/src
